@@ -51,10 +51,33 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .ws-cell { user-select: none; -webkit-user-select: none; }
 
+    /* Sopa de letras */
+    .sopa{background:#6E0F1E;border-radius:2rem;padding:1.5rem 1rem 1rem;color:#EFE9DD}
+    .sopa-title{font-family:'Cherry Bomb One',cursive;font-size:clamp(2.2rem,8vw,4.2rem);line-height:1;text-transform:uppercase;text-align:center;color:#EFE9DD}
+    .sopa-sub{text-align:center;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin:.7rem 0 1.2rem;color:#EFE9DD}
+    .sopa-paper{position:relative;background:#EFE9DD;border-radius:1.4rem;padding:1.2rem;color:#6E0F1E}
+    .sopa-star{position:absolute;top:-1.4rem;left:-.6rem;font-size:3.4rem;line-height:1;color:#F8B133;transform:rotate(-14deg);animation:bob 3s ease-in-out infinite}
+    .sopa-gridbox{background:#6E0F1E;padding:.6rem;border-radius:.6rem;max-width:36rem;margin:0 auto}
+    .sopa-grid{display:grid;grid-template-columns:repeat(12,1fr)}
+    .sopa-grid .ws-cell{aspect-square:1;aspect-ratio:1;font-family:'Cherry Bomb One',cursive;font-size:clamp(.75rem,3.2vw,1.25rem);color:#EFE9DD;background:transparent;border:1px solid rgba(239,233,221,.55);border-radius:0;padding:0}
+    .sopa-grid .ws-cell:hover{background:rgba(239,233,221,.2);transform:scale(1.18)!important;z-index:2;position:relative}
+    .sopa-grid .ws-cell.sel{background:#F5400A;color:#fff}
+    .sopa-grid .ws-cell.found{background:#F8B133;color:#6E0F1E;border-color:#6E0F1E}
+    .sopa-new{display:block;margin:.9rem auto 0;padding:.5rem 1.2rem;border-radius:999px;background:#6E0F1E;color:#EFE9DD;font-weight:700;font-size:.8rem}
+    .sopa-bottom{display:grid;gap:1.2rem;margin-top:1.2rem}
+    @media(min-width:640px){.sopa-bottom{grid-template-columns:1.2fr 1fr}}
+    .sopa-bottom h4{font-weight:800;font-size:1.3rem;letter-spacing:-.02em;color:#1B181F}
+    .sopa-bottom p{font-size:.85rem;line-height:1.5;color:#6E0F1E}
+    .sopa-words{display:grid;grid-template-columns:1fr 1fr;gap:.2rem 1rem;margin-top:.4rem;list-style:none;padding:0}
+    .sopa-words li{font-weight:700;font-size:.9rem;color:#6E0F1E}
+    .sopa-words li::before{content:'•';margin-right:.4rem}
+    .sopa-words li.ok{text-decoration:line-through;color:#157D3E}
     :root{--cream:#FBF4D6;--red:#F5400A;--pink:#FB97CF;--amber:#FF9F0A;--green:#2FB557;--yellow:#F8E32B;--ink:#1B181F}
     body{background:var(--cream);color:var(--ink)}
     .font-serif{font-weight:400!important;font-synthesis:none;letter-spacing:.01em;line-height:1.05}
     h2.font-serif{font-size:clamp(2rem,5.5vw,3.4rem)!important}
+    .tab-section h2.font-serif{line-height:1.1!important;margin-top:.9rem!important}
+    .tab-section h2.font-serif + p{margin-top:.9rem!important;line-height:1.5}
     /* header laranja arredondado */
     header{background:var(--red)!important;border:0!important;border-radius:0 0 2.2rem 2.2rem;box-shadow:0 6px 0 rgba(27,24,31,.12)!important}
     header *{border-color:rgba(255,248,230,.25)!important}
@@ -596,7 +619,7 @@ service cloud.firestore {
         </button>
         <button onclick="selectGame(4)" data-game-btn="4" class="game-tab-btn p-3 rounded-2xl border border-sand-200 bg-white hover:bg-sand-50 text-deepblue-800 text-left transition">
           <span class="text-lg block mb-1">🔍</span>
-          <p class="text-xs font-bold leading-tight">4. Caça-Palavras</p>
+          <p class="text-xs font-bold leading-tight">4. Sopa de Letras</p>
         </button>
         <button onclick="selectGame(5)" data-game-btn="5" class="game-tab-btn p-3 rounded-2xl border border-sand-200 bg-white hover:bg-sand-50 text-deepblue-800 text-left transition">
           <span class="text-lg block mb-1">🧩</span>
@@ -676,16 +699,20 @@ service cloud.firestore {
 
         <!-- JOGO 4 -->
         <div id="game-panel-4" class="game-panel hidden space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h3 class="font-serif text-2xl font-bold text-deepblue-900">4. Caça-Palavras em Espanhol</h3>
-              <p class="text-xs text-stone-500">Clique na <strong>primeira letra</strong> e depois na <strong>última letra</strong> da palavra escondida.</p>
+          <div class="sopa">
+            <div class="sopa-head">
+              <h3 class="sopa-title">Sopa de letras</h3>
+              <p class="sopa-sub">un minijuego para despejar la mente · en español</p>
             </div>
-            <button onclick="initGame4()" class="px-3.5 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 text-xs font-bold text-deepblue-800 self-start">Novo Tabuleiro</button>
-          </div>
-          <div class="flex flex-wrap gap-2" id="g4-word-list"></div>
-          <div class="overflow-x-auto flex justify-center">
-            <div id="g4-grid" class="grid grid-cols-10 gap-1 bg-sand-100 p-2 rounded-2xl border border-sand-200 w-fit"></div>
+            <div class="sopa-paper">
+              <span class="sopa-star" aria-hidden="true">★</span>
+              <div class="sopa-gridbox"><div id="g4-grid" class="sopa-grid"></div></div>
+              <button onclick="initGame4()" class="sopa-new">↻ Nuevo tablero</button>
+              <div class="sopa-bottom">
+                <div><h4>*PALABRAS:</h4><ul id="g4-word-list" class="sopa-words"></ul></div>
+                <div><h4>*REGLAS:</h4><p>Encuentra las palabras ocultas (horizontal, vertical o diagonal). Toca la <strong>primera letra</strong> y después la <strong>última</strong>.</p></div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -3166,66 +3193,44 @@ service cloud.firestore {
       nextG3();
     }
 
-    // JOGO 4: CAÇA-PALAVRAS
+    // JOGO 4: SOPA DE LETRAS (horizontal, vertical e diagonal)
+    const G4_SIZE = 12;
     let g4Grid = [], g4Targets = [], g4Found = [], g4Start = null, g4FoundCells = new Set();
     function initGame4() {
-      const size = 10;
+      const size = G4_SIZE;
       g4Grid = Array.from({ length: size }, () => Array(size).fill(''));
-      g4Targets = [...G4_WORD_BANK].sort(() => Math.random() - 0.5).slice(0, 5);
+      g4Targets = [...G4_WORD_BANK].sort(() => Math.random() - 0.5).slice(0, 8);
       g4Found = []; g4Start = null; g4FoundCells = new Set();
-
-      g4Targets.forEach((word, wIdx) => {
-        let placed = false, tries = 0;
-        while (!placed && tries < 80) {
-          tries++;
-          const dir = wIdx % 2 === 0 ? 'H' : 'V';
-          const r = Math.floor(Math.random() * (dir === 'V' ? size - word.length : size));
-          const c = Math.floor(Math.random() * (dir === 'H' ? size - word.length : size));
+      const dirs = [[0, 1], [1, 0], [1, 1]];
+      g4Targets.forEach(word => {
+        for (let tries = 0; tries < 200; tries++) {
+          const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
+          const r = Math.floor(Math.random() * (size - dr * (word.length - 1)));
+          const c = Math.floor(Math.random() * (size - dc * (word.length - 1)));
           let ok = true;
           for (let i = 0; i < word.length; i++) {
-            const rr = dir === 'V' ? r + i : r, cc = dir === 'H' ? c + i : c;
-            if (g4Grid[rr][cc] !== '' && g4Grid[rr][cc] !== word[i]) { ok = false; break; }
+            const cur = g4Grid[r + dr * i][c + dc * i];
+            if (cur !== '' && cur !== word[i]) { ok = false; break; }
           }
-          if (ok) {
-            for (let i = 0; i < word.length; i++) {
-              const rr = dir === 'V' ? r + i : r, cc = dir === 'H' ? c + i : c;
-              g4Grid[rr][cc] = word[i];
-            }
-            placed = true;
-          }
+          if (ok) { for (let i = 0; i < word.length; i++) g4Grid[r + dr * i][c + dc * i] = word[i]; break; }
         }
       });
-
-      const abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-      for (let r = 0; r < size; r++) {
-        for (let c = 0; c < size; c++) {
-          if (!g4Grid[r][c]) g4Grid[r][c] = abc[Math.floor(Math.random() * abc.length)];
-        }
-      }
+      const abc = 'ABCDEFGHIJKLMNOPQRSTUVXYZ';
+      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (!g4Grid[r][c]) g4Grid[r][c] = abc[Math.floor(Math.random() * abc.length)];
       renderG4();
     }
 
     function renderG4() {
-      document.getElementById('g4-word-list').innerHTML = g4Targets.map(w => `
-        <span class="px-3 py-1 rounded-full text-xs font-bold border ${
-          g4Found.includes(w) ? 'bg-olive-100 border-olive-600 text-olive-700 line-through' : 'bg-white border-sand-200 text-deepblue-900'
-        }">${w}</span>
-      `).join('');
-
+      document.getElementById('g4-word-list').innerHTML = g4Targets.map(w =>
+        `<li class="${g4Found.includes(w) ? 'ok' : ''}">${w}</li>`).join('');
       const box = document.getElementById('g4-grid');
       box.innerHTML = '';
-      for (let r = 0; r < 10; r++) {
-        for (let c = 0; c < 10; c++) {
-          const key = `${r}-${c}`;
-          const isFound = g4FoundCells.has(key);
-          const isSel = g4Start && g4Start.r === r && g4Start.c === c;
+      for (let r = 0; r < G4_SIZE; r++) {
+        for (let c = 0; c < G4_SIZE; c++) {
           const btn = document.createElement('button');
           btn.textContent = g4Grid[r][c];
-          btn.className = `ws-cell w-7 h-7 sm:w-8 sm:h-8 rounded-lg border text-xs sm:text-sm font-bold transition ${
-            isFound ? 'bg-olive-600 text-white border-olive-700' :
-            isSel ? 'bg-terracotta-500 text-white border-terracotta-600' :
-            'bg-white border-sand-200 text-deepblue-900 hover:bg-terracotta-50'
-          }`;
+          const isSel = g4Start && g4Start.r === r && g4Start.c === c;
+          btn.className = 'ws-cell' + (g4FoundCells.has(`${r}-${c}`) ? ' found' : '') + (isSel ? ' sel' : '');
           btn.onclick = () => clickG4(r, c);
           box.appendChild(btn);
         }
@@ -3236,19 +3241,15 @@ service cloud.firestore {
       if (!g4Start) { g4Start = { r, c }; renderG4(); return; }
       const { r: r1, c: c1 } = g4Start;
       g4Start = null;
-      let coords = [];
-      if (r1 === r) {
-        const step = c >= c1 ? 1 : -1;
-        for (let cc = c1; cc !== c + step; cc += step) coords.push([r, cc]);
-      } else if (c1 === c) {
-        const step = r >= r1 ? 1 : -1;
-        for (let rr = r1; rr !== r + step; rr += step) coords.push([rr, c]);
-      } else {
-        showToast('Selecione em linha reta horizontal ou vertical!', 'info');
+      const dr = r - r1, dc = c - c1;
+      if (!(dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc))) {
+        showToast('Selecione em linha reta: horizontal, vertical ou diagonal!', 'info');
         renderG4();
         return;
       }
-
+      const n = Math.max(Math.abs(dr), Math.abs(dc)) + 1;
+      const sr = Math.sign(dr), sc = Math.sign(dc);
+      const coords = Array.from({ length: n }, (_, i) => [r1 + sr * i, c1 + sc * i]);
       const word = coords.map(([rr, cc]) => g4Grid[rr][cc]).join('');
       const rev = word.split('').reverse().join('');
       const match = g4Targets.find(t => t === word || t === rev);
@@ -3256,8 +3257,8 @@ service cloud.firestore {
         g4Found.push(match);
         coords.forEach(([rr, cc]) => g4FoundCells.add(`${rr}-${cc}`));
         speakText(match);
-        addXP(20, `Caça-palavras: ${match}`);
-        if (g4Found.length === g4Targets.length) showToast('🏆 Parabéns! Encontrou todas as palavras!', 'success');
+        addXP(20, `Sopa de letras: ${match}`);
+        if (g4Found.length === g4Targets.length) { showToast('🏆 ¡Felicidades! Encontraste todas las palabras!', 'success'); burstConfetti(innerWidth / 2, innerHeight / 2); }
       } else {
         showToast('Nenhuma palavra da lista nessa seleção.', 'info');
       }
