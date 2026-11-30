@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&family=Cherry+Bomb+One&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <!-- Firebase Compat SDKs (App, Auth, Firestore) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -19,13 +19,13 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
-            serif: ['Fraunces', 'serif'],
+            serif: ['"Cherry Bomb One"', 'cursive'],
           },
           colors: {
-            sand: { 50: '#F9F6F0', 100: '#F2ECE1', 200: '#E5DCCB' },
-            terracotta: { 50: '#FDF3EF', 100: '#FAE3DA', 500: '#C85A32', 600: '#B04A25', 700: '#8F391A' },
-            olive: { 50: '#F2F6F3', 100: '#E1EAE3', 600: '#4A6B53', 700: '#395440' },
-            deepblue: { 50: '#F0F4F8', 100: '#D9E2EC', 700: '#2A4D7A', 800: '#1E3A5F', 900: '#132640' }
+            sand: { 50: '#FFFAE6', 100: '#FFF1B8', 200: '#F3D77A' },
+            terracotta: { 50: '#FFE8DE', 100: '#FFCFBA', 200: '#FFB08F', 500: '#F5400A', 600: '#D93507', 700: '#A82804', 800: '#7E1E03' },
+            olive: { 50: '#E2F8EA', 100: '#BFEFCF', 600: '#1FA853', 700: '#157D3E' },
+            deepblue: { 50: '#FFDDEF', 100: '#FFC2E0', 200: '#F59ACB', 700: '#3A3540', 800: '#2A262F', 900: '#1B181F' }
           }
         }
       }
@@ -50,6 +50,51 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .ws-cell { user-select: none; -webkit-user-select: none; }
+
+    :root{--cream:#FBF4D6;--red:#F5400A;--pink:#FB97CF;--amber:#FF9F0A;--green:#2FB557;--yellow:#F8E32B;--ink:#1B181F}
+    body{background:var(--cream);color:var(--ink)}
+    .font-serif{font-weight:400!important;font-synthesis:none;letter-spacing:.01em;line-height:1.05}
+    h2.font-serif{font-size:clamp(2rem,5.5vw,3.4rem)!important}
+    /* header laranja arredondado */
+    header{background:var(--red)!important;border:0!important;border-radius:0 0 2.2rem 2.2rem;box-shadow:0 6px 0 rgba(27,24,31,.12)!important}
+    header *{border-color:rgba(255,248,230,.25)!important}
+    header h1{color:var(--cream)!important;font-size:1.6rem!important}
+    header p{color:#FFE2D2!important}
+    header .w-10.h-10{background:var(--cream)!important;color:var(--red)!important;transform:rotate(-8deg)}
+    .tab-btn{color:var(--cream)!important}
+    .tab-btn:hover{background:rgba(255,248,230,.18)!important}
+    .tab-btn.bg-terracotta-500{background:var(--cream)!important;color:var(--ink)!important}
+    /* cada aba = bloco colorido grande, como na referência */
+    .tab-section{border-radius:2.5rem;padding:1.5rem}
+    @media(min-width:640px){.tab-section{padding:2.5rem}}
+    #tab-aprender{background:var(--pink)} #tab-vocabulario{background:var(--amber)}
+    #tab-gramatica{background:var(--green)} #tab-jogos{background:var(--yellow)}
+    #tab-conversacao{background:var(--pink)} #tab-pronuncia{background:var(--amber)}
+    #tab-falsos-amigos{background:var(--green)} #tab-progresso{background:var(--yellow)}
+    .tab-section:not(.hidden){position:relative;animation:popIn .5s cubic-bezier(.34,1.56,.64,1)}
+    @keyframes popIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+    .tab-section>div:first-child{border-color:rgba(27,24,31,.25)!important}
+    .tab-section h2,.tab-section>div:first-child p{color:var(--ink)!important}
+    .bg-white.rounded-3xl,.bg-white.rounded-2xl{border-color:transparent!important;box-shadow:0 5px 0 rgba(27,24,31,.14)!important}
+    /* botões com mola */
+    button{transition:transform .2s cubic-bezier(.34,1.56,.64,1),background-color .15s,color .15s}
+    button:not(.tab-btn):hover{transform:translateY(-3px) rotate(-1.2deg)}
+    button:active{transform:scale(.94)!important}
+    /* hero */
+    #hero{background:var(--red);border-radius:2.5rem;padding:2.5rem 1.25rem 3rem;margin-bottom:1.5rem;position:relative;overflow:hidden;text-align:center;color:var(--cream)}
+    #hero h2{font-family:'Cherry Bomb One',cursive;font-size:clamp(2.6rem,9vw,6rem);line-height:.95;margin:0 auto;max-width:14ch}
+    #hero p{max-width:34rem;margin:1.2rem auto 1.6rem;font-size:.95rem;color:#FFE2D2}
+    #hero .cta{background:var(--cream);color:var(--ink);font-weight:700;padding:.9rem 3rem;border-radius:999px}
+    .hcards{display:flex;flex-wrap:wrap;justify-content:center;gap:.9rem;margin-top:2rem}
+    .hcard{font-family:'Cherry Bomb One',cursive;color:var(--ink);padding:1rem 1.4rem;border-radius:1.4rem;font-size:1.05rem;cursor:pointer;transform:rotate(var(--r));transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+    .hcard:hover{transform:rotate(0) scale(1.1)}
+    /* adesivos arrastáveis */
+    .sticker{position:absolute;z-index:5;font-family:'Cherry Bomb One',cursive;padding:.35rem 1rem;border-radius:999px;color:#fff;cursor:grab;user-select:none;touch-action:none;transform:rotate(var(--r));animation:bob 3.2s ease-in-out infinite;animation-delay:var(--d);box-shadow:0 3px 0 rgba(27,24,31,.2)}
+    .sticker:active{cursor:grabbing;animation-play-state:paused}
+    @keyframes bob{50%{translate:0 -8px}}
+    .confetti{position:fixed;z-index:100;width:10px;height:14px;border-radius:3px;pointer-events:none;animation:fall 1.1s ease-out forwards}
+    @keyframes fall{to{transform:translate(var(--x),var(--y)) rotate(var(--rot));opacity:0}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-100 selection:text-terracotta-700">
@@ -263,6 +308,18 @@ service cloud.firestore {
   <!-- CONTEÚDO PRINCIPAL (8 SEÇÕES)                                           -->
   <!-- ======================================================================= -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <section id="hero">
+      <h2>Aprenda a falar espanhol</h2>
+      <p>Lições curtas, jogos, áudio nativo e frases reais. Aqui você fala desde o primeiro dia, sem decorar.</p>
+      <button class="cta" onclick="switchTab('aprender');document.getElementById('tab-aprender').scrollIntoView({behavior:'smooth'});burstConfetti(innerWidth/2,innerHeight/2)">¡Vamos!</button>
+      <div class="hcards">
+        <div class="hcard" style="--r:-4deg;background:var(--pink)" onclick="switchTab('aprender')">4 trilhas guiadas</div>
+        <div class="hcard" style="--r:3deg;background:var(--green)" onclick="switchTab('vocabulario')">240+ palavras</div>
+        <div class="hcard" style="--r:-2deg;background:var(--amber)" onclick="switchTab('jogos')">7 jogos</div>
+        <div class="hcard" style="--r:4deg;background:var(--yellow)" onclick="switchTab('pronuncia')">áudio nativo</div>
+      </div>
+    </section>
+
 
     <!-- ===================================================================== -->
     <!-- 01. APRENDER (4 TRILHAS & LIÇÕES INTERATIVAS)                         -->
@@ -3662,6 +3719,56 @@ service cloud.firestore {
         `).join('');
       }
     }
+
+
+    /* ===== Visual colorido & interativo ===== */
+    const FUN_COLORS = ['#F5400A','#FB97CF','#FF9F0A','#2FB557','#F8E32B','#FFFAE6'];
+    function burstConfetti(x, y) {
+      for (let k = 0; k < 28; k++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = x + 'px'; c.style.top = y + 'px';
+        c.style.background = FUN_COLORS[k % FUN_COLORS.length];
+        c.style.setProperty('--x', (Math.random() * 360 - 180) + 'px');
+        c.style.setProperty('--y', (Math.random() * 300 - 200) + 'px');
+        c.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 1200);
+      }
+    }
+    const _addXP = addXP;
+    addXP = function () { burstConfetti(innerWidth - 90, 40); return _addXP.apply(this, arguments); };
+
+    const STICKERS = {
+      hero: [['hola','#2FB557',4,'4%','12%'],['sí','#FF9F0A',-8,'86%','14%'],['vale','#FB97CF',-5,'7%','82%'],['¿por qué?','#1B181F',6,'80%','84%']],
+      aprender: [['hola','#F5400A',-6,'88%','2%'],['gracias','#2FB557',5,'70%','1%']],
+      vocabulario: [['palabras','#F5400A',5,'86%','2%']],
+      gramatica: [['¡ojo!','#F5400A',-5,'88%','2%']],
+      jogos: [['¡a jugar!','#F5400A',-4,'84%','2%']],
+      conversacion: [['¿qué tal?','#F5400A',5,'84%','2%']],
+      pronuncia: [['rr','#2FB557',-6,'90%','2%']],
+      'falsos-amigos': [['¡cuidado!','#F5400A',6,'82%','2%']],
+      progresso: [['¡bravo!','#F5400A',-5,'86%','2%']]
+    };
+    function makeDraggable(el) {
+      let sx, sy, ox, oy, drag = false;
+      el.addEventListener('pointerdown', e => { drag = true; sx = e.clientX; sy = e.clientY; ox = el.offsetLeft; oy = el.offsetTop; el.setPointerCapture(e.pointerId); });
+      el.addEventListener('pointermove', e => { if (!drag) return; el.style.left = ox + e.clientX - sx + 'px'; el.style.top = oy + e.clientY - sy + 'px'; });
+      el.addEventListener('pointerup', e => { drag = false; if (Math.abs(e.clientX - sx) < 4) burstConfetti(e.clientX, e.clientY); });
+    }
+    function addStickers() {
+      Object.entries(STICKERS).forEach(([k, list]) => {
+        const host = document.getElementById(k === 'hero' ? 'hero' : 'tab-' + k) || (k === 'conversacion' ? document.getElementById('tab-conversacao') : null);
+        if (!host) return;
+        list.forEach(([t, bg, r, l, tp], n) => {
+          const el = document.createElement('span');
+          el.className = 'sticker'; el.textContent = t;
+          el.style.cssText = `background:${bg};left:${l};top:${tp};--r:${r}deg;--d:${n * .5}s;font-size:${k === 'hero' ? '1.2rem' : '.95rem'}`;
+          host.appendChild(el); makeDraggable(el);
+        });
+      });
+    }
+    window.addEventListener('DOMContentLoaded', addStickers);
 
     /* =========================================================================
        13. INICIALIZAÇÃO
