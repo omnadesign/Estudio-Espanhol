@@ -51,25 +51,65 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .ws-cell { user-select: none; -webkit-user-select: none; }
 
+    #sfx-toggle{position:fixed;left:.9rem;bottom:.9rem;z-index:60;width:2.8rem;height:2.8rem;border-radius:50%;background:var(--cream);border:3px solid var(--ink);font-size:1.2rem;box-shadow:0 4px 0 rgba(27,24,31,.2)}
+    .swatch{display:inline-block;width:.85em;height:.85em;border-radius:.22em;border:3px solid var(--ink);vertical-align:middle}
+    .g1-card,.g1-card:hover,.g1-card:active{transform:none!important;box-shadow:none!important}
+    .g1-card{width:100%;min-height:3.6rem;padding:.8rem 1rem;border-radius:1rem;border:2px solid #F3D77A;background:#FFF6D6;color:var(--ink);font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center;text-align:center;transition:background-color .15s,border-color .15s}
+    .g1-card:hover{border-color:var(--red)} .g1-card.sel{background:var(--pink);border-color:var(--ink)}
+    .g1-card.ok{background:#BFEFCF;border-color:#1FA853;color:#157D3E;opacity:.85}
+    /* Ahorcado */
+    .hg-top{display:flex;align-items:center;justify-content:center;gap:1.2rem;flex-wrap:wrap;background:var(--cream);border-radius:1.4rem;padding:1rem}
+    .hg-svg{width:8.5rem;height:10.6rem}
+    .hg-mid{text-align:center}
+    .hg-emo{font-size:3.6rem;line-height:1.1}
+    .hg-word{font-family:'Cherry Bomb One',cursive;font-size:clamp(1.5rem,6vw,2.4rem);letter-spacing:.08em;color:var(--ink);margin:.3rem 0;word-break:break-word}
+    .hg-keys{display:grid;grid-template-columns:repeat(9,1fr);gap:.35rem;width:min(100%,28rem);margin:0 auto}
+    .hg-key{padding:.55rem 0;border-radius:.7rem;background:var(--yellow);color:var(--ink);font-family:'Cherry Bomb One',cursive;font-size:1.05rem}
+    .hg-key.ok{background:#BFEFCF;color:#157D3E} .hg-key.no{background:#FFCFBA;color:#A82804} .hg-key:disabled{opacity:.55}
+    /* Sudoku e Memória */
+    .sdk-lvl{padding:.5rem 1rem;border-radius:999px;font-weight:700;font-size:.8rem;background:#fff;border:2px solid var(--ink);color:var(--ink)}
+    .sdk-lvl.on{background:var(--ink);color:var(--cream)}
+    .sdk-grid{display:grid;grid-template-columns:repeat(9,1fr);width:min(100%,28rem);margin:0 auto;border:3px solid var(--ink);border-radius:.6rem;overflow:hidden;background:#fff}
+    .sdk-cell{aspect-ratio:1;border:1px solid #d9cfa8;font-family:'Cherry Bomb One',cursive;font-size:clamp(1rem,4.6vw,1.5rem);color:var(--red);background:#fff;padding:0}
+    .sdk-cell.br{border-right:3px solid var(--ink)} .sdk-cell.bb{border-bottom:3px solid var(--ink)}
+    .sdk-cell.g{color:var(--ink);background:#FFF6D6}
+    .sdk-cell.rel{background:#FFF1B8} .sdk-cell.g.rel{background:#FBE48A}
+    .sdk-cell.same{background:#FF9F0A;color:var(--ink)}
+    .sdk-cell.sel{background:var(--pink);color:var(--ink)}
+    .sdk-cell.bad{background:#FFCFBA;color:#A82804}
+    .sdk-cell:hover,.sdk-cell:active,.mem-card,.mem-card:hover,.mem-card:active{transform:none!important}
+    .sdk-padbox{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;width:min(100%,28rem);margin:0 auto}
+    .sdk-pad{padding:.4rem 0;border-radius:.9rem;background:var(--yellow);color:var(--ink);display:flex;flex-direction:column;align-items:center;line-height:1.1}
+    .sdk-pad b{font-family:'Cherry Bomb One',cursive;font-size:1.3rem;font-weight:400} .sdk-pad small{font-size:.6rem;font-weight:700}
+    .sdk-pad:disabled{opacity:.3}
+    .mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;width:min(100%,30rem);margin:0 auto}
+    .mem-card{aspect-ratio:1;perspective:700px;padding:0;background:none}
+    .mem-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+    .mem-card.on .mem-in{transform:rotateY(180deg)}
+    .mem-f,.mem-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:1rem;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 4px 0 rgba(27,24,31,.15)}
+    .mem-f{background:var(--pink);font-family:'Cherry Bomb One',cursive;font-size:2rem;color:var(--ink)}
+    .mem-b{transform:rotateY(180deg);font-family:'Cherry Bomb One',cursive}
+    .mem-b.emo{background:#FFFAE6;font-size:clamp(1.8rem,9vw,3rem)} .mem-b.wrd{background:var(--yellow);color:var(--ink);font-size:clamp(.8rem,3.6vw,1.2rem);padding:.2rem}
+    .mem-card.done .mem-b{background:#BFEFCF}
     /* Sopa de letras */
-    .sopa{background:#6E0F1E;border-radius:2rem;padding:1.5rem 1rem 1rem;color:#EFE9DD}
-    .sopa-title{font-family:'Cherry Bomb One',cursive;font-size:clamp(2.2rem,8vw,4.2rem);line-height:1;text-transform:uppercase;text-align:center;color:#EFE9DD}
-    .sopa-sub{text-align:center;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin:.7rem 0 1.2rem;color:#EFE9DD}
-    .sopa-paper{position:relative;background:#EFE9DD;border-radius:1.4rem;padding:1.2rem;color:#6E0F1E}
+    .sopa{background:#F6E7B0;border-radius:2rem;padding:1.5rem 1rem 1rem;color:var(--ink)}
+    .sopa-title{font-family:'Cherry Bomb One',cursive;font-size:clamp(2.2rem,8vw,4.2rem);line-height:1;text-transform:uppercase;text-align:center;color:var(--ink)}
+    .sopa-sub{text-align:center;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin:.7rem 0 1.2rem;color:#6B5A2A}
+    .sopa-paper{position:relative;background:#FFFAE6;border-radius:1.4rem;padding:1.2rem;color:var(--ink)}
     .sopa-star{position:absolute;top:-1.4rem;right:-.4rem;font-size:3.4rem;line-height:1;color:#F8B133;transform:rotate(-14deg);animation:bob 3s ease-in-out infinite}
-    .sopa-gridbox{background:#6E0F1E;padding:.6rem;border-radius:.6rem;max-width:36rem;margin:0 auto}
+    .sopa-gridbox{background:#FFF3C4;border:3px solid #1B181F;padding:.4rem;border-radius:.8rem;max-width:36rem;margin:0 auto}
     .sopa-grid{display:grid;grid-template-columns:repeat(12,1fr)}
-    .sopa-grid .ws-cell{aspect-ratio:1;font-family:'Cherry Bomb One',cursive;font-size:clamp(.75rem,3.2vw,1.25rem);color:#EFE9DD;background:transparent;border:1px solid rgba(239,233,221,.55);border-radius:0;padding:0}
-    .sopa-grid .ws-cell:hover{background:rgba(239,233,221,.2);transform:scale(1.18)!important;z-index:2;position:relative}
+    .sopa-grid .ws-cell{aspect-ratio:1;font-family:'Cherry Bomb One',cursive;font-size:clamp(.75rem,3.2vw,1.25rem);color:#1B181F;background:transparent;border:1px solid rgba(27,24,31,.22);border-radius:0;padding:0}
+    .sopa-grid .ws-cell:hover{background:rgba(251,151,207,.35);transform:scale(1.18)!important;z-index:2;position:relative}
     .sopa-grid .ws-cell.sel{background:#F5400A;color:#fff}
-    .sopa-grid .ws-cell.found{background:#F8B133;color:#6E0F1E;border-color:#6E0F1E}
-    .sopa-new{display:block;margin:.9rem auto 0;padding:.5rem 1.2rem;border-radius:999px;background:#6E0F1E;color:#EFE9DD;font-weight:700;font-size:.8rem}
+    .sopa-grid .ws-cell.found{background:#FB97CF;color:#1B181F;border-color:#1B181F}
+    .sopa-new{display:block;margin:.9rem auto 0;padding:.5rem 1.2rem;border-radius:999px;background:#1B181F;color:#FBF4D6;font-weight:700;font-size:.8rem}
     .sopa-bottom{display:grid;gap:1.2rem;margin:.4rem 0 1.2rem}
     @media(min-width:640px){.sopa-bottom{grid-template-columns:1.2fr 1fr}}
     .sopa-bottom h4{font-weight:800;font-size:1.3rem;letter-spacing:-.02em;color:#1B181F}
-    .sopa-bottom p{font-size:.85rem;line-height:1.5;color:#6E0F1E}
+    .sopa-bottom p{font-size:.85rem;line-height:1.5;color:#3A3540}
     .sopa-words{display:grid;grid-template-columns:1fr 1fr;gap:.2rem 1rem;margin-top:.4rem;list-style:none;padding:0}
-    .sopa-words li{font-weight:700;font-size:.9rem;color:#6E0F1E}
+    .sopa-words li{font-weight:700;font-size:.9rem;color:#3A3540}
     .sopa-words li::before{content:'•';margin-right:.4rem}
     .sopa-words li.ok{text-decoration:line-through;color:#157D3E}
     :root{--cream:#FBF4D6;--red:#F5400A;--pink:#FB97CF;--amber:#FF9F0A;--green:#2FB557;--yellow:#F8E32B;--ink:#1B181F}
@@ -318,7 +358,7 @@ service cloud.firestore {
         <button data-tab="aprender" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-terracotta-500 text-white shrink-0 transition">01. Aprender</button>
         <button data-tab="vocabulario" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-deepblue-800 hover:bg-sand-100 shrink-0 transition">02. Vocabulário</button>
         <button data-tab="gramatica" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-deepblue-800 hover:bg-sand-100 shrink-0 transition">03. Gramática</button>
-        <button data-tab="jogos" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-deepblue-800 hover:bg-sand-100 shrink-0 transition">04. Jogos (7)</button>
+        <button data-tab="jogos" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-deepblue-800 hover:bg-sand-100 shrink-0 transition">04. Jogos (10)</button>
         <button data-tab="conversacao" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-deepblue-800 hover:bg-sand-100 shrink-0 transition">05. Conversação</button>
         <button data-tab="pronuncia" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-deepblue-800 hover:bg-sand-100 shrink-0 transition">06. Pronúncia</button>
         <button data-tab="falsos-amigos" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-deepblue-800 hover:bg-sand-100 shrink-0 transition">07. Falsos Amigos</button>
@@ -337,8 +377,8 @@ service cloud.firestore {
       <button class="cta" onclick="switchTab('aprender');document.getElementById('tab-aprender').scrollIntoView({behavior:'smooth'});burstConfetti(innerWidth/2,innerHeight/2)">¡Vamos!</button>
       <div class="hcards">
         <div class="hcard" style="--r:-4deg;background:var(--pink)" onclick="switchTab('aprender')">4 trilhas guiadas</div>
-        <div class="hcard" style="--r:3deg;background:var(--green)" onclick="switchTab('vocabulario')">240+ palavras</div>
-        <div class="hcard" style="--r:-2deg;background:var(--amber)" onclick="switchTab('jogos')">7 jogos</div>
+        <div class="hcard" style="--r:3deg;background:var(--green)" onclick="switchTab('vocabulario')">200+ palavras</div>
+        <div class="hcard" style="--r:-2deg;background:var(--amber)" onclick="switchTab('jogos')">10 jogos</div>
         <div class="hcard" style="--r:4deg;background:var(--yellow)" onclick="switchTab('pronuncia')">áudio nativo</div>
       </div>
     </section>
@@ -600,11 +640,11 @@ service cloud.firestore {
     <section id="tab-jogos" class="tab-section hidden space-y-6">
       <div class="border-b border-sand-200 pb-5">
         <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600 bg-terracotta-50 px-3 py-1 rounded-full">04 • Treino Lúdico</span>
-        <h2 class="font-serif text-3xl font-bold text-deepblue-900 mt-2">7 Jogos Educativos</h2>
+        <h2 class="font-serif text-3xl font-bold text-deepblue-900 mt-2">10 Jogos Educativos</h2>
         <p class="text-sm text-stone-600 mt-1">Centenas de combinações, frases e desafios para automatizar seu vocabulário e gramática.</p>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
         <button onclick="selectGame(1)" data-game-btn="1" class="game-tab-btn p-3 rounded-2xl border border-terracotta-500 bg-terracotta-50 text-terracotta-800 text-left transition">
           <span class="text-lg block mb-1">🔗</span>
           <p class="text-xs font-bold leading-tight">1. Combine Palavras</p>
@@ -632,6 +672,18 @@ service cloud.firestore {
         <button onclick="selectGame(7)" data-game-btn="7" class="game-tab-btn p-3 rounded-2xl border border-sand-200 bg-white hover:bg-sand-50 text-deepblue-800 text-left transition">
           <span class="text-lg block mb-1">🕵️</span>
           <p class="text-xs font-bold leading-tight">7. Encontre o Erro</p>
+        </button>
+        <button onclick="selectGame(8)" data-game-btn="8" class="game-tab-btn p-3 rounded-2xl border border-sand-200 bg-white hover:bg-sand-50 text-deepblue-800 text-left transition">
+          <span class="text-lg block mb-1">🔢</span>
+          <p class="text-xs font-bold leading-tight">8. Sudoku</p>
+        </button>
+        <button onclick="selectGame(9)" data-game-btn="9" class="game-tab-btn p-3 rounded-2xl border border-sand-200 bg-white hover:bg-sand-50 text-deepblue-800 text-left transition">
+          <span class="text-lg block mb-1">🃏</span>
+          <p class="text-xs font-bold leading-tight">9. Jogo da Memória</p>
+        </button>
+        <button onclick="selectGame(10)" data-game-btn="10" class="game-tab-btn p-3 rounded-2xl border border-sand-200 bg-white hover:bg-sand-50 text-deepblue-800 text-left transition">
+          <span class="text-lg block mb-1">🪢</span>
+          <p class="text-xs font-bold leading-tight">10. Ahorcado</p>
         </button>
       </div>
 
@@ -720,7 +772,7 @@ service cloud.firestore {
         <div id="game-panel-5" class="game-panel hidden space-y-5">
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="font-serif text-2xl font-bold text-deepblue-900">5. Monte a Frase (80+ Frases)</h3>
+              <h3 class="font-serif text-2xl font-bold text-deepblue-900">5. Monte a Frase (20 Frases)</h3>
               <p class="text-xs text-stone-500">Ordene as palavras para traduzir corretamente.</p>
             </div>
             <button onclick="speakText(G5_SENTENCES[g5Idx].es, 1.0, this)" class="px-3 py-1.5 rounded-xl bg-terracotta-50 text-terracotta-700 text-xs font-bold flex items-center gap-1">
@@ -771,7 +823,7 @@ service cloud.firestore {
         <!-- JOGO 7 -->
         <div id="game-panel-7" class="game-panel hidden space-y-5">
           <div>
-            <h3 class="font-serif text-2xl font-bold text-deepblue-900">7. Encontre o Erro (55+ Frases Anti-Portunhol)</h3>
+            <h3 class="font-serif text-2xl font-bold text-deepblue-900">7. Encontre o Erro (12 Frases Anti-Portunhol)</h3>
             <p class="text-xs text-stone-500">Identifique o erro típico de brasileiros e escolha a forma natural em espanhol.</p>
           </div>
           <div class="bg-rose-50/70 border border-rose-200 p-5 rounded-2xl">
@@ -785,6 +837,63 @@ service cloud.firestore {
           </div>
           <div id="g7-feedback" class="hidden p-4 rounded-xl text-sm"></div>
           <button onclick="nextGame7()" class="w-full py-3 rounded-xl bg-deepblue-800 text-white text-sm font-bold">Próxima Frase</button>
+        </div>
+
+        <!-- JOGO 8 -->
+        <div id="game-panel-8" class="game-panel hidden space-y-5">
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-deepblue-900">8. Sudoku (com números em espanhol)</h3>
+            <p class="text-xs text-stone-500">Preencha com 1 a 9 sem repetir na linha, coluna e quadrado 3×3. Erros ficam em vermelho. Escolha o nível:</p>
+          </div>
+          <div class="flex flex-wrap gap-2 items-center">
+            <button class="sdk-lvl" data-sdk="facil" onclick="newSudoku('facil')">🌱 Fácil</button>
+            <button class="sdk-lvl" data-sdk="medio" onclick="newSudoku('medio')">🌼 Médio</button>
+            <button class="sdk-lvl" data-sdk="dificil" onclick="newSudoku('dificil')">🌶️ Difícil</button>
+            <span id="sdk-info" class="ml-auto text-xs font-bold"></span>
+          </div>
+          <div id="sdk-grid" class="sdk-grid"></div>
+          <div id="sdk-pad" class="sdk-padbox"></div>
+          <div class="flex gap-2">
+            <button onclick="sdkHint()" class="flex-1 py-3 rounded-xl bg-terracotta-50 text-terracotta-700 text-sm font-bold">💡 Dica</button>
+            <button onclick="newSudoku()" class="flex-1 py-3 rounded-xl bg-deepblue-800 text-white text-sm font-bold">↻ Novo jogo</button>
+          </div>
+        </div>
+
+        <!-- JOGO 9 -->
+        <div id="game-panel-9" class="game-panel hidden space-y-5">
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-deepblue-900">9. Jogo da Memória</h3>
+            <p class="text-xs text-stone-500">Vire duas cartas e combine a figura com a palavra em espanhol. Escolha a categoria:</p>
+          </div>
+          <div id="mem-cats" class="flex flex-wrap gap-2"></div>
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span>Jogadas: <span id="mem-moves">0</span></span>
+            <span>Pares: <span id="mem-pairs">0/8</span></span>
+            <button onclick="newMemory()" class="px-3 py-1.5 rounded-xl bg-deepblue-800 text-white">↻ Embaralhar</button>
+          </div>
+          <div id="mem-grid" class="mem-grid"></div>
+        </div>
+
+        <!-- JOGO 10 -->
+        <div id="game-panel-10" class="game-panel hidden space-y-5">
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-deepblue-900">10. Ahorcado</h3>
+            <p class="text-xs text-stone-500">Descubra a palavra em espanhol a partir da figura. Você tem 6 vidas. Escolha a categoria:</p>
+          </div>
+          <div id="hg-cats" class="flex flex-wrap gap-2"></div>
+          <div class="hg-top">
+            <svg id="hg-svg" viewBox="0 0 120 150" class="hg-svg" fill="none" stroke="#1B181F" stroke-width="4" stroke-linecap="round"></svg>
+            <div class="hg-mid">
+              <div id="hg-emoji" class="hg-emo"></div>
+              <div id="hg-word" class="hg-word"></div>
+              <div id="hg-msg" class="text-sm font-bold"></div>
+            </div>
+          </div>
+          <div id="hg-keys" class="hg-keys"></div>
+          <div class="flex gap-2">
+            <button onclick="hgHint()" class="flex-1 py-3 rounded-xl bg-terracotta-50 text-terracotta-700 text-sm font-bold">💡 Dica (revela uma letra, custa 1 vida)</button>
+            <button onclick="newHangman()" class="flex-1 py-3 rounded-xl bg-deepblue-800 text-white text-sm font-bold">↻ Nova palavra</button>
+          </div>
         </div>
       </div>
     </section>
@@ -2748,6 +2857,441 @@ service cloud.firestore {
       { es: 'Me gustaría un vaso de agua fría y una taza de café caliente.', pt: 'Treino de vogais abertas e claras.' }
     ];
 
+/* ===== CONTEÚDO EXTRA: gramática (30 por tópico), conversação (25), trava-línguas (25) ===== */
+(function () {
+  const T = GRAMMAR_TOPICS, V = VERB_DATABASE, KS = Object.keys(V);
+  const P = ['Yo', 'Tú', 'Él', 'Nosotros', 'Vosotros', 'Ellos'];
+  const mk = (q, ok, w1, w2, exp, i) => { const o = [w1, w2]; o.splice(i % 3, 0, ok); return { q, opts: o, correct: i % 3, exp: exp || ('Correto: ' + ok + '.') }; };
+  const add = (t, q, ok, w1, w2, exp) => T[t].quizzes.push(mk(q, ok, w1, w2, exp, T[t].quizzes.length));
+  const dsl = (t, s) => s.trim().split('\n').forEach(l => { const [q, ok, w1, w2, e] = l.split('|'); if (T[t].quizzes.length < 30) add(t, q, ok, w1, w2, e); });
+
+  // Conjugações geradas a partir da tabela de verbos do site
+  function verbs(t, keys, form, label, extra) {
+    let c = 0;
+    for (let r = 0; r < 6 && T[t].quizzes.length < 30; r++) for (const k of keys) {
+      if (T[t].quizzes.length >= 30) break;
+      const p = (r + KS.indexOf(k)) % 6, arr = V[k][form]; if (!arr) continue;
+      const ok = arr[p], wr = [...new Set(arr.filter((x, j) => j !== p && x !== ok))]; if (wr.length < 2) continue;
+      add(t, `Complete (${V[k].m}, ${label}): "${P[p]} ____ ${extra || ''}".`.replace(' "', ' "').replace(' ".', '".'), ok, wr[0], wr[wr.length - 1], `${V[k].m} no ${label}: ${P[p].toLowerCase()} ${ok}.`);
+    }
+  }
+  verbs(2, ['ser', 'estar', 'tener', 'hacer', 'ir'], 'pres', 'presente');
+  verbs(3, KS.filter(k => !['ser', 'estar', 'tener', 'hacer'].includes(k)), 'pres', 'presente');
+  verbs(4, KS, 'indef', 'pretérito indefinido');
+  // Futuro (regulares) + ir a
+  const irr = ['tener', 'hacer', 'poder', 'querer', 'decir', 'salir', 'venir', 'poner', 'saber', 'haber', 'caber'], suf = ['é', 'ás', 'á', 'emos', 'éis', 'án'];
+  KS.filter(k => !irr.includes(k)).forEach((k, n) => { if (T[5].quizzes.length >= 18) return; const p = (n * 2) % 6, f = suf.map(s => k + s); add(5, `Futuro simple (${V[k].m}): "${P[p]} ____".`, f[p], f[(p + 1) % 6], f[(p + 2) % 6], `${k} + ${suf[p]} = ${f[p]}.`); });
+  ['viajar', 'comer', 'estudiar', 'trabajar', 'cantar', 'cocinar'].forEach((inf, n) => [0, 2, 3, 5].forEach(p => { if (T[5].quizzes.length >= 30 || (n + p) % 2) return; const a = V.ir.pres; add(5, `Ir a + infinitivo: "${P[p]} ____ a ${inf} mañana."`, a[p], a[(p + 1) % 6], a[(p + 2) % 6], `Ir a + infinitivo: ${a[p]} a ${inf}.`); }));
+  let g = 0; while (T[5].quizzes.length < 30 && g++ < 40) { const k = KS.filter(x => !irr.includes(x))[g % 3], p = g % 6, f = suf.map(s => k + s); add(5, `Futuro simple (${V[k].m}), ${P[p].toLowerCase()}: "____".`, f[p], f[(p + 3) % 6], f[(p + 4) % 6], `${f[p]}.`); }
+
+  // Substantivos × artigos / adjetivos (gerados)
+  const N = 'libro m,casa f,coche m,mesa f,problema m,mano f,día m,foto f,mapa m,idioma m,canción f,ciudad f,viaje m,flor f,ojo m,llave f,gato m,silla f,amigo m,ventana f,plato m,playa f,tren m,tarde f,cuaderno m'.split(',').map(x => x.split(' '));
+  const pl = w => /[aeiouáéíóú]$/.test(w) ? w + 's' : w.replace(/ó$/, 'o') + 'es';
+  N.forEach(([w, gd], i) => {
+    const plr = i % 2, art = plr ? (gd === 'm' ? 'los' : 'las') : (gd === 'm' ? 'el' : 'la'), oth = plr ? (gd === 'm' ? 'las' : 'los') : (gd === 'm' ? 'la' : 'el'), num = plr ? (gd === 'm' ? 'el' : 'la') : (gd === 'm' ? 'los' : 'las');
+    if (T[0].quizzes.length < 30) add(0, `Complete: "____ ${plr ? pl(w) : w}"`, art, oth, num, `${w} é ${gd === 'm' ? 'masculino' : 'feminino'}: ${art} ${plr ? pl(w) : w}.`);
+  });
+  const A = 'bonito,nuevo,pequeño,rojo,blanco,barato,limpio,antiguo,viejo,famoso,caro,bueno'.split(',');
+  N.forEach(([w, gd], i) => {
+    if (T[6].quizzes.length >= 30) return;
+    const plr = (i + 1) % 2, adj = A[i % A.length], f = a => gd === 'f' ? a.replace(/o$/, 'a') : a, ok = f(adj) + (plr ? 's' : ''), art = plr ? (gd === 'm' ? 'Los' : 'Las') : (gd === 'm' ? 'El' : 'La');
+    const wrongG = (gd === 'f' ? adj : adj.replace(/o$/, 'a')) + (plr ? 's' : ''), wrongN = f(adj) + (plr ? '' : 's');
+    add(6, `Complete: "${art} ${plr ? pl(w) : w} ${plr ? 'son' : 'es'} ____ (${adj})."`, ok, wrongG, wrongN, `O adjetivo concorda em gênero e número: ${ok}.`);
+  });
+
+  // Exercícios escritos à mão
+  dsl(1, `
+___ somos de Brasil.|Nosotros|Vosotros|Ellos|Sujeito de "somos".
+¿Dónde vive ___? (você, formal)|usted|tú|vosotros|Tratamento formal: usted.
+A mí ___ gusta el café.|me|te|se|"A mí" pede "me".
+A ella ___ encantan los libros.|le|les|me|"A ella" pede "le".
+Dame el libro → "____ lo doy" (a você).|Te|Me|Se|"Te lo doy" = dou a você.
+Le doy el libro a Ana → "____ lo doy".|Se|Le|Les|Le + lo vira "se lo".
+Voy con ___ (eu) al cine.|conmigo|con mí|con yo|Forma especial: conmigo.
+Ven con ___ (tu) al cine.|contigo|con ti|con tú|Forma especial: contigo.
+___ sois muy amables. (vocês, Espanha)|Vosotros|Ustedes|Ellos|"Sois" combina com vosotros.
+Este regalo es para ___.|mí|yo|me|Depois de preposição: mí.
+Mis padres ___ quieren mucho. (a nós)|nos|os|les|Objeto de "nosotros": nos.
+¿Conoces a Pedro? — Sí, ____ conozco.|lo|le|la|Objeto direto masculino: lo.
+¿Ves a María? — Sí, ____ veo.|la|lo|le|Objeto direto feminino: la.
+¿Tienes mis llaves? — Sí, ____ tengo.|las|los|les|Llaves: feminino plural.
+Quiero el libro: voy a comprar____.|lo|le|se|Pronome junto ao infinitivo.
+____ llamo Ana.|Me|Te|Se|Verbo reflexivo: me llamo.
+¿Cómo ____ llamas?|te|me|se|Para tú: te llamas.
+Ella ____ levanta temprano.|se|me|te|Reflexivo de 3ª pessoa: se.
+Nosotros ____ vamos mañana.|nos|se|os|Reflexivo de 1ª plural: nos.
+___ son mis hermanas. (elas)|Ellas|Ellos|Ella|Feminino plural.
+A ellos ____ gusta bailar.|les|le|los|"A ellos" pede "les".
+¿Me ayudas? — Claro, ____ ayudo.|te|me|le|Respondendo a "me": te.
+Yo ____ lo digo a ti.|te|me|le|"Te lo digo".
+___ es mi hermano. (ele)|Él|Ella|Ellos|Masculino singular.
+¿Y ustedes? ___ vamos al cine.|Nosotros|Ellos|Tú|Quem fala inclui "nós".
+`);
+  dsl(7, `
+Voy ___ Madrid.|a|en|de|Direção: a.
+Vivo ___ São Paulo.|en|a|de|Lugar: en.
+Soy ___ Brasil.|de|en|a|Origem: de.
+Café ___ leche.|con|sin|por|"Con" = com.
+Viajo ___ avión.|en|con|por|Meio de transporte: en.
+Este regalo es ___ ti.|para|por|a|Destinatário: para.
+Gracias ___ tu ayuda.|por|para|de|Motivo: por.
+Trabajo de lunes ___ viernes.|a|en|por|"De... a" = de... a.
+Estudio ___ ser médico.|para|por|a|Finalidade: para.
+Camino ___ el parque.|por|para|de|Por onde: por.
+El libro está ___ la mesa. (em cima)|sobre|bajo|entre|Em cima de: sobre.
+El gato está escondido ___ la cama. (embaixo)|debajo de|encima de|dentro|Embaixo de: debajo de.
+Llego ___ las tres.|a|en|por|Hora: a.
+Nací ___ 1995.|en|a|de|Ano: en.
+Pienso ___ ti.|en|de|a|Pensar em: pensar en.
+Sueño ___ viajar.|con|en|de|Soñar con.
+Hablo ___ mi madre.|con|a|de|Falar com: hablar con.
+Empiezo ___ estudiar.|a|de|en|Empezar a + infinitivo.
+Acabo ___ llegar.|de|a|en|Acabar de + infinitivo.
+Depende ___ ti.|de|en|a|Depender de.
+Voy ___ cine.|al|a el|del|a + el = al.
+Vengo ___ trabajo.|del|de el|al|de + el = del.
+Pagué diez euros ___ el libro.|por|para|de|Preço/troca: por.
+Salgo ___ casa a las ocho.|de|a|en|Sair de: salir de.
+Espero ___ ti aquí.|a|por|en|Esperar a alguém: esperar a.
+`);
+  dsl(8, `
+¿___ te llamas?|Cómo|Qué|Cuál|Nome: cómo.
+¿___ años tienes?|Cuántos|Cuánto|Cuántas|Concorda com "años".
+¿___ vives?|Dónde|Cuándo|Quién|Lugar: dónde.
+¿___ es tu cumpleaños?|Cuándo|Dónde|Cómo|Tempo: cuándo.
+¿___ es tu comida favorita?|Cuál|Qué|Quién|Escolha entre várias: cuál.
+¿___ es esto?|Qué|Cuál|Quién|Definição: qué.
+¿___ es ese chico?|Quién|Qué|Cuál|Pessoa: quién.
+¿___ son esos chicos?|Quiénes|Quién|Cuáles|Plural de quién.
+¿___ cuesta el libro?|Cuánto|Cuántos|Cuántas|Preço: cuánto.
+¿___ hermanas tienes?|Cuántas|Cuántos|Cuánto|Feminino plural.
+¿Por ___ llegas tarde?|qué|que|cuál|"Por qué" = por que (pergunta).
+¿De ___ eres?|dónde|cómo|qué|"De dónde" = de onde.
+¿___ vas? (para onde)|Adónde|Dónde|Cuándo|Direção: adónde.
+¿Con ___ vives?|quién|qué|cuál|Com quem: con quién.
+¿A ___ hora sales?|qué|cuál|quién|"A qué hora".
+¿___ libros tienes?|Cuántos|Cuántas|Cuánto|Masculino plural.
+¿___ de estos dos prefieres?|Cuál|Qué|Cómo|Entre dois: cuál.
+¿___ haces los fines de semana?|Qué|Quién|Dónde|O quê: qué.
+¿___ estás? — Bien, gracias.|Cómo|Qué|Cuál|Estado: cómo.
+¿___ es la capital de España?|Cuál|Qué|Quién|Dado específico: cuál.
+¿Para ___ es este regalo?|quién|qué|cuándo|Para quem: para quién.
+¿___ tiempo tienes?|Cuánto|Cuántos|Cuántas|Tiempo: masculino singular.
+¿Desde ___ vives aquí?|cuándo|dónde|quién|Desde quando.
+¿___ pasó ayer?|Qué|Quién|Dónde|O que aconteceu: qué.
+¿___ cuesta esto?|Cuánto|Cuántos|Cuántas|Preço: cuánto.
+`);
+  dsl(9, `
+Quiero ir, ___ estoy cansado.|pero|sino|porque|Contraste: pero.
+No es azul, ___ verde.|sino|pero|porque|Corrige uma negação: sino.
+Estudio ___ quiero aprender.|porque|pero|sino|Causa: porque.
+Voy a la playa ___ llueva.|aunque|porque|sino|Concessão: aunque.
+Tengo hambre, ___ voy a comer.|entonces|aunque|sino|Consequência: entonces.
+No vino ayer, ___ hoy.|sino|pero|porque|Sino depois de negação.
+Salimos tarde ___ había tráfico.|porque|sino|entonces|Causa: porque.
+Hacía frío, ___ me puse el abrigo.|así que|aunque|sino|Consequência: así que.
+Quiero salir, ___ primero tengo que trabajar.|pero|sino|porque|Contraste: pero.
+Trabajo mucho; ___, estoy contento.|sin embargo|porque|así que|Contraste formal.
+Estudié mucho, ___ aprobé.|por eso|aunque|sino|Consequência: por eso.
+No hablo inglés ___ francés.|ni|sino|pero|Nem... nem: ni... ni.
+¿Quieres té ___ café?|o|y|pero|Alternativa: o.
+Ana ___ Luis son amigos.|y|o|pero|Adição: y.
+Padre ___ hijo.|e|y|o|Antes de som "i": e.
+Siete ___ ocho personas.|u|o|y|Antes de som "o": u.
+Es difícil, ___ lo voy a intentar.|pero|sino|porque|Contraste: pero.
+Primero estudio; ___, descanso.|después|aunque|sino|Sequência: después.
+No solo canta, ___ también baila.|sino|pero|porque|"No solo... sino también".
+Estoy cansado; ___, voy a dormir.|por lo tanto|aunque|sino|Conclusão: por lo tanto.
+Quiero comprarlo ___ no tengo dinero.|pero|sino|porque|Contraste: pero.
+Llegué tarde ___ perdí el tren.|porque|sino|aunque|Causa: porque.
+No quiero café, ___ té.|sino|pero|porque|Sino corrige a negação.
+Me gusta mucho; ___, es muy caro.|sin embargo|porque|sino|Contraste formal.
+Llueve ___ no tengo paraguas.|y|sino|aunque|Adição: y.
+`);
+
+  // Trava-línguas e frases (25 no total)
+  `Pablito clavó un clavito. ¿Qué clavito clavó Pablito?|Treino de CL e P.
+Pepe Pecas pica papas con un pico.|Treino do som P.
+Compré pocas copas, pero como compré pocas copas, pocas copas pagué.|Treino de P e C.
+Si Pancha plancha con cuatro planchas, ¿con cuántas planchas plancha Pancha?|Treino de PL e CH.
+El cielo está enladrillado, ¿quién lo desenladrillará?|Treino de L, D e R.
+Erre con erre cigarro, erre con erre barril; rápido ruedan los carros del ferrocarril.|Clássico para o R vibrante.
+Cuando cuentes cuentos, cuenta cuántos cuentos cuentas.|Treino de CU e NT.
+Poquito a poquito Paquito empaca poquitas copitas.|Treino de P e QU.
+La bruja Maruja barre bajo la barca blanca.|Treino de B e R.
+Jirafas jóvenes juegan junto al jardín de Juan.|Treino do J espanhol.
+Pedro Pérez pintor pinta preciosos paisajes por poco precio.|Treino de P e PR.
+Zapatero, a tus zapatos; cinco cocineros cocinan cinco cenas.|Treino de Z e C.
+Cuatro cuadros cuadrados, cuatro cuadros en cuadro.|Treino de CU e DR.
+Mi mamá me mima mucho y yo mimo mucho a mi mamá.|Treino do M.
+La llama de la llave llena de lluvia llegó a la calle.|Treino do LL.
+El niño del año come ñoquis en España.|Treino do Ñ.
+Si la sierva que te sirve no te sirve de sierva, ¿para qué sirve la sierva que no sirve para servirte?|Treino do S.
+Parra tenía una perra, Guerra tenía una parra; la perra de Parra subió a la parra de Guerra.|Treino do R e RR.
+Vivo en un valle verde y bebo agua de la vertiente.|Treino de B e V (mesmo som).
+El que poco coca, poco coca compra; como poco coco compro, poco coco coco.|Treino de C e QU.`.split('\n').forEach(l => { const [es, pt] = l.split('|'); PRONUNCIATION_PHRASES.push({ es, pt }); });
+
+  // Cenários de conversação (+15). Formato do passo: npcEs|npcPt|certoEs|certoPt|erradoEs|dica
+  const sc = (title, desc, steps) => CONVERSATION_SCENARIOS.push({ title: `${title.split(' ')[0]} ${CONVERSATION_SCENARIOS.length + 1}. ${title.split(' ').slice(1).join(' ')}`, desc, steps: steps.trim().split('\n').map(l => { const [ne, np, ge, gp, be, h] = l.split('|'); const choices = [{ es: ge, pt: gp, valid: true }]; if (be) choices.push({ es: be, pt: 'Frase inadequada ou com erro.', valid: false, hint: h }); return { npcEs: ne, npcPt: np, choices }; }) });
+  sc('📚 Livraria', 'Peça uma recomendação de livro.', `
+¡Hola! ¿Busca algún libro en especial?|Olá! Procura algum livro em especial?|Busco una novela de misterio. ¿Me recomienda alguna?|Procuro um romance de mistério. Recomenda algum?|Yo quiero libro bueno.|Diga "Busco una novela de..." e "¿Me recomienda...?".
+Esta es muy popular. Trata de un detective en Buenos Aires.|Este é muito popular. Fala de um detetive em Buenos Aires.|Suena interesante. ¿Tiene una edición de bolsillo?|Parece interessante. Tem edição de bolso?|Yo no gusta detective.|Use "No me gustan..." ou "Me interesa...".
+Sí, cuesta doce euros. ¿Algo más?|Sim, custa doze euros. Algo mais?|Nada más. ¿Puedo pagar con tarjeta?|Mais nada. Posso pagar com cartão?`);
+  sc('🎵 Conversa sobre Música', 'Fale dos seus gostos musicais.', `
+¿Qué música te gusta escuchar?|Que música você gosta de ouvir?|Me encanta el pop latino, sobre todo cuando salgo a correr.|Adoro pop latino, principalmente quando saio para correr.|Yo escucho muchas músicas.|"Música" não costuma ir no plural.
+¿Has ido a algún concierto?|Já foi a algum show?|Sí, fui a uno el año pasado y fue increíble.|Sim, fui a um no ano passado e foi incrível.|Sí, yo voy ayer.|Para o passado use o pretérito: "fui".
+¿Cuál es tu canción favorita?|Qual é a sua música favorita?|Cambia cada semana, pero ahora escucho esta todo el día.|Muda toda semana, mas agora ouço esta o dia todo.`);
+  sc('📺 Conversa sobre Séries', 'Recomende e comente séries.', `
+¿Qué series estás viendo últimamente?|Que séries você tem visto ultimamente?|Estoy viendo una serie española de suspense.|Estou vendo uma série espanhola de suspense.|Yo veo series muy.|Use "mucho" ou "estoy viendo".
+¿Cuántas temporadas tiene?|Quantas temporadas tem?|Tiene tres temporadas y ya terminé la segunda.|Tem três temporadas e já terminei a segunda.|Tem tres temporada.|Plural: "tres temporadas".
+¡No me cuentes el final!|Não me conte o final!|Tranquilo, no voy a hacer spoilers.|Tranquilo, não vou dar spoilers.`);
+  sc('🎬 Bilheteria do Cinema', 'Compre ingressos e pipoca.', `
+Buenas noches, ¿qué película desean ver?|Boa noite, que filme desejam ver?|Dos entradas para la película de las ocho, por favor.|Dois ingressos para o filme das oito, por favor.|Quiero dos billetes de película.|Diga "entradas" para cinema.
+¿Dónde prefieren sentarse?|Onde preferem sentar?|En el centro, no muy cerca de la pantalla.|No centro, não muito perto da tela.|Sentar en frente.|Use "sentarme/sentarnos".
+Son quince euros. ¿Desean palomitas?|São quinze euros. Desejam pipoca?|Sí, unas palomitas medianas, por favor.|Sim, uma pipoca média, por favor.`);
+  sc('⚽ Papo de Futebol', 'Comente o jogo de ontem.', `
+¿Viste el partido de anoche?|Viu o jogo de ontem à noite?|Sí, lo vi. ¡Qué final tan emocionante!|Sim, vi. Que final emocionante!|Sí, yo vejo el jogo.|Evite portunhol: "vi el partido".
+¿Quién ganó?|Quem ganhou?|Ganó mi equipo por dos a uno.|Meu time ganhou por dois a um.|Ganhó mi time.|"Ganó" e "equipo".
+¿Vas al estadio el domingo?|Vai ao estádio no domingo?|Claro, ya tengo las entradas.|Claro, já tenho os ingressos.`);
+  sc('🏖️ Aluguel na Praia', 'Alugue guarda-sol e espreguiçadeiras.', `
+Buenos días, ¿desea alquilar una sombrilla?|Bom dia, deseja alugar um guarda-sol?|Sí, dos tumbonas y una sombrilla para todo el día.|Sim, duas espreguiçadeiras e um guarda-sol o dia todo.|Quiero alquilar guarda-sol.|"Sombrilla" é guarda-sol.
+Son veinte euros en total.|São vinte euros no total.|¿Hay un chiringuito cerca para comer algo?|Há um quiosque perto para comer algo?
+Sí, a cien metros a la derecha.|Sim, a cem metros à direita.|Gracias, ¡que tenga un buen día!|Obrigado, tenha um bom dia!`);
+  sc('🛒 Supermercado', 'Encontre produtos e pague.', `
+¿Le ayudo a encontrar algo?|Posso ajudar a encontrar algo?|Sí, ¿dónde están los productos lácteos?|Sim, onde ficam os laticínios?|¿Onde fica leche?|Use "¿Dónde está/están...?".
+Al fondo, pasillo cinco, junto a los congelados.|Ao fundo, corredor cinco, ao lado dos congelados.|Muchas gracias. ¿Tienen pan sin gluten?|Muito obrigado. Têm pão sem glúten?
+¿Necesita bolsa?|Precisa de sacola?|No, traigo mi propia bolsa, gracias.|Não, trouxe minha sacola, obrigado.`);
+  sc('🏦 No Banco', 'Abra uma conta corrente.', `
+Buenos días, ¿en qué puedo ayudarle?|Bom dia, em que posso ajudar?|Quisiera abrir una cuenta corriente.|Gostaria de abrir uma conta corrente.|Yo quiero abrir conta.|"Cuenta corriente" é conta corrente.
+Necesito su documento y un comprobante de domicilio.|Preciso do seu documento e de um comprovante de residência.|Aquí los tengo. ¿Tiene alguna comisión mensual?|Aqui estão. Tem alguma taxa mensal?
+No, la cuenta es gratuita.|Não, a conta é gratuita.|Perfecto, muchas gracias.|Perfeito, muito obrigado.`);
+  sc('📱 Conserto de Celular', 'Explique o problema do telefone.', `
+¿Qué problema tiene su teléfono?|Qual é o problema do seu telefone?|La pantalla está rota y la batería no carga bien.|A tela está quebrada e a bateria não carrega bem.|Mi celular é roto.|Use "está roto" e "pantalla".
+Podemos arreglarlo en dos días.|Podemos consertar em dois dias.|¿Cuánto cuesta la reparación?|Quanto custa o conserto?
+Son sesenta euros.|São sessenta euros.|De acuerdo, lo dejo aquí.|Combinado, deixo aqui.`);
+  sc('💇 Cabeleireiro', 'Peça um corte de cabelo.', `
+¿Qué se va a hacer hoy?|O que vai fazer hoje?|Quiero cortarme el pelo, solo las puntas.|Quero cortar o cabelo, só as pontas.|Quiero cortar mi cabelo.|"Pelo" é cabelo; "cortarme el pelo".
+¿Quiere el flequillo más corto?|Quer a franja mais curta?|No, déjelo como está, por favor.|Não, deixe como está, por favor.
+Listo, ¿qué le parece?|Pronto, o que achou?|Me encanta, muchas gracias.|Adorei, muito obrigado.`);
+  sc('🏋️ Academia', 'Informe-se sobre aulas e matrícula.', `
+Bienvenido, ¿es su primera vez?|Bem-vindo, é a sua primeira vez?|Sí, quisiera información sobre las clases.|Sim, gostaria de informações sobre as aulas.|Sí, yo quero aula.|"Quisiera información".
+Hay yoga, spinning y pilates.|Há yoga, spinning e pilates.|Me interesa el pilates. ¿A qué hora es?|Me interessa o pilates. A que horas é?
+A las siete de la tarde.|Às sete da noite.|Perfecto, quiero inscribirme.|Perfeito, quero me matricular.`);
+  sc('🎉 Conhecendo Gente na Festa', 'Apresente-se e puxe papo.', `
+Hola, no nos conocemos. Soy Marta.|Olá, não nos conhecemos. Sou a Marta.|Mucho gusto, me llamo Alex y soy de Brasil.|Muito prazer, me chamo Alex e sou do Brasil.|Yo me chama Alex.|Use "me llamo".
+¿Y a qué te dedicas?|E com o que você trabalha?|Trabajo en diseño gráfico, hago manuales técnicos.|Trabalho com design gráfico, faço manuais técnicos.
+¡Qué interesante! ¿Quieres algo de beber?|Que interessante! Quer algo para beber?|Sí, un refresco, por favor. Gracias.|Sim, um refrigerante, por favor. Obrigado.`);
+  sc('🚆 Estação de Trem', 'Compre passagem de ida e volta.', `
+Buenas tardes, ¿adónde viaja?|Boa tarde, para onde viaja?|Un billete de ida y vuelta a Barcelona, por favor.|Uma passagem de ida e volta para Barcelona, por favor.|Una passagem para Barcelona.|Em espanhol: "billete".
+Hay uno a las 10:30. ¿Clase turista?|Há um às 10:30. Classe turista?|Sí, turista. ¿De qué andén sale?|Sim, turista. De qual plataforma sai?
+Del andén 6.|Da plataforma 6.|Muchas gracias, ¡buen día!|Muito obrigado, bom dia!`);
+  sc('🏠 Alugando Apartamento', 'Pergunte sobre aluguel.', `
+Hola, ¿le interesa el piso?|Olá, o apartamento lhe interessa?|Sí, ¿cuántas habitaciones tiene?|Sim, quantos quartos tem?|¿Cuantos cuartos hay?|Na Espanha: "habitaciones".
+Dos habitaciones y un baño.|Dois quartos e um banheiro.|¿Cuánto es el alquiler al mes?|Quanto é o aluguel por mês?
+Seiscientos euros, gastos aparte.|Seiscentos euros, despesas à parte.|¿Puedo visitarlo mañana?|Posso visitá-lo amanhã?`);
+  sc('🎨 Museu', 'Compre entradas e peça audioguia.', `
+Buenas, ¿desea una entrada general?|Olá, deseja uma entrada geral?|Sí, dos entradas. ¿Hay descuento para estudiantes?|Sim, dois ingressos. Há desconto para estudantes?|Dois entradas estudiante.|Use "dos entradas".
+Sí, con carné de estudiante.|Sim, com carteirinha de estudante.|Aquí tiene mi carné. ¿Dónde está la exposición?|Aqui está minha carteirinha. Onde fica a exposição?
+En la segunda planta, junto a las escaleras.|No segundo andar, junto às escadas.|¿Hay audioguía en portugués?|Há audioguia em português?`);
+})();
+
+/* ===== JOGO 8: SUDOKU (fácil / médio / difícil) ===== */
+const SDK_NUM = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve'];
+const SDK_LVL = { facil: ['🌱 Fácil', 44], medio: ['🌼 Médio', 35], dificil: ['🌶️ Difícil', 28] };
+const SDK_XP = { facil: 40, medio: 80, dificil: 120 };
+let sdk = { sol: [], cur: [], given: [], sel: -1, mist: 0, hints: 0, secs: 0, diff: 'facil', done: false, timer: null };
+function sdkCands(g, i) {
+  const r = Math.floor(i / 9), c = i % 9, used = new Set();
+  for (let k = 0; k < 9; k++) { used.add(g[r * 9 + k]); used.add(g[k * 9 + c]); }
+  const br = r - r % 3, bc = c - c % 3;
+  for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) used.add(g[(br + a) * 9 + bc + b]);
+  return [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(v => !used.has(v));
+}
+function sdkCount(g, limit) {
+  let n = 0;
+  (function rec() {
+    let best = -1, bc = null;
+    for (let i = 0; i < 81; i++) if (!g[i]) { const c = sdkCands(g, i); if (!bc || c.length < bc.length) { best = i; bc = c; if (!c.length) return; } }
+    if (best < 0) { n++; return; }
+    for (const v of bc) { g[best] = v; rec(); g[best] = 0; if (n >= limit) return; }
+  })();
+  return n;
+}
+function sdkSolved() {
+  const sh = a => a.sort(() => Math.random() - .5), g3 = sh([0, 1, 2]);
+  const rows = [], cols = [];
+  sh([0, 1, 2]).forEach(b => sh([0, 1, 2]).forEach(r => rows.push(b * 3 + r)));
+  sh([0, 1, 2]).forEach(b => sh([0, 1, 2]).forEach(c => cols.push(b * 3 + c)));
+  const dig = sh([1, 2, 3, 4, 5, 6, 7, 8, 9]), out = [];
+  rows.forEach(r => cols.forEach(c => out.push(dig[(r * 3 + Math.floor(r / 3) + c) % 9])));
+  return out;
+}
+function newSudoku(diff) {
+  sdk.diff = diff || sdk.diff;
+  const sol = sdkSolved(), puz = [...sol], keep = SDK_LVL[sdk.diff][1];
+  let removed = 0;
+  [...Array(81).keys()].sort(() => Math.random() - .5).forEach(i => {
+    if (81 - removed <= keep) return;
+    const v = puz[i]; puz[i] = 0;
+    if (sdkCount([...puz], 2) !== 1) puz[i] = v; else removed++;
+  });
+  clearInterval(sdk.timer);
+  sdk = { ...sdk, sol, cur: [...puz], given: puz.map(v => v > 0), sel: -1, mist: 0, hints: 0, secs: 0, done: false };
+  sdk.timer = setInterval(() => { const p = document.getElementById('game-panel-8'); if (!sdk.done && p && !p.classList.contains('hidden') && !document.hidden) { sdk.secs++; sdkInfo(); } }, 1000);
+  renderSudoku();
+}
+function sdkInfo() {
+  const el = document.getElementById('sdk-info'); if (!el) return;
+  el.textContent = `⏱ ${String(Math.floor(sdk.secs / 60)).padStart(2, '0')}:${String(sdk.secs % 60).padStart(2, '0')} · ❌ ${sdk.mist} · 💡 ${sdk.hints}`;
+}
+function renderSudoku() {
+  document.querySelectorAll('.sdk-lvl[data-sdk]').forEach(b => b.classList.toggle('on', b.dataset.sdk === sdk.diff));
+  const sv = sdk.sel >= 0 ? sdk.cur[sdk.sel] : 0, sr = Math.floor(sdk.sel / 9), sc = sdk.sel % 9;
+  const grid = document.getElementById('sdk-grid'); grid.innerHTML = '';
+  sdk.cur.forEach((v, i) => {
+    const r = Math.floor(i / 9), c = i % 9, b = document.createElement('button');
+    let cls = 'sdk-cell';
+    if (c % 3 === 2 && c < 8) cls += ' br'; if (r % 3 === 2 && r < 8) cls += ' bb';
+    if (sdk.given[i]) cls += ' g';
+    if (v && v !== sdk.sol[i]) cls += ' bad';
+    if (sdk.sel >= 0) {
+      if (i === sdk.sel) cls += ' sel';
+      else if (sv && v === sv) cls += ' same';
+      else if (r === sr || c === sc || (Math.floor(r / 3) === Math.floor(sr / 3) && Math.floor(c / 3) === Math.floor(sc / 3))) cls += ' rel';
+    }
+    b.className = cls; b.textContent = v || ''; b.onclick = () => { sdk.sel = i; renderSudoku(); };
+    grid.appendChild(b);
+  });
+  const cnt = Array(10).fill(0); sdk.cur.forEach((v, i) => { if (v && v === sdk.sol[i]) cnt[v]++; });
+  document.getElementById('sdk-pad').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n =>
+    `<button class="sdk-pad" ${cnt[n] >= 9 ? 'disabled' : ''} onclick="sdkInput(${n})"><b>${n}</b><small>${SDK_NUM[n]}</small></button>`).join('') +
+    `<button class="sdk-pad" onclick="sdkInput(0)"><b>⌫</b><small>borrar</small></button>`;
+  sdkInfo();
+}
+function sdkInput(n) {
+  if (sdk.done || sdk.sel < 0 || sdk.given[sdk.sel] || sdk.cur[sdk.sel] === sdk.sol[sdk.sel]) return;
+  sdk.cur[sdk.sel] = n;
+  if (n && n !== sdk.sol[sdk.sel]) { sdk.mist++; sfx('no'); }
+  else if (n) { sfx('ok'); speakText(SDK_NUM[n]); }
+  renderSudoku(); sdkCheckWin();
+}
+function sdkHint() {
+  if (sdk.done) return;
+  let i = sdk.sel;
+  if (i < 0 || sdk.cur[i] === sdk.sol[i]) i = sdk.cur.findIndex((v, k) => v !== sdk.sol[k]);
+  if (i < 0) return;
+  sdk.sel = i; sdk.cur[i] = sdk.sol[i]; sdk.hints++; renderSudoku(); sdkCheckWin();
+}
+function sdkCheckWin() {
+  if (!sdk.cur.every((v, i) => v === sdk.sol[i])) return;
+  sdk.done = true; clearInterval(sdk.timer);
+  addXP(SDK_XP[sdk.diff], `Sudoku ${SDK_LVL[sdk.diff][0]}`);
+  showToast('🏆 ¡Felicidades! Sudoku completo!', 'success'); burstConfetti(innerWidth / 2, innerHeight / 2);
+}
+document.addEventListener('keydown', e => {
+  const p = document.getElementById('game-panel-8'); if (!p || p.classList.contains('hidden') || sdk.sel < 0) return;
+  if (/^[1-9]$/.test(e.key)) sdkInput(+e.key);
+  else if (e.key === 'Backspace' || e.key === 'Delete') sdkInput(0);
+  else if (e.key.startsWith('Arrow')) { e.preventDefault(); const d = { ArrowUp: -9, ArrowDown: 9, ArrowLeft: -1, ArrowRight: 1 }[e.key], n = sdk.sel + d; if (n >= 0 && n < 81 && !(d === 1 && n % 9 === 0) && !(d === -1 && sdk.sel % 9 === 0)) { sdk.sel = n; renderSudoku(); } }
+});
+
+/* ===== JOGO 9: MEMÓRIA POR CATEGORIA ===== */
+const emoHTML = e => e[0] === '#' ? `<span class="swatch" style="background:${e}"></span>` : e;
+  const MEM = {
+  cores: ['🎨 Cores', [['#E53935', 'rojo'], ['#1E5BE0', 'azul'], ['#2FB557', 'verde'], ['#FFD400', 'amarillo'], ['#FF8A00', 'naranja'], ['#8E44AD', 'morado'], ['#1B181F', 'negro'], ['#FFFFFF', 'blanco']]],
+  cuerpo: ['🖐️ Corpo', [['👁️', 'ojo'], ['👂', 'oreja'], ['👃', 'nariz'], ['👄', 'boca'], ['🖐️', 'mano'], ['🦶', 'pie'], ['🦷', 'diente'], ['🧠', 'cerebro']]],
+  animales: ['🐶 Animais', [['🐶', 'perro'], ['🐱', 'gato'], ['🐴', 'caballo'], ['🐮', 'vaca'], ['🐔', 'gallina'], ['🐟', 'pez'], ['🐦', 'pájaro'], ['🐷', 'cerdo']]],
+  oficios: ['👩‍⚕️ Profissões', [['👨‍⚕️', 'médico'], ['👩‍🏫', 'profesora'], ['👨‍🍳', 'cocinero'], ['👮', 'policía'], ['👩‍🚒', 'bombera'], ['👨‍🔧', 'mecánico'], ['🧑‍🎨', 'artista'], ['👩‍✈️', 'piloto']]],
+  frutas: ['🍎 Frutas', [['🍎', 'manzana'], ['🍌', 'plátano'], ['🍇', 'uva'], ['🍓', 'fresa'], ['🍊', 'naranja'], ['🍉', 'sandía'], ['🍍', 'piña'], ['🍒', 'cereza']]],
+  comida: ['🍞 Comida', [['🍞', 'pan'], ['🧀', 'queso'], ['🥛', 'leche'], ['🍚', 'arroz'], ['🥚', 'huevo'], ['🍕', 'pizza'], ['☕', 'café'], ['💧', 'agua']]],
+  ropa: ['👕 Roupas', [['👕', 'camiseta'], ['👖', 'pantalones'], ['👗', 'vestido'], ['👟', 'zapatillas'], ['🧢', 'gorra'], ['🧦', 'calcetines'], ['🧥', 'abrigo'], ['👓', 'gafas']]],
+  transporte: ['🚗 Transportes', [['🚗', 'coche'], ['🚌', 'autobús'], ['🚲', 'bicicleta'], ['✈️', 'avión'], ['🚆', 'tren'], ['🚢', 'barco'], ['🛵', 'moto'], ['🚕', 'taxi']]],
+  clima: ['☀️ Clima', [['☀️', 'sol'], ['🌧️', 'lluvia'], ['❄️', 'nieve'], ['💨', 'viento'], ['☁️', 'nube'], ['🌈', 'arcoíris'], ['⚡', 'rayo'], ['🌙', 'luna']]],
+  casa: ['🛏️ Casa', [['🛏️', 'cama'], ['🪑', 'silla'], ['🚪', 'puerta'], ['🪟', 'ventana'], ['🛁', 'bañera'], ['🔑', 'llave'], ['💡', 'lámpara'], ['📺', 'televisión']]]
+};
+let mem = { cat: 'cores', cards: [], open: [], lock: false, moves: 0, pairs: 0, total: 8 };
+function newMemory(cat) {
+  mem.cat = cat || mem.cat;
+  const pool = mem.cat === 'mix' ? Object.values(MEM).flatMap(c => c[1]).sort(() => Math.random() - .5).slice(0, 8) : MEM[mem.cat][1];
+  mem.cards = pool.flatMap(([e, w], k) => [{ k, t: e, e: 1 }, { k, t: w, e: 0 }]).sort(() => Math.random() - .5);
+  mem.open = []; mem.lock = false; mem.moves = 0; mem.pairs = 0; mem.total = pool.length;
+  document.getElementById('mem-cats').innerHTML = [...Object.entries(MEM).map(([k, v]) => [k, v[0]]), ['mix', '🎲 Mistura']].map(([k, n]) =>
+    `<button class="sdk-lvl ${k === mem.cat ? 'on' : ''}" onclick="newMemory('${k}')">${n}</button>`).join('');
+  renderMemory();
+}
+function renderMemory() {
+  document.getElementById('mem-moves').textContent = mem.moves;
+  document.getElementById('mem-pairs').textContent = `${mem.pairs}/${mem.total}`;
+  document.getElementById('mem-grid').innerHTML = mem.cards.map((c, i) =>
+    `<button class="mem-card ${c.on ? 'on' : ''} ${c.done ? 'done' : ''}" onclick="flipMem(${i})" aria-label="carta ${i + 1}"><div class="mem-in"><div class="mem-f">?</div><div class="mem-b ${c.e ? 'emo' : 'wrd'}">${c.e ? emoHTML(c.t) : c.t}</div></div></button>`).join('');
+}
+function flipMem(i) {
+  const c = mem.cards[i]; if (mem.lock || c.on || c.done) return;
+  c.on = true; mem.open.push(i); renderMemory();
+  if (mem.open.length < 2) { if (!c.e) speakText(c.t); return; }
+  mem.moves++; const [a, b] = mem.open.map(x => mem.cards[x]);
+  if (a.k === b.k) {
+    a.done = b.done = true; mem.open = []; mem.pairs++; sfx('ok'); speakText(a.e ? b.t : a.t);
+    if (mem.pairs === mem.total) { addXP(60, 'Jogo da Memória'); showToast(`🏆 ¡Felicidades! Terminou em ${mem.moves} jogadas!`, 'success'); burstConfetti(innerWidth / 2, innerHeight / 2); }
+  } else {
+    mem.lock = true; sfx('no');
+    setTimeout(() => { a.on = b.on = false; mem.open = []; mem.lock = false; renderMemory(); }, 900);
+  }
+  renderMemory();
+}
+
+/* ===== JOGO 10: AHORCADO (usa as categorias do Jogo da Memória) ===== */
+const HG_ABC = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('');
+let hg = { cat: 'cores', word: '', norm: '', emo: '', guess: [], wrong: 0, done: false };
+const hgNorm = w => w.replace(/ñ/g, '#').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/#/g, 'ñ').toUpperCase();
+function newHangman(cat) {
+  hg.cat = cat || hg.cat;
+  const pool = hg.cat === 'mix' ? Object.values(MEM).flatMap(c => c[1]) : MEM[hg.cat][1];
+  const [emo, word] = pool.filter(p => p[1] !== hg.word)[Math.floor(Math.random() * (pool.length - 1))];
+  hg = { ...hg, emo, word, norm: hgNorm(word), guess: [], wrong: 0, done: false };
+  document.getElementById('hg-cats').innerHTML = [...Object.entries(MEM).map(([k, v]) => [k, v[0]]), ['mix', '🎲 Mistura']].map(([k, n]) =>
+    `<button class="sdk-lvl ${k === hg.cat ? 'on' : ''}" onclick="newHangman('${k}')">${n}</button>`).join('');
+  renderHangman();
+}
+function renderHangman() {
+  const w = hg.wrong, p = (n, s) => (w >= n ? s : '');
+  document.getElementById('hg-svg').innerHTML =
+    `<line x1="10" y1="145" x2="110" y2="145"/><line x1="30" y1="145" x2="30" y2="10"/><line x1="30" y1="10" x2="85" y2="10"/><line x1="85" y1="10" x2="85" y2="28"/>` +
+    p(1, '<circle cx="85" cy="40" r="12"/>') + p(2, '<line x1="85" y1="52" x2="85" y2="95"/>') + p(3, '<line x1="85" y1="62" x2="65" y2="82"/>') +
+    p(4, '<line x1="85" y1="62" x2="105" y2="82"/>') + p(5, '<line x1="85" y1="95" x2="68" y2="125"/>') + p(6, '<line x1="85" y1="95" x2="102" y2="125"/>');
+  document.getElementById('hg-emoji').innerHTML = emoHTML(hg.emo);
+  const lost = hg.wrong >= 6;
+  document.getElementById('hg-word').textContent = hg.word.split('').map((ch, i) => (hg.guess.includes(hg.norm[i]) || lost) ? ch.toUpperCase() : '_').join(' ');
+  document.getElementById('hg-msg').textContent = hg.done ? (lost ? `😢 Era "${hg.word}". Tente outra!` : `🎉 ¡Muy bien! "${hg.word}"`) : `❤️ ${'❤️'.repeat(6 - hg.wrong).slice(2)}${'🖤'.repeat(hg.wrong)}`;
+  document.getElementById('hg-keys').innerHTML = HG_ABC.map(l => {
+    const used = hg.guess.includes(l), ok = used && hg.norm.includes(l);
+    return `<button class="hg-key ${used ? (ok ? 'ok' : 'no') : ''}" ${used || hg.done ? 'disabled' : ''} onclick="hgGuess('${l}')">${l}</button>`;
+  }).join('');
+}
+function hgGuess(l) {
+  if (hg.done || hg.guess.includes(l)) return;
+  hg.guess.push(l);
+  if (!hg.norm.includes(l)) { hg.wrong++; sfx('no'); } else sfx('ok');
+  if (hg.wrong >= 6) { hg.done = true; speakText(hg.word); }
+  else if ([...hg.norm].every(c => hg.guess.includes(c))) {
+    hg.done = true; speakText(hg.word); addXP(40 + (6 - hg.wrong) * 5, 'Ahorcado');
+    burstConfetti(innerWidth / 2, innerHeight / 2);
+  }
+  renderHangman();
+}
+function hgHint() {
+  if (hg.done) return;
+  const miss = [...new Set(hg.norm)].filter(c => !hg.guess.includes(c));
+  hg.guess.push(miss[Math.floor(Math.random() * miss.length)]); hg.wrong++;
+  if (hg.wrong >= 6) { hg.done = true; speakText(hg.word); }
+  else if ([...hg.norm].every(c => hg.guess.includes(c))) { hg.done = true; speakText(hg.word); addXP(30, 'Ahorcado'); burstConfetti(innerWidth / 2, innerHeight / 2); }
+  renderHangman();
+}
+document.addEventListener('keydown', e => {
+  const p = document.getElementById('game-panel-10'); if (!p || p.classList.contains('hidden') || e.ctrlKey || e.metaKey) return;
+  const l = e.key.toUpperCase(); if (HG_ABC.includes(l)) hgGuess(l);
+});
+
     /* 65+ FALSOS AMIGOS */
     const FALSE_FRIENDS_DICT = [
       { es: 'Embarazada', pt: 'Grávida', looks: 'Embaraçada', exEs: 'Mi hermana está embarazada de siete meses.', exPt: 'Minha irmã está grávida de sete meses.' },
@@ -3049,9 +3593,12 @@ service cloud.firestore {
       if (num === 1) initGame1();
       if (num === 2) initGame2();
       if (num === 4) initGame4();
-      if (num === 5) initGame5();
+      if (num === 5) nextGame5();
       if (num === 6) initGame6();
-      if (num === 7) initGame7();
+      if (num === 7) nextGame7();
+      if (num === 8) { if (!sdk.sol.length) newSudoku(); else renderSudoku(); }
+      if (num === 10) { if (!hg.word) newHangman(); else renderHangman(); }
+      if (num === 9) { if (!mem.cards.length) newMemory(); else renderMemory(); }
     }
 
     // JOGO 1
@@ -3063,13 +3610,13 @@ service cloud.firestore {
       const ptCol = [...round].sort(() => Math.random() - 0.5);
 
       document.getElementById('g1-es-col').innerHTML = esCol.map(it => `
-        <button onclick="pickG1Es('${it.es}', this)" id="g1-es-${it.es}" class="w-full p-3.5 rounded-2xl border border-sand-200 bg-sand-50 hover:border-terracotta-500 font-bold text-sm text-deepblue-900 transition">
+        <button onclick="pickG1Es('${it.es}', this)" id="g1-es-${it.es}" class="g1-card">
           ${it.es}
         </button>
       `).join('');
 
       document.getElementById('g1-pt-col').innerHTML = ptCol.map(it => `
-        <button onclick="pickG1Pt('${it.es}', '${it.pt}')" id="g1-pt-${it.es}" class="w-full p-3.5 rounded-2xl border border-sand-200 bg-white hover:border-deepblue-700 font-semibold text-sm text-deepblue-800 transition">
+        <button onclick="pickG1Pt('${it.es}', '${it.pt}')" id="g1-pt-${it.es}" class="g1-card">
           ${it.pt}
         </button>
       `).join('');
@@ -3079,12 +3626,12 @@ service cloud.firestore {
       if (g1Matched.includes(es)) return;
       g1SelEs = es;
       speakText(es, 1.0, btn);
-      document.querySelectorAll('[id^="g1-es-"]').forEach(b => {
+      document.querySelectorAll('button[id^="g1-es-"]').forEach(b => {
         const w = b.id.replace('g1-es-', '');
         if (!g1Matched.includes(w)) {
           b.className = w === es
-            ? 'w-full p-3.5 rounded-2xl border-2 border-terracotta-500 bg-terracotta-50 font-bold text-sm text-terracotta-800 transition'
-            : 'w-full p-3.5 rounded-2xl border border-sand-200 bg-sand-50 font-bold text-sm text-deepblue-900 transition';
+            ? 'g1-card sel'
+            : 'g1-card';
         }
       });
     }
@@ -3094,13 +3641,13 @@ service cloud.firestore {
       if (g1Matched.includes(targetEs)) return;
       if (g1SelEs === targetEs) {
         g1Matched.push(targetEs);
-        document.getElementById(`g1-es-${targetEs}`).className = 'w-full p-3.5 rounded-2xl border border-olive-600 bg-olive-100 font-bold text-sm text-olive-700 opacity-75';
-        document.getElementById(`g1-pt-${targetEs}`).className = 'w-full p-3.5 rounded-2xl border border-olive-600 bg-olive-100 font-bold text-sm text-olive-700 opacity-75';
+        document.getElementById(`g1-es-${targetEs}`).className = 'g1-card ok';
+        document.getElementById(`g1-pt-${targetEs}`).className = 'g1-card ok';
         g1SelEs = null;
         addXP(10, `Combine palavras: ${targetEs}`);
         if (g1Matched.length === 5) showToast('🎉 Rodada completa! +50 XP!', 'success');
       } else {
-        showToast('Não combina! Tente outro par.', 'warning');
+        sfx('no'); showToast('Não combina! Tente outro par.', 'warning');
       }
     }
 
@@ -3140,7 +3687,7 @@ service cloud.firestore {
           addXP(15, `Palavra embaralhada: ${g2Curr.word}`);
         } else {
           fb.classList.add('bg-rose-100', 'text-rose-800');
-          fb.textContent = `❌ Formou "${formed}". Clique em Limpar Letras e tente novamente!`;
+          sfx('no'); fb.textContent = `❌ Formou "${formed}". Clique em Limpar Letras e tente novamente!`;
         }
       }
     }
@@ -3260,13 +3807,13 @@ service cloud.firestore {
         addXP(20, `Sopa de letras: ${match}`);
         if (g4Found.length === g4Targets.length) { showToast('🏆 ¡Felicidades! Encontraste todas las palabras!', 'success'); burstConfetti(innerWidth / 2, innerHeight / 2); }
       } else {
-        showToast('Nenhuma palavra da lista nessa seleção.', 'info');
+        sfx('no'); showToast('Nenhuma palavra da lista nessa seleção.', 'info');
       }
       renderG4();
     }
 
     // JOGO 5
-    let g5Idx = 0, g5Sel = [], g5Bank = [];
+    let g5Idx = Math.floor(Math.random() * G5_SENTENCES.length), g5Sel = [], g5Bank = [], g5Bag = [];
     function initGame5() {
       const item = G5_SENTENCES[g5Idx];
       document.getElementById('g5-pt-prompt').textContent = item.pt;
@@ -3303,7 +3850,10 @@ service cloud.firestore {
       }
     }
 
-    function nextGame5() { g5Idx = (g5Idx + 1) % G5_SENTENCES.length; initGame5(); }
+    function nextGame5() {
+      if (!g5Bag.length) g5Bag = [...G5_SENTENCES.keys()].filter(i => i !== g5Idx).sort(() => Math.random() - 0.5);
+      g5Idx = g5Bag.pop(); initGame5();
+    }
 
     // JOGO 6
     let g6Idx = 0, g6Score = 0;
@@ -3335,7 +3885,7 @@ service cloud.firestore {
     function nextGame6() { g6Idx = (g6Idx + 1) % G6_LISTENING.length; initGame6(); speakText(G6_LISTENING[g6Idx].es); }
 
     // JOGO 7
-    let g7Idx = 0;
+    let g7Idx = Math.floor(Math.random() * G7_ERRORS.length), g7Bag = [];
     function initGame7() {
       const item = G7_ERRORS[g7Idx];
       document.getElementById('g7-wrong-sentence').textContent = `"${item.wrong}"`;
@@ -3362,7 +3912,10 @@ service cloud.firestore {
       }
     }
 
-    function nextGame7() { g7Idx = (g7Idx + 1) % G7_ERRORS.length; initGame7(); }
+    function nextGame7() {
+      if (!g7Bag.length) g7Bag = [...G7_ERRORS.keys()].filter(i => i !== g7Idx).sort(() => Math.random() - 0.5);
+      g7Idx = g7Bag.pop(); initGame7();
+    }
 
     /* =========================================================================
        9. ÁREA 05: CONVERSAÇÃO
@@ -3440,10 +3993,10 @@ service cloud.firestore {
     function chooseConversationReply(idx) {
       const sc = CONVERSATION_SCENARIOS[activeConvIdx];
       const chosen = sc.steps[convStep].choices[idx];
-      if (!chosen.valid) { showToast(`⚠️ Dica: ${chosen.hint}`, 'warning'); return; }
+      if (!chosen.valid) { sfx('no'); showToast(`⚠️ Dica: ${chosen.hint}`, 'warning'); return; }
 
       convHistory.push({ sender: 'user', es: chosen.es, pt: chosen.pt });
-      speakText(chosen.es);
+      sfx('ok'); speakText(chosen.es);
       convStep++;
 
       if (convStep < sc.steps.length) {
@@ -3737,8 +4290,35 @@ service cloud.firestore {
         setTimeout(() => c.remove(), 1200);
       }
     }
+    /* ===== Sons de acerto e erro ===== */
+    let sfxOn = true, _ac = null;
+    try { sfxOn = localStorage.getItem('sfxOn') !== '0'; } catch (e) {}
+    function sfx(type) {
+      if (!sfxOn) return;
+      try {
+        _ac = _ac || new (window.AudioContext || window.webkitAudioContext)();
+        if (_ac.state === 'suspended') _ac.resume();
+        const ok = type === 'ok', notes = ok ? [[659, 0], [880, .09], [1175, .18]] : [[262, 0], [196, .16]], t0 = _ac.currentTime;
+        notes.forEach(([f, d]) => {
+          const o = _ac.createOscillator(), g = _ac.createGain();
+          o.type = ok ? 'triangle' : 'square'; o.frequency.value = f;
+          g.gain.setValueAtTime(0.0001, t0 + d); g.gain.exponentialRampToValueAtTime(ok ? .18 : .07, t0 + d + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + d + (ok ? .22 : .3));
+          o.connect(g); g.connect(_ac.destination); o.start(t0 + d); o.stop(t0 + d + .32);
+        });
+      } catch (e) {}
+    }
+    function toggleSfx() {
+      sfxOn = !sfxOn; try { localStorage.setItem('sfxOn', sfxOn ? '1' : '0'); } catch (e) {}
+      document.getElementById('sfx-toggle').textContent = sfxOn ? '🔔' : '🔕'; if (sfxOn) sfx('ok');
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      const b = document.createElement('button'); b.id = 'sfx-toggle'; b.title = 'Sons de acerto e erro'; b.setAttribute('aria-label', 'Ligar ou desligar sons');
+      b.textContent = sfxOn ? '🔔' : '🔕'; b.onclick = toggleSfx; document.body.appendChild(b);
+    });
+    const _logErr = logErrorItem;
+    logErrorItem = function () { sfx('no'); return _logErr.apply(this, arguments); };
     const _addXP = addXP;
-    addXP = function () { burstConfetti(innerWidth - 90, 40); return _addXP.apply(this, arguments); };
+    addXP = function () { sfx('ok'); burstConfetti(innerWidth - 90, 40); return _addXP.apply(this, arguments); };
 
     const STICKERS = {
       hero: [['hola','#2FB557',4,'4%','12%'],['sí','#FF9F0A',-8,'86%','14%'],['vale','#FB97CF',-5,'7%','82%'],['¿por qué?','#1B181F',6,'80%','84%']],
