@@ -1178,10 +1178,34 @@ service cloud.firestore {
     let cloudSyncDebounce = null;
     let lastCloudSyncTime = null;
 
+    /* Data LOCAL (fuso do aparelho), não UTC: vira à meia-noite do seu horário */
+    function todayStr(d = new Date()) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    /* Ofensiva = dias seguidos COM atividade (calculada a partir do calendário de atividades).
+       Se hoje ainda não estudou, a ofensiva de ontem continua viva até o fim do dia. */
+    function computeStreak() {
+      const act = state.activityMap || {};
+      const d = new Date();
+      if (!(act[todayStr(d)] > 0)) d.setDate(d.getDate() - 1);
+      let n = 0;
+      while (act[todayStr(d)] > 0) { n++; d.setDate(d.getDate() - 1); }
+      return n;
+    }
+    /* Vira o dia em tempo real (site aberto na virada da meia-noite, ou voltando à aba) */
+    function checkDayRollover() {
+      const today = todayStr();
+      if (state.lastDate === today) return;
+      state.lastDate = today;
+      state.todayCount = 0;
+      saveState(false);
+      renderProgressPage();
+    }
+
     let state = {
       xp: 0,
-      streak: 1,
-      lastDate: new Date().toISOString().split('T')[0],
+      streak: 0,
+      lastDate: todayStr(),
       todayCount: 0,
       dailyTarget: 10,
       accent: 'es-ES',
@@ -1222,18 +1246,16 @@ service cloud.firestore {
 
         if (parsed) {
           state = { ...state, ...parsed };
-          const today = new Date().toISOString().split('T')[0];
+          const today = todayStr();
+          // dados antigos gravados em UTC podem ter data "do futuro": move para hoje
+          const act = state.activityMap || (state.activityMap = {});
+          Object.keys(act).forEach(k => { if (k > today) { act[today] = (act[today] || 0) + act[k]; delete act[k]; } });
           if (state.lastDate !== today) {
-            const yesterday = new Date();
-            yesterday.setDate(yesterday.getDate() - 1);
-            const yStr = yesterday.toISOString().split('T')[0];
-            state.streak = (state.lastDate === yStr) ? state.streak + 1 : 1;
             state.lastDate = today;
             state.todayCount = 0;
-            saveState(false);
           }
+          saveState(false);
         } else {
-          state.activityMap[state.lastDate] = 1;
           saveState(false);
         }
       } catch (e) { console.error(e); }
@@ -1413,7 +1435,8 @@ service cloud.firestore {
             ...state,
             ...remote,
             xp: Math.max(state.xp || 0, remote.xp || 0),
-            streak: Math.max(state.streak || 1, remote.streak || 1),
+            streak: 0,
+            lastDate: state.lastDate,
             todayCount: Math.max(state.todayCount || 0, (remote.lastDate === state.lastDate ? (remote.todayCount || 0) : 0)),
             completedLessons: mergedLessons,
             savedVocabIds: mergedSaved,
@@ -1534,7 +1557,7 @@ service cloud.firestore {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `estudio-espanol-backup-${new Date().toISOString().split('T')[0]}.json`;
+      a.download = `estudio-espanol-backup-${todayStr()}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('Arquivo de backup .JSON baixado!', 'success');
@@ -1666,7 +1689,8 @@ service cloud.firestore {
     }
 
     function refreshAllCounters() {
-      const today = new Date().toISOString().split('T')[0];
+      const today = todayStr();
+      state.streak = computeStreak();
       document.getElementById('top-streak').textContent = state.streak;
       document.getElementById('top-xp').textContent = state.xp;
       document.getElementById('daily-goal-count').textContent = state.todayCount;
@@ -1685,7 +1709,7 @@ service cloud.firestore {
     }
 
     function addXP(amount, description = '') {
-      const today = new Date().toISOString().split('T')[0];
+      const today = todayStr();
       state.xp += amount;
       state.todayCount += 1;
       state.activityMap[today] = (state.activityMap[today] || 0) + 1;
@@ -1721,7 +1745,7 @@ service cloud.firestore {
 
     function resetAllAppData() {
       state = {
-        xp: 0, streak: 1, lastDate: new Date().toISOString().split('T')[0],
+        xp: 0, streak: 0, lastDate: todayStr(),
         todayCount: 0, dailyTarget: 10, accent: 'es-ES', activityMap: {},
         completedLessons: [], savedVocabIds: ['v1', 'v2', 'v3'], fcStatus: {},
         errorNotebook: [], historyLog: [], updatedAt: Date.now()
@@ -4549,6 +4573,7 @@ Mi casa es más grande que tu.|Minha casa é maior que a sua.|Mi casa es más gr
     }
 
     function renderProgressPage() {
+      state.streak = computeStreak();
       document.getElementById('prog-xp').textContent = state.xp;
       document.getElementById('prog-streak').textContent = state.streak;
       document.getElementById('prog-lessons').textContent = state.completedLessons.length;
@@ -4567,7 +4592,7 @@ Mi casa es más grande que tu.|Minha casa é maior que a sua.|Mi casa es más gr
       hm.innerHTML = '';
       for (let i = 27; i >= 0; i--) {
         const d = new Date(); d.setDate(d.getDate() - i);
-        const key = d.toISOString().split('T')[0];
+        const key = todayStr(d);
         const count = state.activityMap[key] || 0;
         let cls = 'bg-sand-100 border-sand-200';
         if (count >= 1 && count <= 3) cls = 'bg-terracotta-100 border-terracotta-200';
@@ -4745,6 +4770,11 @@ Mi casa es más grande que tu.|Minha casa é maior que a sua.|Mi casa es más gr
       renderPronunciationModule();
       renderFalseFriendsTable();
       renderProgressPage();
+
+      // vira o dia em tempo real
+      setInterval(checkDayRollover, 30000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) checkDayRollover(); });
+      window.addEventListener('focus', checkDayRollover);
 
       lucide.createIcons();
     });
