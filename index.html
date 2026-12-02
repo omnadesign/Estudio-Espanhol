@@ -51,6 +51,12 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .ws-cell { user-select: none; -webkit-user-select: none; }
 
+    html.star-on,html.star-on *{cursor:none!important}
+    #star-cursor{position:fixed;left:0;top:0;width:32px;height:32px;margin:-16px 0 0 -16px;z-index:9999;pointer-events:none;opacity:0;transition:opacity .15s;will-change:transform}
+    #star-cursor.show{opacity:1}
+    #star-cursor svg{width:100%;height:100%;display:block;transition:transform .18s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 2px 0 rgba(27,24,31,.25))}
+    #star-cursor.hov svg{transform:scale(1.35) rotate(18deg)}
+    #star-cursor.down svg{transform:scale(.78) rotate(-14deg)}
     #sfx-toggle{position:fixed;left:.9rem;bottom:.9rem;z-index:60;width:2.8rem;height:2.8rem;border-radius:50%;background:var(--cream);border:3px solid var(--ink);font-size:1.2rem;box-shadow:0 4px 0 rgba(27,24,31,.2)}
     .swatch{display:inline-block;width:.85em;height:.85em;border-radius:.22em;border:3px solid var(--ink);vertical-align:middle}
     .g1-card,.g1-card:hover,.g1-card:active{transform:none!important;box-shadow:none!important}
@@ -76,7 +82,9 @@
     .sdk-cell.rel{background:#FFF1B8} .sdk-cell.g.rel{background:#FBE48A}
     .sdk-cell.same{background:#FF9F0A;color:var(--ink)}
     .sdk-cell.sel{background:var(--pink);color:var(--ink)}
-    .sdk-cell.bad{background:#FFCFBA;color:#A82804}
+    .sdk-cell.bad{background:#FFE3D6;color:#A82804}
+    .sdk-cell.flash-ok{background:#5ED38A!important;color:#0B4D24!important;transition:background-color .2s}
+    .sdk-cell.flash-bad{background:#FF6B5E!important;color:#fff!important;transition:background-color .2s}
     .sdk-cell:hover,.sdk-cell:active,.mem-card,.mem-card:hover,.mem-card:active{transform:none!important}
     .sdk-padbox{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;width:min(100%,28rem);margin:0 auto}
     .sdk-pad{padding:.4rem 0;border-radius:.9rem;background:var(--yellow);color:var(--ink);display:flex;flex-direction:column;align-items:center;line-height:1.1}
@@ -775,7 +783,7 @@ service cloud.firestore {
         <div id="game-panel-5" class="game-panel hidden space-y-5">
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="font-serif text-2xl font-bold text-deepblue-900">5. Monte a Frase (20 Frases)</h3>
+              <h3 class="font-serif text-2xl font-bold text-deepblue-900">5. Monte a Frase (50 Frases)</h3>
               <p class="text-xs text-stone-500">Ordene as palavras para traduzir corretamente.</p>
             </div>
             <button onclick="speakText(G5_SENTENCES[g5Idx].es, 1.0, this)" class="px-3 py-1.5 rounded-xl bg-terracotta-50 text-terracotta-700 text-xs font-bold flex items-center gap-1">
@@ -826,7 +834,7 @@ service cloud.firestore {
         <!-- JOGO 7 -->
         <div id="game-panel-7" class="game-panel hidden space-y-5">
           <div>
-            <h3 class="font-serif text-2xl font-bold text-deepblue-900">7. Encontre o Erro (12 Frases Anti-Portunhol)</h3>
+            <h3 class="font-serif text-2xl font-bold text-deepblue-900">7. Encontre o Erro (50 Frases Anti-Portunhol)</h3>
             <p class="text-xs text-stone-500">Identifique o erro típico de brasileiros e escolha a forma natural em espanhol.</p>
           </div>
           <div class="bg-rose-50/70 border border-rose-200 p-5 rounded-2xl">
@@ -2674,6 +2682,111 @@ service cloud.firestore {
       { pt: 'Qual é o seu sobrenome?', es: '¿Cuál es tu apellido?' }
     ];
 
+    /* ===== Mais conteúdo para os jogos 2, 3, 4, 5 e 6 ===== */
+    let g2Bag = [], g3Bag = [], g4Bag = [], g6Bag = [];
+    (function () {
+      const rows = s => s.trim().split('\n').map(l => l.split('|'));
+      rows(`CAMISETA|Camiseta
+ZAPATOS|Sapatos
+ESCUELA|Escola
+HERMANO|Irmão
+VERANO|Verão
+INVIERNO|Inverno
+ESTRELLA|Estrela
+CAMINO|Caminho
+JARDÍN|Jardim
+PLÁTANO|Banana
+CEREZA|Cereja
+TORTUGA|Tartaruga
+CONEJO|Coelho
+OVEJA|Ovelha
+PUERTA|Porta
+ESCALERA|Escada
+COCINA|Cozinha
+ABUELA|Avó
+SOMBRERO|Chapéu
+MOCHILA|Mochila
+PAPELERA|Lixeira
+LLUVIA|Chuva
+BUFANDA|Cachecol
+CALCETÍN|Meia
+ALMOHADA|Travesseiro
+TOALLA|Toalha
+CEPILLO|Escova
+PESCADO|Peixe (comida)
+CUMPLEAÑOS|Aniversário
+VENTILADOR|Ventilador`).forEach(([word, hint]) => { if (!G2_WORDS.some(w => w.word === word)) G2_WORDS.push({ word, hint }); });
+      rows(`Como se diz "Cadeira" em espanhol?|Silla|Mesa|Cama|Puerta
+O que significa "Ratón"?|Camundongo|Gato|Coelho|Pássaro
+Tradução de "Cumpleaños":|Aniversário|Compromisso|Cumprimento|Casamento
+O que significa "Salir"?|Sair|Salvar|Subir|Sentar
+Como se diz "Janela"?|Ventana|Puerta|Pared|Techo
+"Mañana" pode significar:|Manhã ou amanhã|Somente manhã|Noite|Tarde
+O que significa "Cartera"?|Carteira|Cartaz|Carta|Caderno
+Como se diz "Gato" no plural?|Gatos|Gatoes|Gates|Gatas
+"Tengo" é do verbo:|Tener|Tenir|Tomar|Tocar
+Como se diz "Obrigado" quando se agradece?|Gracias|Obligado|Agradecer|Perdón
+O que é "Cuchara"?|Colher|Faca|Garfo|Prato
+"Largo" em espanhol significa:|Comprido|Largo|Grande|Curto
+Como se diz "Vinte"?|Veinte|Viente|Venti|Veintidós
+O que significa "Hambre"?|Fome|Sede|Sono|Frio
+Qual artigo vai com "mapa"?|El|La|Los|Las
+Como se diz "Quinta-feira"?|Jueves|Martes|Viernes|Miércoles
+O que significa "Rubio"?|Loiro|Rubro|Rico|Ruivo
+"Ahora" significa:|Agora|Hora|Ontem|Antes
+Como se diz "Desculpe"?|Perdón|Perdão|Desculpa|Lo siento mucho
+"Éxito" significa:|Sucesso|Saída|Exame|Exceção
+Como se diz "Eu sou brasileiro"?|Soy brasileño|Estoy brasileño|Tengo brasileño|Hago brasileño
+O que significa "Oficina" em espanhol?|Escritório|Oficina mecânica|Ofício|Oficial
+Como se diz "Sobrancelha"?|Ceja|Cejilla|Pestaña|Ojera
+Como se diz "Escada"?|Escalera|Escada|Escalada|Escaleta
+Como se diz "Pente"?|Peine|Pente|Peinado|Pelo
+Como se diz "Jantar" (verbo)?|Cenar|Jantar|Cenaro|Comer
+"Postre" significa:|Sobremesa|Posto|Porto|Pós
+Na pergunta "¿Qué hora es?", o que se quer saber?|Que horas são|Que dia é|Que tempo faz|Qual é o seu nome
+"Tener razón" significa:|Ter razão|Ter motivos para sair|Ser razoável|Dar razão a outro
+Como se diz "Livro" no plural?|Libros|Libres|Libras|Libroses
+"Embarazada" NÃO significa:|Envergonhada|Grávida|Gestante|Com bebê a caminho
+Como se diz "Quarto" (dormitório)?|Habitación|Cuarto de baño|Cocina|Sala
+Como se diz "Trabalho"?|Trabajo|Trabalho|Travajo|Trabaljo
+O que significa "Cena"?|Jantar|Cena de filme|Ceia de Natal|Cenário
+Como se diz "Joelho"?|Rodilla|Codo|Tobillo|Muñeca
+"Vaso" em espanhol é:|Copo|Vaso sanitário|Jarra|Garrafa
+Como se diz "Verão"?|Verano|Invierno|Otoño|Primavera`).forEach(([q, ...opts]) => { if (!G3_QUESTIONS.some(x => x.q === q)) G3_QUESTIONS.push({ q, opts, ans: 0 }); });
+      'ZAPATO CAMISA BOLSA FRESA PLATO VASO COCINA JARDIN CALLE BARCO NIEVE ARBOL FLOR CIELO MANO OJOS PELO BOCA NARIZ DEDO CAFE TORTA HUEVO ARROZ SALA ESPEJO LAPIZ GORRA PUENTE SILLA'.split(' ')
+        .forEach(w => { if (!G4_WORD_BANK.includes(w)) G4_WORD_BANK.push(w); });
+      rows(`Eu preciso comprar pão e leite.|Necesito comprar pan y leche.
+Qual é o seu nome?|¿Cómo te llamas?
+Meu irmão trabalha em um banco.|Mi hermano trabaja en un banco.
+Nós moramos perto da praia.|Vivimos cerca de la playa.
+Você fala português?|¿Hablas portugués?
+Estou procurando um apartamento barato.|Estoy buscando un piso barato.
+O ônibus sai às oito da manhã.|El autobús sale a las ocho de la mañana.
+Ela gosta de ouvir música no carro.|A ella le gusta escuchar música en el coche.
+Quanto custa esta camiseta?|¿Cuánto cuesta esta camiseta?
+Amanhã vou visitar meus avós.|Mañana voy a visitar a mis abuelos.
+Eu não entendo o que você diz.|No entiendo lo que dices.
+Pode falar mais devagar, por favor?|¿Puedes hablar más despacio, por favor?
+A reunião começa às três da tarde.|La reunión empieza a las tres de la tarde.
+Tenho uma reserva para duas pessoas.|Tengo una reserva para dos personas.
+O filme foi muito divertido.|La película fue muy divertida.
+Eles estão jantando na cozinha.|Ellos están cenando en la cocina.
+Preciso de um copo de água fria.|Necesito un vaso de agua fría.
+Meu telefone está sem bateria.|Mi móvil se ha quedado sin batería.
+Vamos ao parque no domingo.|Vamos al parque el domingo.
+Ela perdeu as chaves de casa.|Ella perdió las llaves de casa.
+Você já conhece Madri?|¿Ya conoces Madrid?
+Quero um quarto com vista para o mar.|Quiero una habitación con vistas al mar.
+Hoje choveu o dia inteiro.|Hoy ha llovido todo el día.
+O médico me receitou um remédio.|El médico me recetó una medicina.
+Nós nos vemos na semana que vem.|Nos vemos la semana que viene.
+Meu pai está lendo o jornal.|Mi padre está leyendo el periódico.
+A loja fecha às nove da noite.|La tienda cierra a las nueve de la noche.
+Eu sempre tomo café da manhã.|Siempre desayuno por la mañana.
+Pode me indicar o caminho até o museu?|¿Puede indicarme el camino al museo?
+Faz dois anos que moro aqui.|Hace dos años que vivo aquí.`).forEach(([pt, es]) => { if (!G5_SENTENCES.some(x => x.es === es)) G5_SENTENCES.push({ pt, es }); });
+    })();
+
     const G6_LISTENING = G5_SENTENCES.map((s, i) => {
       const others = G5_SENTENCES.filter((_, idx) => idx !== i).sort(() => Math.random() - 0.5).slice(0, 3).map(o => o.pt);
       return { es: s.es, pt: s.pt, wrong: others };
@@ -3140,7 +3253,7 @@ function newSudoku(diff) {
     if (sdkCount([...puz], 2) !== 1) puz[i] = v; else removed++;
   });
   clearInterval(sdk.timer);
-  sdk = { ...sdk, sol, cur: [...puz], given: puz.map(v => v > 0), sel: -1, mist: 0, hints: 0, secs: 0, done: false };
+  sdk = { ...sdk, sol, cur: [...puz], given: puz.map(v => v > 0), flash: {}, sel: -1, mist: 0, hints: 0, secs: 0, done: false };
   sdk.timer = setInterval(() => { const p = document.getElementById('game-panel-8'); if (!sdk.done && p && !p.classList.contains('hidden') && !document.hidden) { sdk.secs++; sdkInfo(); } }, 1000);
   renderSudoku();
 }
@@ -3158,6 +3271,7 @@ function renderSudoku() {
     if (c % 3 === 2 && c < 8) cls += ' br'; if (r % 3 === 2 && r < 8) cls += ' bb';
     if (sdk.given[i]) cls += ' g';
     if (v && v !== sdk.sol[i]) cls += ' bad';
+    if (sdk.flash && sdk.flash[i]) cls += ' flash-' + sdk.flash[i];
     if (sdk.sel >= 0) {
       if (i === sdk.sel) cls += ' sel';
       else if (sv && v === sv) cls += ' same';
@@ -3177,6 +3291,12 @@ function sdkInput(n) {
   sdk.cur[sdk.sel] = n;
   if (n && n !== sdk.sol[sdk.sel]) { sdk.mist++; sfx('no'); }
   else if (n) { sfx('ok'); speakText(SDK_NUM[n]); }
+  if (n) {
+    const i = sdk.sel, tok = Date.now(); sdk.flash = sdk.flash || {};
+    sdk.flash[i] = n === sdk.sol[i] ? 'ok' : 'bad'; sdk.flash['t' + i] = tok;
+    const ref = sdk.flash;
+    setTimeout(() => { if (sdk.flash === ref && ref['t' + i] === tok) { delete ref[i]; renderSudoku(); } }, 4000);
+  } else if (sdk.flash) delete sdk.flash[sdk.sel];
   renderSudoku(); sdkCheckWin();
 }
 function sdkHint() {
@@ -3312,6 +3432,59 @@ document.addEventListener('keydown', e => {
   const p = document.getElementById('game-panel-10'); if (!p || p.classList.contains('hidden') || e.ctrlKey || e.metaKey) return;
   const l = e.key.toUpperCase(); if (HG_ABC.includes(l)) hgGuess(l);
 });
+
+    /* ===== Mais frases para o jogo 7 (Encontre o Erro) ===== */
+    (function () {
+      `Estoy con sueño.|Estou com sono.|Tengo sueño.|Estoy sueño.|Hago sueño.|Sono usa o verbo TENER.
+Me gusta mucho los gatos.|Gosto muito de gatos.|Me gustan mucho los gatos.|Me gusto los gatos.|Yo gusto los gatos.|Gustar concorda com o que agrada: gatos, gustan.
+Voy en la escuela.|Vou à escola.|Voy a la escuela.|Voy de la escuela.|Voy por escuela.|Direção usa a preposição "a".
+Yo tengo que de estudiar.|Tenho que estudar.|Tengo que estudiar.|Tengo de que estudiar.|Tengo que a estudiar.|Tener que + infinitivo, sem preposição extra.
+La problema es difícil.|O problema é difícil.|El problema es difícil.|Lo problema es difícil.|Un problema son difícil.|Problema é masculino: el problema.
+Ella es muy bonito.|Ela é muito bonita.|Ella es muy bonita.|Ella está muy bonito.|Ella es muy bonitas.|O adjetivo concorda em gênero: bonita.
+Ayer yo voy al cine.|Ontem fui ao cinema.|Ayer fui al cine.|Ayer iré al cine.|Ayer iba el cine.|Ontem pede o passado: fui.
+Mañana yo fui a trabajar.|Amanhã vou trabalhar.|Mañana voy a trabajar.|Mañana iba trabajar.|Mañana fue trabajar.|Futuro próximo: ir a + infinitivo.
+Tengo muchas hambre.|Tenho muita fome.|Tengo mucha hambre.|Tengo muy hambre.|Tengo mucho hambre.|Hambre é feminino: mucha hambre.
+Yo gusto del café.|Eu gosto de café.|Me gusta el café.|Yo gusta el café.|Yo gusto café.|Gustar: me gusta + coisa.
+Cuando llegué, ya salen.|Quando cheguei, já tinham saído.|Cuando llegué, ya habían salido.|Cuando llegué, ya saldrán.|Cuando llegué, ya salir.|Ação anterior a outra no passado: pluscuamperfecto.
+No tengo ninguna dinero.|Não tenho dinheiro nenhum.|No tengo ningún dinero.|No tengo ningunos dineros.|No tengo nada dinero.|Dinero é masculino: ningún dinero.
+Estoy aquí desde dos horas.|Estou aqui há duas horas.|Estoy aquí desde hace dos horas.|Estoy aquí hace de dos horas.|Estoy aquí há dos horas.|"Desde hace" indica duração.
+Yo soy de acuerdo.|Eu estou de acordo.|Estoy de acuerdo.|Tengo de acuerdo.|Hago de acuerdo.|A expressão fixa é "estar de acuerdo".
+Voy a pie a la trabajo.|Vou a pé ao trabalho.|Voy a pie al trabajo.|Voy a pie en el trabajo.|Voy de pie a trabajo.|A + el = al, e trabajo é masculino.
+Los manos están sucias.|As mãos estão sujas.|Las manos están sucias.|Los manos están sucios.|Las manos están sucios.|Mano é feminino: las manos.
+Necesito de ayuda.|Preciso de ajuda.|Necesito ayuda.|Necesito a ayuda.|Necesito por ayuda.|Necesitar não leva "de" antes do objeto.
+Me llamo de Pedro.|Me chamo Pedro.|Me llamo Pedro.|Me llamo a Pedro.|Soy llamo Pedro.|Me llamo + nome, sem "de".
+Estudio cada días.|Estudo todos os dias.|Estudio todos los días.|Estudio todo los días.|Estudio todos días.|Use "todos los días".
+Ayer comí muchos pan.|Ontem comi muito pão.|Ayer comí mucho pan.|Ayer comí mucha pan.|Ayer comí muy pan.|Pan é masculino singular: mucho pan.
+No me gusta nada fruta.|Não gosto de nenhuma fruta.|No me gusta ninguna fruta.|No me gusta nadie fruta.|No me gusta ningún fruta.|Fruta é feminino: ninguna fruta.
+¿Cuánto años tienes?|Quantos anos você tem?|¿Cuántos años tienes?|¿Cuántas años tienes?|¿Qué años tienes?|Años é masculino plural: cuántos.
+Mi cumpleaños es en 5 de mayo.|Meu aniversário é em 5 de maio.|Mi cumpleaños es el 5 de mayo.|Mi cumpleaños es a 5 de mayo.|Mi cumpleaños es por 5 de mayo.|Datas usam o artigo "el".
+Yo he ido ayer al cine.|Fui ontem ao cinema.|Ayer fui al cine.|Ayer he ido al cine.|Ayer iba al cine.|"Ayer" pede o pretérito indefinido.
+Lo siento, no tengo tempo.|Sinto muito, não tenho tempo.|Lo siento, no tengo tiempo.|Lo siento, no tengo hora.|Lo siento, no tengo tiempos.|Tempo = tiempo.
+Tú tienes razão.|Você tem razão.|Tú tienes razón.|Tú estás razón.|Tú eres razón.|Razão = razón, com TENER.
+Quiero un copo de agua.|Quero um copo de água.|Quiero un vaso de agua.|Quiero una copa de agua.|Quiero un vasa de agua.|Copo = vaso; copa é taça.
+Soy casado con ella.|Sou casado com ela.|Estoy casado con ella.|Tengo casado con ella.|Hago casado con ella.|Estado civil: estar casado.
+Mis padres son muy cariñoso.|Meus pais são muito carinhosos.|Mis padres son muy cariñosos.|Mis padres es muy cariñosos.|Mis padres son muy cariñosa.|Plural concorda: padres, cariñosos.
+Quiero que tú vienes.|Quero que você venha.|Quiero que vengas.|Quiero que vendrás.|Quiero que vienes tú.|Querer que + subjuntivo.
+Espero que hace sol.|Espero que faça sol.|Espero que haga sol.|Espero que hará sol.|Espero que hizo sol.|Esperar que + subjuntivo.
+Ojalá que llueve.|Tomara que chova.|Ojalá llueva.|Ojalá lloverá.|Ojalá llovió.|Ojalá + subjuntivo.
+Me duele las muelas.|Doem-me os dentes.|Me duelen las muelas.|Me dolen las muelas.|Me duele los muelas.|Doler concorda com o plural: duelen.
+Yo no sé donde estás.|Não sei onde você está.|No sé dónde estás.|Yo no sé adonde estás.|No sé de dónde estás.|Pergunta indireta: dónde, com acento.
+Hay muchos personas en la calle.|Há muitas pessoas na rua.|Hay muchas personas en la calle.|Hay mucha personas en la calle.|Hay muchos persona en la calle.|Persona é feminino: muchas personas.
+Vamos para el cine esta noche.|Vamos ao cinema esta noite.|Vamos al cine esta noche.|Vamos por el cine esta noche.|Vamos de el cine esta noche.|Destino: a + el = al.
+Estoy muy ocupada, no puedo hablar agora.|Estou muito ocupada, não posso falar agora.|Estoy muy ocupada, no puedo hablar ahora.|Estoy muy ocupada, no puedo hablar agora mismo.|Estoy muy ocupada, no puedo hablar ahorita.|Agora = ahora.
+Quiero ver a el médico.|Quero ver o médico.|Quiero ver al médico.|Quiero ver el médico.|Quiero ver de el médico.|A + el = al.
+Mi casa es más grande que tu.|Minha casa é maior que a sua.|Mi casa es más grande que la tuya.|Mi casa es más grande que tuya.|Mi casa es mayor que tu.|Posse: la tuya.`.split('\n').forEach(l => {
+        const [wrong, intent, ok, w1, w2, exp] = l.split('|');
+        if (!G7_ERRORS.some(x => x.wrong === wrong)) G7_ERRORS.push({ wrong, intent, opts: [ok, w1, w2], correct: 0, exp });
+      });
+    })();
+
+    /* Embaralha a posição da resposta certa (gramática e Encontre o Erro) a cada carregamento */
+    (function () {
+      const shuf = q => { const o = q.opts.map((t, i) => ({ t, ok: i === q.correct })).sort(() => Math.random() - 0.5); q.opts = o.map(x => x.t); q.correct = o.findIndex(x => x.ok); };
+      GRAMMAR_TOPICS.forEach(t => t.quizzes.forEach(shuf));
+      G7_ERRORS.forEach(shuf);
+    })();
 
     /* 65+ FALSOS AMIGOS */
     const FALSE_FRIENDS_DICT = [
@@ -3615,7 +3788,7 @@ document.addEventListener('keydown', e => {
       if (num === 2) initGame2();
       if (num === 4) initGame4();
       if (num === 5) nextGame5();
-      if (num === 6) initGame6();
+      if (num === 6) { pickG6(); initGame6(); }
       if (num === 7) nextGame7();
       if (num === 8) { if (!sdk.sol.length) newSudoku(); else renderSudoku(); }
       if (num === 10) { if (!hg.word) newHangman(); else renderHangman(); }
@@ -3675,7 +3848,8 @@ document.addEventListener('keydown', e => {
     // JOGO 2
     let g2Curr = null, g2Pool = [], g2Chosen = [], g2Score = 0;
     function initGame2() {
-      g2Curr = G2_WORDS[Math.floor(Math.random() * G2_WORDS.length)];
+      if (!g2Bag.length) g2Bag = [...G2_WORDS.keys()].filter(i => G2_WORDS[i] !== g2Curr).sort(() => Math.random() - 0.5);
+      g2Curr = G2_WORDS[g2Bag.pop()];
       document.getElementById('g2-hint').textContent = g2Curr.hint;
       document.getElementById('g2-feedback').classList.add('hidden');
       g2Pool = g2Curr.word.split('').map((ch, i) => ({ id: i, ch })).sort(() => Math.random() - 0.5);
@@ -3739,7 +3913,8 @@ document.addEventListener('keydown', e => {
     }
 
     function nextG3() {
-      g3Curr = G3_QUESTIONS[Math.floor(Math.random() * G3_QUESTIONS.length)];
+      if (!g3Bag.length) g3Bag = [...G3_QUESTIONS.keys()].filter(i => G3_QUESTIONS[i] !== g3Curr).sort(() => Math.random() - 0.5);
+      g3Curr = G3_QUESTIONS[g3Bag.pop()];
       document.getElementById('g3-question').textContent = g3Curr.q;
       const opts = g3Curr.opts.map((t, i) => ({ t, ok: i === g3Curr.ans })).sort(() => Math.random() - 0.5);
       document.getElementById('g3-options').innerHTML = opts.map(o => `
@@ -3767,7 +3942,8 @@ document.addEventListener('keydown', e => {
     function initGame4() {
       const size = G4_SIZE;
       g4Grid = Array.from({ length: size }, () => Array(size).fill(''));
-      g4Targets = [...G4_WORD_BANK].sort(() => Math.random() - 0.5).slice(0, 8);
+      g4Targets = [];
+      while (g4Targets.length < 8) { if (!g4Bag.length) g4Bag = [...G4_WORD_BANK].sort(() => Math.random() - 0.5).filter(w => !g4Targets.includes(w)); g4Targets.push(g4Bag.pop()); }
       g4Found = []; g4Start = null; g4FoundCells = new Set();
       const dirs = [[0, 1], [1, 0], [1, 1]];
       g4Targets.forEach(word => {
@@ -3877,7 +4053,8 @@ document.addEventListener('keydown', e => {
     }
 
     // JOGO 6
-    let g6Idx = 0, g6Score = 0;
+    let g6Idx = Math.floor(Math.random() * G6_LISTENING.length), g6Score = 0;
+    function pickG6() { if (!g6Bag.length) g6Bag = [...G6_LISTENING.keys()].filter(i => i !== g6Idx).sort(() => Math.random() - 0.5); g6Idx = g6Bag.pop(); }
     function initGame6() {
       const item = G6_LISTENING[g6Idx];
       document.getElementById('g6-feedback').classList.add('hidden');
@@ -3903,7 +4080,7 @@ document.addEventListener('keydown', e => {
       }
     }
 
-    function nextGame6() { g6Idx = (g6Idx + 1) % G6_LISTENING.length; initGame6(); speakText(G6_LISTENING[g6Idx].es); }
+    function nextGame6() { pickG6(); initGame6(); speakText(G6_LISTENING[g6Idx].es); }
 
     // JOGO 7
     let g7Idx = Math.floor(Math.random() * G7_ERRORS.length), g7Bag = [];
@@ -4338,6 +4515,21 @@ document.addEventListener('keydown', e => {
     window.addEventListener('DOMContentLoaded', () => {
       const b = document.createElement('button'); b.id = 'sfx-toggle'; b.title = 'Sons de acerto e erro'; b.setAttribute('aria-label', 'Ligar ou desligar sons');
       b.textContent = sfxOn ? '🔔' : '🔕'; b.onclick = toggleSfx; document.body.appendChild(b);
+    });
+    /* ===== Cursor de estrela arredondada (só no computador) ===== */
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!window.matchMedia('(pointer: fine)').matches) return;
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const el = document.createElement('div'); el.id = 'star-cursor';
+      el.innerHTML = '<svg viewBox="0 0 24 24"><polygon points="12,2.6 14.7,8.6 21.2,9.3 16.4,13.7 17.7,20.1 12,16.9 6.3,20.1 7.6,13.7 2.8,9.3 9.3,8.6" fill="#F8E32B" stroke="#1B181F" stroke-width="3" stroke-linejoin="round"/><circle cx="9.4" cy="9.8" r="1.1" fill="#FFFAE6"/></svg>';
+      document.body.appendChild(el); document.documentElement.classList.add('star-on');
+      let tx = -100, ty = -100, x = -100, y = -100;
+      const hot = 'button,a,select,summary,label,[onclick],input[type=range],input[type=checkbox],input[type=radio]';
+      document.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; el.classList.add('show'); el.classList.toggle('hov', !!e.target.closest(hot)); });
+      document.addEventListener('mousedown', () => el.classList.add('down'));
+      document.addEventListener('mouseup', () => el.classList.remove('down'));
+      document.addEventListener('mouseleave', () => el.classList.remove('show'));
+      (function loop() { x += (tx - x) * (calm ? 1 : 0.4); y += (ty - y) * (calm ? 1 : 0.4); el.style.transform = `translate3d(${x}px,${y}px,0)`; requestAnimationFrame(loop); })();
     });
     const _logErr = logErrorItem;
     logErrorItem = function () { sfx('no'); return _logErr.apply(this, arguments); };
