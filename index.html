@@ -4154,7 +4154,7 @@ Mi casa es más grande que tu.|Minha casa é maior que a sua.|Mi casa es más gr
       `).join('');
     }
 
-    function restartConversation() {
+    function restartConversation(silent = false) {
       renderConversationScenarios();
       const sc = CONVERSATION_SCENARIOS[activeConvIdx];
       document.getElementById('conv-scenario-title').textContent = sc.title;
@@ -4162,7 +4162,7 @@ Mi casa es más grande que tu.|Minha casa é maior que a sua.|Mi casa es más gr
       convStep = 0; convHint = false;
       convHistory = [{ sender: 'npc', es: sc.steps[0].npcEs, pt: sc.steps[0].npcPt }];
       renderConversationChat();
-      speakText(sc.steps[0].npcEs);
+      if (!silent) speakText(sc.steps[0].npcEs);
     }
 
     function toggleConvTranslation() {
@@ -4741,7 +4741,7 @@ Mi casa es más grande que tu.|Minha casa é maior que a sua.|Mi casa es más gr
       renderConjugatorQuickPills();
       runConjugator();
       initGame1();
-      restartConversation();
+      restartConversation(true);
       renderPronunciationModule();
       renderFalseFriendsTable();
       renderProgressPage();
