@@ -916,7 +916,7 @@ service cloud.firestore {
     <section id="tab-conversacao" class="tab-section hidden space-y-6">
       <div class="border-b border-sand-200 pb-5">
         <span class="text-xs font-bold uppercase tracking-wider text-olive-700 bg-olive-100 px-3 py-1 rounded-full">05 • Simulação Real</span>
-        <h2 class="font-serif text-3xl font-bold text-deepblue-900 mt-2">Conversação Cotidiana (10 Cenários)</h2>
+        <h2 class="font-serif text-3xl font-bold text-deepblue-900 mt-2">Conversação Cotidiana (25 Cenários)</h2>
         <p class="text-sm text-stone-600 mt-1">Conduza diálogos completos em situações reais de viagem, trabalho e dia a dia.</p>
       </div>
 
@@ -929,6 +929,7 @@ service cloud.firestore {
             <p id="conv-scenario-desc" class="text-xs text-sand-200"></p>
           </div>
           <div class="flex items-center gap-2">
+            <button onclick="toggleConvVoice()" id="btn-conv-voice" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition">🎙️ Modo voz: desligado</button>
             <button onclick="toggleConvTranslation()" id="btn-toggle-conv-pt" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition">
               👁️ Mostrar Tradução
             </button>
@@ -959,9 +960,10 @@ service cloud.firestore {
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sand-100 pb-4">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-olive-700">Laboratório de Fala Ativa</span>
-            <h3 class="font-serif text-2xl font-bold text-deepblue-900">Trava-línguas & Reconhecimento de Voz</h3>
+            <h3 class="font-serif text-2xl font-bold text-deepblue-900">Frases do dia a dia & Reconhecimento de Voz</h3>
           </div>
-          <select id="pron-phrase-select" onchange="selectPronunciationPhrase()" class="bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 text-xs font-bold text-deepblue-900"></select>
+          <select id="pron-phrase-select" class="hidden" aria-hidden="true"></select>
+          <button onclick="nextPronPhrase()" class="px-4 py-2 rounded-xl bg-terracotta-50 text-terracotta-700 text-xs font-bold">🎲 Outra frase</button>
         </div>
 
         <div class="bg-sand-50 p-5 rounded-2xl border border-sand-200 space-y-3 text-center">
@@ -2966,13 +2968,7 @@ Faz dois anos que moro aqui.|Hace dos años que vivo aquí.`).forEach(([pt, es])
       { letter: 'B / V', sound: 'Som idêntico bilabial', example: 'Vaca, barco, vivir', tip: 'Em espanhol B e V têm exatamente o mesmo som suave de B com os dois lábios.' }
     ];
 
-    const PRONUNCIATION_PHRASES = [
-      { es: 'El perro de San Roque no tiene rabo porque Ramón Ramírez se lo ha cortado.', pt: 'Trava-língua clássico para treinar o R vibrante.' },
-      { es: 'Tres tristes tigres tragaban trigo en un trigal.', pt: 'Trava-língua para treinar encontros consonantais TR.' },
-      { es: 'Mañana por la mañana viajaré a España con mi familia.', pt: 'Frase cotidiana com Ñ e J.' },
-      { es: 'Quisiera reservar una habitación doble con desayuno incluido.', pt: 'Frase prática de viagem.' },
-      { es: 'Me gustaría un vaso de agua fría y una taza de café caliente.', pt: 'Treino de vogais abertas e claras.' }
-    ];
+    const PRONUNCIATION_PHRASES = [];
 
 /* ===== CONTEÚDO EXTRA: gramática (30 por tópico), conversação (25), trava-línguas (25) ===== */
 (function () {
@@ -3127,26 +3123,56 @@ Llueve ___ no tengo paraguas.|y|sino|aunque|Adição: y.
 `);
 
   // Trava-línguas e frases (25 no total)
-  `Pablito clavó un clavito. ¿Qué clavito clavó Pablito?|Treino de CL e P.
-Pepe Pecas pica papas con un pico.|Treino do som P.
-Compré pocas copas, pero como compré pocas copas, pocas copas pagué.|Treino de P e C.
-Si Pancha plancha con cuatro planchas, ¿con cuántas planchas plancha Pancha?|Treino de PL e CH.
-El cielo está enladrillado, ¿quién lo desenladrillará?|Treino de L, D e R.
-Erre con erre cigarro, erre con erre barril; rápido ruedan los carros del ferrocarril.|Clássico para o R vibrante.
-Cuando cuentes cuentos, cuenta cuántos cuentos cuentas.|Treino de CU e NT.
-Poquito a poquito Paquito empaca poquitas copitas.|Treino de P e QU.
-La bruja Maruja barre bajo la barca blanca.|Treino de B e R.
-Jirafas jóvenes juegan junto al jardín de Juan.|Treino do J espanhol.
-Pedro Pérez pintor pinta preciosos paisajes por poco precio.|Treino de P e PR.
-Zapatero, a tus zapatos; cinco cocineros cocinan cinco cenas.|Treino de Z e C.
-Cuatro cuadros cuadrados, cuatro cuadros en cuadro.|Treino de CU e DR.
-Mi mamá me mima mucho y yo mimo mucho a mi mamá.|Treino do M.
-La llama de la llave llena de lluvia llegó a la calle.|Treino do LL.
-El niño del año come ñoquis en España.|Treino do Ñ.
-Si la sierva que te sirve no te sirve de sierva, ¿para qué sirve la sierva que no sirve para servirte?|Treino do S.
-Parra tenía una perra, Guerra tenía una parra; la perra de Parra subió a la parra de Guerra.|Treino do R e RR.
-Vivo en un valle verde y bebo agua de la vertiente.|Treino de B e V (mesmo som).
-El que poco coca, poco coca compra; como poco coco compro, poco coco coco.|Treino de C e QU.`.split('\n').forEach(l => { const [es, pt] = l.split('|'); PRONUNCIATION_PHRASES.push({ es, pt }); });
+  `Buenos días, ¿cómo estás?|Bom dia, como você está?
+Mucho gusto en conocerte.|Muito prazer em te conhecer.
+Me llamo Ana, ¿y tú?|Me chamo Ana, e você?
+Soy de Brasil.|Sou do Brasil.
+No entiendo, ¿puedes repetir?|Não entendo, pode repetir?
+Habla más despacio, por favor.|Fale mais devagar, por favor.
+Gracias, muy amable.|Obrigado, muito gentil.
+De nada, con gusto.|De nada, com prazer.
+Perdón, ¿dónde está el baño?|Desculpe, onde fica o banheiro?
+¿Cuánto cuesta esto?|Quanto custa isto?
+Quiero un café con leche.|Quero um café com leite.
+La cuenta, por favor.|A conta, por favor.
+Tengo hambre.|Estou com fome.
+Tengo sed.|Estou com sede.
+Hoy hace mucho calor.|Hoje faz muito calor.
+¿Qué hora es?|Que horas são?
+¿Dónde está la estación?|Onde fica a estação?
+Voy al trabajo en autobús.|Vou ao trabalho de ônibus.
+Me gusta mucho esta canción.|Gosto muito desta música.
+¿Puedo pagar con tarjeta?|Posso pagar com cartão?
+Necesito ayuda, por favor.|Preciso de ajuda, por favor.
+Estoy cansado.|Estou cansado.
+Vamos a la playa mañana.|Vamos à praia amanhã.
+¿Tienes planes para hoy?|Você tem planos para hoje?
+Nos vemos luego.|A gente se vê depois.
+Buenas noches, que descanses.|Boa noite, descanse bem.
+Quisiera una mesa para dos.|Gostaria de uma mesa para dois.
+¿Tienen menú en inglés?|Têm cardápio em inglês?
+Sin hielo, por favor.|Sem gelo, por favor.
+Estoy aprendiendo español.|Estou aprendendo espanhol.
+¿Cómo se dice esto en español?|Como se diz isto em espanhol?
+Me duele la cabeza.|Minha cabeça dói.
+¿A qué hora abre la tienda?|A que horas a loja abre?
+Vivo con mi familia.|Moro com minha família.
+Trabajo en una oficina.|Trabalho em um escritório.
+Hoy es mi cumpleaños.|Hoje é meu aniversário.
+¿Qué quieres comer?|O que você quer comer?
+Tengo una reserva para hoy.|Tenho uma reserva para hoje.
+¿Me puede ayudar, por favor?|Pode me ajudar, por favor?
+Hasta mañana.|Até amanhã.
+Lo siento mucho.|Sinto muito.
+¡Feliz cumpleaños!|Feliz aniversário!
+¿Cómo llego al centro?|Como chego ao centro?
+Un momento, por favor.|Um momento, por favor.
+No tengo problema.|Não tenho problema.
+Es muy tarde, vámonos.|Está muito tarde, vamos embora.
+¿Hablas inglés?|Você fala inglês?
+Me encanta la comida mexicana.|Adoro a comida mexicana.
+Quiero practicar contigo.|Quero praticar com você.
+¡Qué rico!|Que delícia!`.split('\n').forEach(l => { const [es, pt] = l.split('|'); PRONUNCIATION_PHRASES.push({ es, pt }); });
 
   // Cenários de conversação (+15). Formato do passo: npcEs|npcPt|certoEs|certoPt|erradoEs|dica
   const sc = (title, desc, steps) => CONVERSATION_SCENARIOS.push({ title: `${title.split(' ')[0]} ${CONVERSATION_SCENARIOS.length + 1}. ${title.split(' ').slice(1).join(' ')}`, desc, steps: steps.trim().split('\n').map(l => { const [ne, np, ge, gp, be, h] = l.split('|'); const choices = [{ es: ge, pt: gp, valid: true }]; if (be) choices.push({ es: be, pt: 'Frase inadequada ou com erro.', valid: false, hint: h }); return { npcEs: ne, npcPt: np, choices }; }) });
@@ -4133,7 +4159,7 @@ Mi casa es más grande que tu.|Minha casa é maior que a sua.|Mi casa es más gr
       const sc = CONVERSATION_SCENARIOS[activeConvIdx];
       document.getElementById('conv-scenario-title').textContent = sc.title;
       document.getElementById('conv-scenario-desc').textContent = sc.desc;
-      convStep = 0;
+      convStep = 0; convHint = false;
       convHistory = [{ sender: 'npc', es: sc.steps[0].npcEs, pt: sc.steps[0].npcPt }];
       renderConversationChat();
       speakText(sc.steps[0].npcEs);
@@ -4185,6 +4211,7 @@ Mi casa es más grande que tu.|Minha casa é maior que a sua.|Mi casa es más gr
           `).join('')}
         `;
       }
+      if (convVoice && convStep < sc.steps.length) chBox.innerHTML = convVoiceBlock() + '<details class="pt-1"><summary class="text-xs font-bold text-stone-600 cursor-pointer">Prefiro responder clicando</summary><div class="space-y-2.5 pt-2">' + chBox.innerHTML + '</div></details>';
       lucide.createIcons();
     }
 
@@ -4194,16 +4221,72 @@ Mi casa es más grande que tu.|Minha casa é maior que a sua.|Mi casa es más gr
       if (!chosen.valid) { sfx('no'); showToast(`⚠️ Dica: ${chosen.hint}`, 'warning'); return; }
 
       convHistory.push({ sender: 'user', es: chosen.es, pt: chosen.pt });
-      sfx('ok'); speakText(chosen.es);
+      sfx('ok'); if (!convVoice) speakText(chosen.es);
       convStep++;
 
       if (convStep < sc.steps.length) {
         const next = sc.steps[convStep];
         convHistory.push({ sender: 'npc', es: next.npcEs, pt: next.npcPt });
+        if (convVoice) setTimeout(() => speakText(next.npcEs), 400);
       } else {
         addXP(25, `Conversação: ${sc.title}`);
       }
       renderConversationChat();
+    }
+
+    /* ===== Modo voz da conversação ===== */
+    let convVoice = false, convRec = null, convHint = false;
+    function toggleConvVoice() {
+      convVoice = !convVoice; convHint = false;
+      if (convRec) convRec.stop();
+      document.getElementById('btn-conv-voice').textContent = convVoice ? '🎙️ Modo voz: ligado' : '🎙️ Modo voz: desligado';
+      renderConversationChat();
+      if (convVoice && convStep < CONVERSATION_SCENARIOS[activeConvIdx].steps.length) speakText(convHistory[convHistory.length - 1].es);
+    }
+    function convVoiceBlock() {
+      const sc = CONVERSATION_SCENARIOS[activeConvIdx], st = sc.steps[convStep], ok = st.choices.filter(c => c.valid);
+      return `<div class="text-center space-y-2 pb-2">
+        <div class="flex flex-wrap justify-center gap-2">
+          <button onclick="speakText(convHistory[convHistory.length - 1].es, 1.0, this)" class="px-4 py-2.5 rounded-xl bg-white border border-sand-200 text-deepblue-800 text-xs font-bold">🔊 Ouvir a pergunta de novo</button>
+          <button id="btn-conv-mic" onclick="convListen()" class="px-5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold"><span id="conv-mic-label">🎙️ Falar minha resposta</span></button>
+        </div>
+        <p id="conv-voice-status" class="text-xs text-stone-500">Ouça a pergunta, clique no microfone e responda em espanhol.</p>
+        <button onclick="convHint = !convHint; renderConversationChat()" class="text-xs font-bold underline text-terracotta-700">💡 ${convHint ? 'Esconder a sugestão' : 'Ver o que posso dizer'}</button>
+        ${convHint ? `<div class="p-3 rounded-xl bg-terracotta-50 text-xs text-terracotta-800"><strong>${ok[0].es}</strong><br><span class="opacity-80">${ok[0].pt}</span></div>` : ''}
+      </div>`;
+    }
+    async function convListen() {
+      if (convRec) { convRec.stop(); return; }
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const status = document.getElementById('conv-voice-status'), label = document.getElementById('conv-mic-label');
+      if (!SR) { status.textContent = 'Seu navegador não tem reconhecimento de voz. Use o Chrome ou o Edge, ou responda clicando abaixo.'; return; }
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try { const t = await navigator.mediaDevices.getUserMedia({ audio: true }); t.getTracks().forEach(x => x.stop()); }
+        catch (e) { status.textContent = e && e.name === 'NotFoundError' ? 'Não encontrei nenhum microfone.' : 'Microfone bloqueado: clique no cadeado ao lado do endereço, escolha Microfone → Permitir e tente de novo.'; return; }
+      }
+      const rec = new SR(); convRec = rec;
+      rec.lang = state.accent || 'es-ES'; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 3;
+      let last = null, err = null, silenceT = null, maxT = null;
+      const stop = () => { try { rec.stop(); } catch (e) {} };
+      label.textContent = '🎙️ Ouvindo... (clique para parar)'; status.textContent = 'Pode falar com calma, termino sozinho quando você parar por 2 segundos.';
+      rec.onstart = () => { silenceT = setTimeout(stop, 8000); maxT = setTimeout(stop, 15000); };
+      rec.onresult = ev => { last = ev.results; clearTimeout(silenceT); silenceT = setTimeout(stop, 2200); status.textContent = 'Ouvi: ' + Array.from(ev.results).map(r => r[0].transcript).join(' '); };
+      rec.onerror = ev => { err = ev.error; };
+      rec.onend = () => {
+        clearTimeout(silenceT); clearTimeout(maxT); convRec = null;
+        const lb = document.getElementById('conv-mic-label'), st = document.getElementById('conv-voice-status');
+        if (lb) lb.textContent = '🎙️ Falar minha resposta';
+        if (!st) return;
+        if (err && err !== 'aborted' && err !== 'no-speech') { st.textContent = err === 'not-allowed' || err === 'service-not-allowed' ? 'Microfone bloqueado: libere no cadeado ao lado do endereço e tente de novo.' : err === 'network' ? 'O reconhecimento de voz precisa de internet.' : 'Não consegui ouvir agora. Tente de novo ou responda clicando.'; return; }
+        if (!last) { st.textContent = 'Não ouvi sua voz. Clique no microfone e comece a falar logo em seguida.'; return; }
+        const step = CONVERSATION_SCENARIOS[activeConvIdx].steps[convStep], list = Array.from(last);
+        let best = { acc: -1, idx: -1, txt: '' };
+        step.choices.forEach((c, i) => { for (let k = 0; k < 3; k++) { const txt = list.map(r => (r[k] || r[0]).transcript).join(' '), sc = pronScore(c.es, txt); if (sc.acc > best.acc) best = { acc: sc.acc, idx: i, txt }; } });
+        if (best.acc >= 70 && step.choices[best.idx].valid) chooseConversationReply(best.idx);
+        else if (best.acc >= 70) { sfx('no'); st.textContent = `Ouvi "${best.txt}". ⚠️ Dica: ${step.choices[best.idx].hint}`; }
+        else { sfx('no'); st.textContent = `Ouvi "${best.txt}" (${Math.max(best.acc, 0)}%). Quase! Tente de novo, ou clique em "Ver o que posso dizer".`; }
+      };
+      rec.start();
     }
 
     /* =========================================================================
@@ -4225,8 +4308,16 @@ Mi casa es más grande que tu.|Minha casa é maior que a sua.|Mi casa es más gr
       `).join('');
 
       document.getElementById('pron-phrase-select').innerHTML = PRONUNCIATION_PHRASES.map((ph, i) => `
-        <option value="${i}">Frase ${i + 1}: ${ph.es.slice(0, 34)}...</option>
+        <option value="${i}">${i + 1}. ${ph.es}</option>
       `).join('');
+      nextPronPhrase();
+    }
+
+    let pronBag = [], pronCur = -1;
+    function nextPronPhrase() {
+      if (!pronBag.length) pronBag = [...PRONUNCIATION_PHRASES.keys()].filter(i => i !== pronCur).sort(() => Math.random() - 0.5);
+      pronCur = pronBag.pop();
+      document.getElementById('pron-phrase-select').value = String(pronCur);
       selectPronunciationPhrase();
     }
 
@@ -4241,7 +4332,39 @@ Mi casa es más grande que tu.|Minha casa é maior que a sua.|Mi casa es más gr
     function escapeHtml(t) {
       return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
-    function startSpeechRecognition() {
+    let pronRec = null;
+    function showMicError(code) {
+      const box = document.getElementById('pron-result-box');
+      const msgs = {
+        'not-allowed': 'O navegador bloqueou o microfone. Clique no cadeado ao lado do endereço do site, escolha <strong>Microfone → Permitir</strong> e tente de novo. Se você abriu o arquivo direto do computador, o Chrome pode pedir a permissão toda vez; hospedar o site resolve.',
+        'service-not-allowed': 'O navegador bloqueou o reconhecimento de voz. Libere o microfone no cadeado ao lado do endereço e tente de novo.',
+        'audio-capture': 'Não encontrei nenhum microfone. Confira se ele está conectado e escolhido como entrada de som no computador.',
+        'network': 'O reconhecimento de voz precisa de internet. Confira sua conexão e tente de novo.',
+        'no-speech': 'Não ouvi sua voz. Clique no botão e comece a falar logo em seguida, um pouco mais perto do microfone.',
+        'default': 'Não consegui ouvir agora. Tente de novo; se continuar, confira o microfone e a permissão do navegador.'
+      };
+      box.className = 'p-5 rounded-2xl border border-amber-200 bg-amber-50 text-amber-900 text-xs space-y-1 text-center';
+      box.innerHTML = `<strong>🎙️ Ops!</strong><br>${msgs[code] || msgs.default}`;
+    }
+    const pronNorm = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
+    function pronLev(a, b) {
+      const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+      for (let j = 1; j <= b.length; j++) d[0][j] = j;
+      for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      return d[a.length][b.length];
+    }
+    function pronScore(target, spoken) {
+      const T = pronNorm(target), S = pronNorm(spoken), used = new Set(), missed = [];
+      let hits = 0;
+      T.forEach(w => {
+        let best = -1, bs = 0;
+        S.forEach((x, i) => { if (used.has(i)) return; const sim = w === x ? 1 : (w.length <= 3 || x.length <= 3) ? 0 : 1 - pronLev(w, x) / Math.max(w.length, x.length); if (sim >= 0.7 && sim > bs) { bs = sim; best = i; } });
+        if (best >= 0) { used.add(best); hits++; } else missed.push(w);
+      });
+      return { acc: Math.round((hits / T.length) * 100), missed };
+    }
+    async function startSpeechRecognition() {
+      if (pronRec) { pronRec.stop(); return; }
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       const resultBox = document.getElementById('pron-result-box');
       const statusText = document.getElementById('mic-status-text');
@@ -4250,40 +4373,58 @@ Mi casa es más grande que tu.|Minha casa é maior que a sua.|Mi casa es más gr
       if (!SpeechRec) {
         resultBox.classList.remove('hidden');
         resultBox.className = 'p-5 rounded-2xl border border-amber-200 bg-amber-50 text-amber-900 text-xs space-y-1 text-center';
-        resultBox.innerHTML = `<strong>Reconhecimento de microfone indisponível neste navegador/iframe.</strong><br>Use os botões "Ouvir Normal / Lento" acima para treinar a repetição em voz alta (Shadowing).`;
+        resultBox.innerHTML = `<strong>Reconhecimento de voz indisponível neste navegador.</strong><br>Use o Google Chrome ou o Edge no computador, ou os botões "Ouvir Normal / Lento" acima para treinar a repetição em voz alta (Shadowing).`;
         return;
       }
-
+      // Pede a permissão do microfone antes, para o aviso do navegador não cortar a gravação
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); st.getTracks().forEach(t => t.stop()); }
+        catch (e) { resultBox.classList.remove('hidden'); showMicError(e && e.name === 'NotFoundError' ? 'audio-capture' : 'not-allowed'); return; }
+      }
       const idx = Number(document.getElementById('pron-phrase-select').value || 0);
       const targetEs = PRONUNCIATION_PHRASES[idx].es;
-
       const rec = new SpeechRec();
+      pronRec = rec;
       rec.lang = state.accent || 'es-ES';
-      rec.interimResults = false;
+      rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 3;
+      let lastResults = null, err = null, silenceT = null, maxT = null;
+      const stop = () => { try { rec.stop(); } catch (e) {} };
+      resultBox.classList.add('hidden');
+      btnLabel.textContent = 'Ouvindo... fale a frase inteira';
+      statusText.textContent = 'Pode falar com calma. Termino sozinho quando você parar por 2 segundos (ou clique de novo para parar).';
 
-      btnLabel.textContent = 'Ouvindo... Fale agora!';
-      statusText.textContent = 'Microfone ativo. Leia a frase em espanhol...';
-
-      rec.onresult = (ev) => {
-        const spoken = ev.results[0][0].transcript;
-        const cleanT = targetEs.toLowerCase().replace(/[¿?¡!.,]/g, '').trim().split(' ');
-        const cleanS = spoken.toLowerCase().replace(/[¿?¡!.,]/g, '').trim().split(' ');
-        const hits = cleanT.filter(w => cleanS.includes(w)).length;
-        const acc = Math.round((hits / cleanT.length) * 100);
-
-        resultBox.classList.remove('hidden', 'bg-olive-100', 'border-olive-600', 'text-olive-700', 'bg-amber-50', 'border-amber-200', 'text-amber-900');
+      rec.onstart = () => { silenceT = setTimeout(stop, 8000); maxT = setTimeout(stop, 15000); };
+      rec.onresult = ev => {
+        lastResults = ev.results;
+        clearTimeout(silenceT); silenceT = setTimeout(stop, 2200);
+        statusText.textContent = 'Ouvi: ' + Array.from(ev.results).map(r => r[0].transcript).join(' ');
+      };
+      rec.onerror = ev => { err = ev.error; };
+      rec.onend = () => {
+        clearTimeout(silenceT); clearTimeout(maxT); pronRec = null;
+        btnLabel.textContent = 'Falar Agora no Microfone';
+        statusText.textContent = 'Clique acima e leia a frase em voz alta em espanhol.';
+        resultBox.classList.remove('hidden');
+        if (err && err !== 'aborted' && err !== 'no-speech') { showMicError(err); return; }
+        if (!lastResults) { showMicError('no-speech'); return; }
+        const list = Array.from(lastResults);
+        let best = { acc: -1, missed: [] }, bestText = '';
+        for (let k = 0; k < 3; k++) {
+          const txt = list.map(r => (r[k] || r[0]).transcript).join(' ');
+          const sc = pronScore(targetEs, txt);
+          if (sc.acc > best.acc) { best = sc; bestText = txt; }
+        }
+        const acc = best.acc, miss = best.missed.length ? `<p class="text-xs">Palavras que faltaram: <strong>${escapeHtml(best.missed.join(', '))}</strong></p>` : '';
         if (acc >= 70) {
-          resultBox.classList.add('bg-olive-100', 'border-olive-600', 'text-olive-700');
-          resultBox.innerHTML = `<p class="font-bold text-base">🎙️ Precisão: ${acc}% — Ótima pronúncia!</p><p class="text-xs">Você disse: <strong>"${escapeHtml(spoken)}"</strong> (+20 XP)</p>`;
+          resultBox.className = 'p-5 rounded-2xl border space-y-2 text-center bg-olive-100 border-olive-600 text-olive-700';
+          resultBox.innerHTML = `<p class="font-bold text-base">🎙️ Precisão: ${acc}% — Ótima pronúncia!</p><p class="text-xs">Você disse: <strong>"${escapeHtml(bestText)}"</strong> (+20 XP)</p>${miss}`;
           addXP(20, 'Treino de pronúncia');
         } else {
-          resultBox.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
-          resultBox.innerHTML = `<p class="font-bold text-base">🎙️ Precisão: ${acc}% — Tente novamente!</p><p class="text-xs">O sistema ouviu: <strong>"${escapeHtml(spoken)}"</strong></p>`;
+          resultBox.className = 'p-5 rounded-2xl border space-y-2 text-center bg-amber-50 border-amber-200 text-amber-900';
+          resultBox.innerHTML = `<p class="font-bold text-base">🎙️ Precisão: ${acc}% — Tente novamente!</p><p class="text-xs">O sistema ouviu: <strong>"${escapeHtml(bestText)}"</strong></p>${miss}`;
+          sfx('no');
         }
       };
-
-      rec.onerror = () => { statusText.textContent = 'Não foi possível captar áudio. Verifique as permissões do microfone.'; };
-      rec.onend = () => { btnLabel.textContent = 'Falar Agora no Microfone'; };
       rec.start();
     }
 
