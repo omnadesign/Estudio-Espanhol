@@ -75,7 +75,7 @@
     /* Sudoku e Memória */
     .sdk-lvl{padding:.5rem 1rem;border-radius:999px;font-weight:700;font-size:.8rem;background:#fff;border:2px solid var(--ink);color:var(--ink)}
     .sdk-lvl.on{background:var(--ink);color:var(--cream)}
-    .sdk-grid{display:grid;grid-template-columns:repeat(9,1fr);width:min(100%,28rem);margin:0 auto;border:3px solid var(--ink);border-radius:.6rem;overflow:hidden;background:#fff}
+    .sdk-grid{display:grid;grid-template-columns:repeat(6,1fr);width:min(100%,28rem);margin:0 auto;border:3px solid var(--ink);border-radius:.6rem;overflow:hidden;background:#fff}
     .sdk-cell{aspect-ratio:1;border:1px solid #d9cfa8;font-family:'Cherry Bomb One',cursive;font-size:clamp(1rem,4.6vw,1.5rem);color:var(--red);background:#fff;padding:0}
     .sdk-cell.br{border-right:3px solid var(--ink)} .sdk-cell.bb{border-bottom:3px solid var(--ink)}
     .sdk-cell.g{color:var(--ink);background:#FFF6D6}
@@ -86,7 +86,7 @@
     .sdk-cell.flash-ok{background:#5ED38A!important;color:#0B4D24!important;transition:background-color .2s}
     .sdk-cell.flash-bad{background:#FF6B5E!important;color:#fff!important;transition:background-color .2s}
     .sdk-cell:hover,.sdk-cell:active,.mem-card,.mem-card:hover,.mem-card:active{transform:none!important}
-    .sdk-padbox{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;width:min(100%,28rem);margin:0 auto}
+    .sdk-padbox{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;width:min(100%,28rem);margin:0 auto}
     .sdk-pad{padding:.4rem 0;border-radius:.9rem;background:var(--yellow);color:var(--ink);display:flex;flex-direction:column;align-items:center;line-height:1.1}
     .sdk-pad b{font-family:'Cherry Bomb One',cursive;font-size:1.3rem;font-weight:400} .sdk-pad small{font-size:.6rem;font-weight:700}
     .sdk-pad:disabled{opacity:.3}
@@ -854,7 +854,7 @@ service cloud.firestore {
         <div id="game-panel-8" class="game-panel hidden space-y-5">
           <div>
             <h3 class="font-serif text-2xl font-bold text-deepblue-900">8. Sudoku (com números em espanhol)</h3>
-            <p class="text-xs text-stone-500">Preencha com 1 a 9 sem repetir na linha, coluna e quadrado 3×3. Erros ficam em vermelho. Escolha o nível:</p>
+            <p class="text-xs text-stone-500">Preencha com 1 a 6 sem repetir na linha, coluna e retângulo 2×3. Erros ficam em vermelho. Escolha o nível:</p>
           </div>
           <div class="flex flex-wrap gap-2 items-center">
             <button class="sdk-lvl" data-sdk="facil" onclick="newSudoku('facil')">🌱 Fácil</button>
@@ -3239,42 +3239,42 @@ En la segunda planta, junto a las escaleras.|No segundo andar, junto às escadas
 })();
 
 /* ===== JOGO 8: SUDOKU (fácil / médio / difícil) ===== */
-const SDK_NUM = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve'];
-const SDK_LVL = { facil: ['🌱 Fácil', 44], medio: ['🌼 Médio', 35], dificil: ['🌶️ Difícil', 28] };
+const SDK_NUM = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis'];
+const SDK_LVL = { facil: ['🌱 Fácil', 25], medio: ['🌼 Médio', 20], dificil: ['🌶️ Difícil', 15] };
 const SDK_XP = { facil: 40, medio: 80, dificil: 120 };
 let sdk = { sol: [], cur: [], given: [], sel: -1, mist: 0, hints: 0, secs: 0, diff: 'facil', done: false, timer: null };
 function sdkCands(g, i) {
-  const r = Math.floor(i / 9), c = i % 9, used = new Set();
-  for (let k = 0; k < 9; k++) { used.add(g[r * 9 + k]); used.add(g[k * 9 + c]); }
-  const br = r - r % 3, bc = c - c % 3;
-  for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) used.add(g[(br + a) * 9 + bc + b]);
-  return [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(v => !used.has(v));
+  const r = Math.floor(i / 6), c = i % 6, used = new Set();
+  for (let k = 0; k < 6; k++) { used.add(g[r * 6 + k]); used.add(g[k * 6 + c]); }
+  const br = r - r % 2, bc = c - c % 3;
+  for (let a = 0; a < 2; a++) for (let b = 0; b < 3; b++) used.add(g[(br + a) * 6 + bc + b]);
+  return [1, 2, 3, 4, 5, 6].filter(v => !used.has(v));
 }
 function sdkCount(g, limit) {
   let n = 0;
   (function rec() {
     let best = -1, bc = null;
-    for (let i = 0; i < 81; i++) if (!g[i]) { const c = sdkCands(g, i); if (!bc || c.length < bc.length) { best = i; bc = c; if (!c.length) return; } }
+    for (let i = 0; i < 36; i++) if (!g[i]) { const c = sdkCands(g, i); if (!bc || c.length < bc.length) { best = i; bc = c; if (!c.length) return; } }
     if (best < 0) { n++; return; }
     for (const v of bc) { g[best] = v; rec(); g[best] = 0; if (n >= limit) return; }
   })();
   return n;
 }
 function sdkSolved() {
-  const sh = a => a.sort(() => Math.random() - .5), g3 = sh([0, 1, 2]);
+  const sh = a => a.sort(() => Math.random() - .5);
   const rows = [], cols = [];
-  sh([0, 1, 2]).forEach(b => sh([0, 1, 2]).forEach(r => rows.push(b * 3 + r)));
-  sh([0, 1, 2]).forEach(b => sh([0, 1, 2]).forEach(c => cols.push(b * 3 + c)));
-  const dig = sh([1, 2, 3, 4, 5, 6, 7, 8, 9]), out = [];
-  rows.forEach(r => cols.forEach(c => out.push(dig[(r * 3 + Math.floor(r / 3) + c) % 9])));
+  sh([0, 1, 2]).forEach(b => sh([0, 1]).forEach(r => rows.push(b * 2 + r)));
+  sh([0, 1]).forEach(b => sh([0, 1, 2]).forEach(c => cols.push(b * 3 + c)));
+  const dig = sh([1, 2, 3, 4, 5, 6]), out = [];
+  rows.forEach(r => cols.forEach(c => out.push(dig[(3 * (r % 2) + Math.floor(r / 2) + c) % 6])));
   return out;
 }
 function newSudoku(diff) {
   sdk.diff = diff || sdk.diff;
   const sol = sdkSolved(), puz = [...sol], keep = SDK_LVL[sdk.diff][1];
   let removed = 0;
-  [...Array(81).keys()].sort(() => Math.random() - .5).forEach(i => {
-    if (81 - removed <= keep) return;
+  [...Array(36).keys()].sort(() => Math.random() - .5).forEach(i => {
+    if (36 - removed <= keep) return;
     const v = puz[i]; puz[i] = 0;
     if (sdkCount([...puz], 2) !== 1) puz[i] = v; else removed++;
   });
@@ -3289,26 +3289,26 @@ function sdkInfo() {
 }
 function renderSudoku() {
   document.querySelectorAll('.sdk-lvl[data-sdk]').forEach(b => b.classList.toggle('on', b.dataset.sdk === sdk.diff));
-  const sv = sdk.sel >= 0 ? sdk.cur[sdk.sel] : 0, sr = Math.floor(sdk.sel / 9), sc = sdk.sel % 9;
+  const sv = sdk.sel >= 0 ? sdk.cur[sdk.sel] : 0, sr = Math.floor(sdk.sel / 6), sc = sdk.sel % 6;
   const grid = document.getElementById('sdk-grid'); grid.innerHTML = '';
   sdk.cur.forEach((v, i) => {
-    const r = Math.floor(i / 9), c = i % 9, b = document.createElement('button');
+    const r = Math.floor(i / 6), c = i % 6, b = document.createElement('button');
     let cls = 'sdk-cell';
-    if (c % 3 === 2 && c < 8) cls += ' br'; if (r % 3 === 2 && r < 8) cls += ' bb';
+    if (c % 3 === 2 && c < 5) cls += ' br'; if (r % 2 === 1 && r < 5) cls += ' bb';
     if (sdk.given[i]) cls += ' g';
     if (v && v !== sdk.sol[i]) cls += ' bad';
     if (sdk.flash && sdk.flash[i]) cls += ' flash-' + sdk.flash[i];
     if (sdk.sel >= 0) {
       if (i === sdk.sel) cls += ' sel';
       else if (sv && v === sv) cls += ' same';
-      else if (r === sr || c === sc || (Math.floor(r / 3) === Math.floor(sr / 3) && Math.floor(c / 3) === Math.floor(sc / 3))) cls += ' rel';
+      else if (r === sr || c === sc || (Math.floor(r / 2) === Math.floor(sr / 2) && Math.floor(c / 3) === Math.floor(sc / 3))) cls += ' rel';
     }
     b.className = cls; b.textContent = v || ''; b.onclick = () => { sdk.sel = i; renderSudoku(); };
     grid.appendChild(b);
   });
-  const cnt = Array(10).fill(0); sdk.cur.forEach((v, i) => { if (v && v === sdk.sol[i]) cnt[v]++; });
-  document.getElementById('sdk-pad').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n =>
-    `<button class="sdk-pad" ${cnt[n] >= 9 ? 'disabled' : ''} onclick="sdkInput(${n})"><b>${n}</b><small>${SDK_NUM[n]}</small></button>`).join('') +
+  const cnt = Array(7).fill(0); sdk.cur.forEach((v, i) => { if (v && v === sdk.sol[i]) cnt[v]++; });
+  document.getElementById('sdk-pad').innerHTML = [1, 2, 3, 4, 5, 6].map(n =>
+    `<button class="sdk-pad" ${cnt[n] >= 6 ? 'disabled' : ''} onclick="sdkInput(${n})"><b>${n}</b><small>${SDK_NUM[n]}</small></button>`).join('') +
     `<button class="sdk-pad" onclick="sdkInput(0)"><b>⌫</b><small>borrar</small></button>`;
   sdkInfo();
 }
@@ -3340,9 +3340,9 @@ function sdkCheckWin() {
 }
 document.addEventListener('keydown', e => {
   const p = document.getElementById('game-panel-8'); if (!p || p.classList.contains('hidden') || sdk.sel < 0) return;
-  if (/^[1-9]$/.test(e.key)) sdkInput(+e.key);
+  if (/^[1-6]$/.test(e.key)) sdkInput(+e.key);
   else if (e.key === 'Backspace' || e.key === 'Delete') sdkInput(0);
-  else if (e.key.startsWith('Arrow')) { e.preventDefault(); const d = { ArrowUp: -9, ArrowDown: 9, ArrowLeft: -1, ArrowRight: 1 }[e.key], n = sdk.sel + d; if (n >= 0 && n < 81 && !(d === 1 && n % 9 === 0) && !(d === -1 && sdk.sel % 9 === 0)) { sdk.sel = n; renderSudoku(); } }
+  else if (e.key.startsWith('Arrow')) { e.preventDefault(); const d = { ArrowUp: -6, ArrowDown: 6, ArrowLeft: -1, ArrowRight: 1 }[e.key], n = sdk.sel + d; if (n >= 0 && n < 36 && !(d === 1 && n % 6 === 0) && !(d === -1 && sdk.sel % 6 === 0)) { sdk.sel = n; renderSudoku(); } }
 });
 
 /* ===== JOGO 9: MEMÓRIA POR CATEGORIA ===== */
