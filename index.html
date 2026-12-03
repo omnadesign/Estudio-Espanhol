@@ -140,7 +140,7 @@
     #tab-aprender{background:var(--pink)} #tab-vocabulario{background:var(--amber)}
     #tab-gramatica{background:var(--green)} #tab-jogos{background:var(--yellow)}
     #tab-conversacao{background:var(--pink)} #tab-pronuncia{background:var(--amber)}
-    #tab-falsos-amigos{background:var(--green)} #tab-progresso{background:var(--yellow)}
+    #tab-escrita{background:var(--pink)} #tab-falsos-amigos{background:var(--green)} #tab-progresso{background:var(--yellow)}
     .tab-section:not(.hidden){position:relative;animation:popIn .5s cubic-bezier(.34,1.56,.64,1)}
     @keyframes popIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
     .tab-section>div:first-child{border-color:rgba(27,24,31,.25)!important}
@@ -151,6 +151,58 @@
     @media(hover:hover){button:not(.tab-btn):not(.hg-key):not(.sdk-cell):not(.sdk-pad):not(.sdk-lvl):not(.ws-cell):not(.mem-card):not(.g1-card):hover{transform:translateY(-3px) rotate(-1.2deg)}}
     button:active{transform:scale(.94)!important}
     /* hero */
+    /* Tela inicial (aparece só ao abrir o site) */
+    html.landing-on,html.landing-on body{overflow:hidden}
+    #landing{position:fixed;inset:0;z-index:150;background:var(--cream);padding:1.25rem;display:block;overflow:auto;transition:opacity .4s,transform .4s}
+    .plbtn{margin-top:1.4rem;padding:.7rem 1.6rem;border-radius:999px;border:2px solid var(--cream);color:var(--cream);font-weight:700;font-size:.9rem;background:transparent}
+    .plbtn:hover{background:rgba(255,248,230,.18)}
+    #placement{display:none;flex:1;min-height:calc(100vh - 2.5rem);min-height:calc(100dvh - 2.5rem);background:var(--pink);border-radius:2.5rem;padding:2rem 1rem;align-items:center;justify-content:center}
+    .pl-box{background:#fff;color:var(--ink);border-radius:2rem;padding:1.5rem;width:min(100%,34rem);box-shadow:0 5px 0 rgba(27,24,31,.14)}
+    .pl-bar{height:.55rem;border-radius:999px;background:#F3D77A;overflow:hidden;margin-bottom:1.2rem}
+    .pl-bar div{height:100%;background:var(--red);border-radius:999px;transition:width .3s}
+    .pl-q{font-family:'Cherry Bomb One',cursive;font-size:clamp(1.25rem,4.5vw,1.7rem);line-height:1.2;margin-bottom:1rem}
+    .pl-level{font-family:'Cherry Bomb One',cursive;font-size:clamp(2.6rem,10vw,4rem);line-height:1;color:var(--red)}
+    /* Tela inicial: seções extras */
+    .scrollhint{margin-top:1rem;color:var(--cream);font-weight:700;font-size:.85rem;background:transparent;animation:bob 2.4s ease-in-out infinite}
+    #landing-more{padding:1.5rem 0 1rem}
+    .lm-wrap{max-width:64rem;margin:0 auto;display:flex;flex-direction:column;gap:1.4rem}
+    .lm-h{font-family:'Cherry Bomb One',cursive;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.05;color:var(--ink)}
+    .lm-sub{font-size:.9rem;color:#6B5A2A;margin:.3rem 0 1rem}
+    .lm-areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.9rem;margin-top:1rem}
+    .lm-area{text-align:left;border-radius:1.6rem;padding:1.2rem;color:var(--ink);display:flex;flex-direction:column;gap:.35rem;box-shadow:0 5px 0 rgba(27,24,31,.14)}
+    .lm-area span{font-size:2rem;line-height:1} .lm-area b{font-family:'Cherry Bomb One',cursive;font-weight:400;font-size:1.35rem} .lm-area small{font-size:.8rem;font-weight:600;line-height:1.35}
+    .lm-stats{background:var(--red);color:var(--cream);border-radius:2.2rem;padding:1.6rem 1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:1rem;text-align:center}
+    .lm-stats b{display:block;font-family:'Cherry Bomb One',cursive;font-weight:400;font-size:clamp(2rem,6vw,3.2rem);line-height:1}
+    .lm-stats small{font-size:.78rem;font-weight:700;opacity:.9}
+    .lm-two{display:grid;gap:1.2rem} @media(min-width:760px){.lm-two{grid-template-columns:1fr 1fr}}
+    .lm-block{border-radius:2.2rem;padding:1.6rem;color:var(--ink);display:flex;flex-direction:column;gap:.8rem;align-items:flex-start}
+    .lm-tag{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.55);padding:.25rem .8rem;border-radius:999px}
+    .lm-phrase{font-family:'Cherry Bomb One',cursive;font-size:clamp(1.4rem,4vw,2rem);line-height:1.15}
+    .lm-pt{font-size:.85rem;font-weight:600;opacity:.85}
+    .lm-row{display:flex;flex-wrap:wrap;gap:.5rem}
+    .lm-btn{padding:.6rem 1.2rem;border-radius:999px;font-weight:700;font-size:.85rem}
+    .lm-btn.dark{background:var(--ink);color:var(--cream)} .lm-btn.light{background:#fff;color:var(--ink)}
+    .lm-stat-line{display:flex;flex-wrap:wrap;gap:.6rem;font-weight:800}
+    .lm-stat-line span{background:rgba(255,255,255,.6);padding:.4rem .9rem;border-radius:999px;font-size:.9rem}
+    .lm-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.9rem;margin-top:1rem}
+    .lm-step{background:#fff;border-radius:1.6rem;padding:1.2rem;box-shadow:0 5px 0 rgba(27,24,31,.14)}
+    .lm-step span{display:inline-flex;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--green);align-items:center;justify-content:center;font-family:'Cherry Bomb One',cursive;margin-bottom:.5rem}
+    .lm-step strong{display:block;font-family:'Cherry Bomb One',cursive;font-weight:400;font-size:1.3rem} .lm-step p{font-size:.85rem;margin-top:.2rem}
+    .lm-opts{display:grid;gap:.5rem;width:min(100%,28rem)} .lm-opts .g1-card{background:#fff;border-color:transparent}
+    .lm-opts .g1-card.ok{background:#BFEFCF;border-color:#1FA853} .lm-opts .g1-card.no{background:#FFCFBA;border-color:#A82804;color:#A82804}
+    .lm-faq{display:grid;gap:.6rem;margin-top:1rem}
+    .lm-faq details{background:#fff;border-radius:1.2rem;padding:.9rem 1.1rem;box-shadow:0 3px 0 rgba(27,24,31,.1)}
+    .lm-faq summary{font-weight:700;cursor:pointer} .lm-faq p{font-size:.88rem;margin-top:.5rem;line-height:1.5}
+    .lm-foot{text-align:center;font-size:.85rem;padding:1.2rem 0 .5rem;color:#6B5A2A}
+    .lm-top{margin-top:.6rem;font-weight:700;font-size:.8rem;text-decoration:underline;background:transparent;color:var(--ink)}
+    .home-link{cursor:pointer;border-radius:1rem}
+    .home-link:focus-visible{outline:3px solid var(--cream);outline-offset:4px}
+    #landing.leave{opacity:0;transform:scale(1.04);pointer-events:none}
+    #landing #hero{margin:0;flex:1;min-height:calc(100vh - 2.5rem);min-height:calc(100dvh - 2.5rem);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:3rem 1.25rem}
+    #landing #hero h2{font-size:clamp(3rem,11vw,7.5rem)}
+    #landing #hero p{font-size:clamp(.95rem,2vw,1.15rem)}
+    #landing #hero .cta{font-size:1.05rem;padding:1rem 3.5rem}
+    #landing .hcard{font-size:clamp(.95rem,2vw,1.2rem)}
     #hero{background:var(--red);border-radius:2.5rem;padding:2.5rem 1.25rem 3rem;margin-bottom:1.5rem;position:relative;overflow:hidden;text-align:center;color:var(--cream)}
     #hero h2{font-family:'Cherry Bomb One',cursive;font-size:clamp(2.6rem,9vw,6rem);line-height:.95;margin:0 auto;max-width:14ch}
     #hero p{max-width:34rem;margin:1.2rem auto 1.6rem;font-size:1rem;color:#FFF1E6}
@@ -162,7 +214,7 @@
     .sticker{position:absolute;z-index:5;font-family:'Cherry Bomb One',cursive;padding:.35rem 1rem;border-radius:999px;color:#fff;cursor:grab;user-select:none;touch-action:none;transform:rotate(var(--r));animation:bob 3.2s ease-in-out infinite;animation-delay:var(--d);box-shadow:0 3px 0 rgba(27,24,31,.2)}
     .sticker:active{cursor:grabbing;animation-play-state:paused}
     @keyframes bob{50%{translate:0 -8px}}
-    .confetti{position:fixed;z-index:100;width:10px;height:14px;border-radius:3px;pointer-events:none;animation:fall 1.1s ease-out forwards}
+    .confetti{position:fixed;z-index:300;width:10px;height:14px;border-radius:3px;pointer-events:none;animation:fall 1.1s ease-out forwards}
     @keyframes fall{to{transform:translate(var(--x),var(--y)) rotate(var(--rot));opacity:0}}
     /* legibilidade e toque */
     html .text-xs{font-size:.8125rem;line-height:1.3rem}
@@ -322,7 +374,7 @@ service cloud.firestore {
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <!-- Linha 1: Marca, Seletor Global de Sotaque, Teste de Áudio e Gamificação -->
       <div class="py-3 flex flex-wrap items-center justify-between gap-3 border-b border-sand-100">
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-3 home-link" role="link" tabindex="0" title="Voltar para a tela inicial" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}">
           <div class="w-10 h-10 rounded-2xl bg-terracotta-500 text-white flex items-center justify-center font-serif font-bold text-xl shadow-xs">
             Ñ
           </div>
@@ -372,8 +424,9 @@ service cloud.firestore {
         <button data-tab="jogos" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-deepblue-800 hover:bg-sand-100 shrink-0 transition">04. Jogos (10)</button>
         <button data-tab="conversacao" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-deepblue-800 hover:bg-sand-100 shrink-0 transition">05. Conversação</button>
         <button data-tab="pronuncia" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-deepblue-800 hover:bg-sand-100 shrink-0 transition">06. Pronúncia</button>
-        <button data-tab="falsos-amigos" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-deepblue-800 hover:bg-sand-100 shrink-0 transition">07. Falsos Amigos</button>
-        <button data-tab="progresso" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-deepblue-800 hover:bg-sand-100 shrink-0 transition">08. Meu Progresso</button>
+        <button data-tab="escrita" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-deepblue-800 hover:bg-sand-100 shrink-0 transition">07. Escrita</button>
+        <button data-tab="falsos-amigos" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-deepblue-800 hover:bg-sand-100 shrink-0 transition">08. Falsos Amigos</button>
+        <button data-tab="progresso" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-deepblue-800 hover:bg-sand-100 shrink-0 transition">09. Meu Progresso</button>
       </nav>
     </div>
   </header>
@@ -382,17 +435,76 @@ service cloud.firestore {
   <!-- CONTEÚDO PRINCIPAL (8 SEÇÕES)                                           -->
   <!-- ======================================================================= -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div id="landing">
     <section id="hero">
       <h2>Aprenda a falar espanhol</h2>
       <p>Lições curtas, jogos, áudio nativo e frases reais. Aqui você fala desde o primeiro dia, sem decorar.</p>
-      <button class="cta" onclick="switchTab('aprender');document.getElementById('tab-aprender').scrollIntoView({behavior:'smooth'});burstConfetti(innerWidth/2,innerHeight/2)">¡Vamos!</button>
+      <button class="cta" onclick="enterApp('aprender')">¡Vamos!</button>
       <div class="hcards">
-        <div class="hcard" style="--r:-4deg;background:var(--pink)" onclick="switchTab('aprender')">4 trilhas guiadas</div>
-        <div class="hcard" style="--r:3deg;background:var(--green)" onclick="switchTab('vocabulario')">200+ palavras</div>
-        <div class="hcard" style="--r:-2deg;background:var(--amber)" onclick="switchTab('jogos')">10 jogos</div>
-        <div class="hcard" style="--r:4deg;background:var(--yellow)" onclick="switchTab('pronuncia')">áudio nativo</div>
+        <div class="hcard" style="--r:-4deg;background:var(--pink)" onclick="enterApp('aprender')">4 trilhas guiadas</div>
+        <div class="hcard" style="--r:3deg;background:var(--green)" onclick="enterApp('vocabulario')">200+ palavras</div>
+        <div class="hcard" style="--r:-2deg;background:var(--amber)" onclick="enterApp('jogos')">10 jogos</div>
+        <div class="hcard" style="--r:4deg;background:var(--yellow)" onclick="enterApp('pronuncia')">áudio nativo</div>
       </div>
+      <button id="pl-open" class="plbtn" onclick="startPlacement()">🧭 Descobrir meu nível (opcional)</button>
+      <button class="scrollhint" onclick="document.getElementById('landing-more').scrollIntoView({behavior:'smooth'})">↓ Conheça mais</button>
     </section>
+    <section id="placement"><div id="pl-box" class="pl-box"></div></section>
+    <div id="landing-more">
+      <div class="lm-wrap">
+        <section class="lm-sec">
+          <h3 class="lm-h">O que você encontra aqui</h3>
+          <p class="lm-sub">Toque em uma área para entrar direto nela.</p>
+          <div id="lm-areas" class="lm-areas"></div>
+        </section>
+
+        <section class="lm-stats" id="lm-stats"></section>
+
+        <div class="lm-two">
+          <section class="lm-block" style="background:var(--pink)">
+            <p class="lm-tag">Frase do dia</p>
+            <p id="lm-day-es" class="lm-phrase"></p>
+            <p id="lm-day-pt" class="lm-pt"></p>
+            <div class="lm-row">
+              <button class="lm-btn dark" onclick="speakText(lmDay.es, 1.0, this)">🔊 Ouvir</button>
+              <button class="lm-btn light" onclick="speakText(lmDay.es, 0.7, this)">🐌 Lento</button>
+            </div>
+          </section>
+          <section class="lm-block" style="background:var(--yellow)" id="lm-user"></section>
+        </div>
+
+        <section class="lm-sec">
+          <h3 class="lm-h">Como funciona</h3>
+          <div class="lm-steps">
+            <div class="lm-step"><span>1</span><strong>Ouça</strong><p>Áudio nativo em cada palavra e frase, no normal e no lento.</p></div>
+            <div class="lm-step"><span>2</span><strong>Pratique</strong><p>Exercícios, jogos e ditado para fixar sem decorar.</p></div>
+            <div class="lm-step"><span>3</span><strong>Converse</strong><p>Fale com o microfone e treine conversas do dia a dia.</p></div>
+          </div>
+        </section>
+
+        <section class="lm-block" style="background:var(--amber)">
+          <p class="lm-tag">Teste rápido</p>
+          <p id="lm-q" class="lm-phrase"></p>
+          <div id="lm-opts" class="lm-opts"></div>
+          <p id="lm-fb" class="lm-pt" style="min-height:1.4rem"></p>
+          <button class="lm-btn dark" onclick="lmQuiz()">🎲 Outra pergunta</button>
+        </section>
+
+        <section class="lm-sec">
+          <h3 class="lm-h">Perguntas frequentes</h3>
+          <div class="lm-faq">
+            <details><summary>É grátis? Preciso criar conta?</summary><p>Você estuda sem pagar e sem criar conta. Entrar com a conta Google é opcional e serve só para levar seu progresso para outro aparelho.</p></details>
+            <details><summary>Preciso de internet?</summary><p>Sim, para carregar o site, as fontes e o reconhecimento de voz.</p></details>
+            <details><summary>Como libero o microfone?</summary><p>Clique no cadeado ao lado do endereço do site, escolha Microfone e depois Permitir. O reconhecimento de voz funciona melhor no Chrome e no Edge.</p></details>
+            <details><summary>Meu progresso fica salvo?</summary><p>Fica salvo no seu navegador. Para usar no celular e no computador, use a sincronização com a conta Google no topo do site.</p></details>
+            <details><summary>Dá para escolher o sotaque?</summary><p>Dá. Use o seletor de sotaque no cabeçalho (Espanha, México, Argentina e outros) para mudar a voz dos áudios.</p></details>
+          </div>
+        </section>
+
+        <footer class="lm-foot">Feito por <strong>@omnadesigner</strong> · Estudio Español<br><button class="lm-top" onclick="document.getElementById('landing').scrollTo({top:0,behavior:'smooth'})">↑ Voltar ao topo</button></footer>
+      </div>
+    </div>
+    </div>
 
 
     <!-- ===================================================================== -->
@@ -991,13 +1103,52 @@ service cloud.firestore {
       </div>
     </section>
 
+    <section id="tab-escrita" class="tab-section hidden space-y-6">
+      <div class="border-b border-sand-200 pb-5">
+        <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600 bg-terracotta-50 px-3 py-1 rounded-full">07 • Ditado & Escrita</span>
+        <h2 class="font-serif text-3xl font-bold text-deepblue-900 mt-2">Escrita: ouça e escreva</h2>
+        <p class="text-sm text-stone-600 mt-1">Ouça a frase em espanhol e escreva o que entendeu. Acentos, ñ e palavras certas contam!</p>
+      </div>
+
+      <div class="max-w-3xl mx-auto bg-white rounded-3xl border border-sand-200 shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="esc-levels" class="flex flex-wrap gap-2"></div>
+          <span id="esc-score" class="ml-auto text-xs font-bold">✅ 0 certas</span>
+        </div>
+
+        <div class="bg-sand-50 p-5 rounded-2xl border border-sand-200 text-center space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-stone-500">Ouça e escreva em espanhol</p>
+          <div class="flex flex-wrap justify-center gap-2.5">
+            <button onclick="escSpeak(1.0, this)" class="px-4 py-2.5 rounded-xl bg-deepblue-800 text-white text-xs font-bold">🔊 Ouvir normal</button>
+            <button onclick="escSpeak(0.7, this)" class="px-4 py-2.5 rounded-xl bg-white border border-sand-200 text-deepblue-800 text-xs font-bold">🐌 Ouvir lento</button>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button onclick="escHint('letras')" class="px-3 py-1.5 rounded-xl bg-terracotta-50 text-terracotta-700 text-xs font-bold">🔤 Dica de letras</button>
+            <button onclick="escHint('pt')" class="px-3 py-1.5 rounded-xl bg-terracotta-50 text-terracotta-700 text-xs font-bold">🇧🇷 Ver tradução</button>
+            <button onclick="escNext(true)" class="px-3 py-1.5 rounded-xl bg-white border border-sand-200 text-deepblue-800 text-xs font-bold">🎲 Outra frase</button>
+          </div>
+          <p id="esc-hint" class="hidden text-sm font-bold text-terracotta-700 break-words"></p>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="escInsert('á')" class="w-9 h-9 rounded-xl bg-sand-100 text-deepblue-900 font-bold text-sm">á</button><button onclick="escInsert('é')" class="w-9 h-9 rounded-xl bg-sand-100 text-deepblue-900 font-bold text-sm">é</button><button onclick="escInsert('í')" class="w-9 h-9 rounded-xl bg-sand-100 text-deepblue-900 font-bold text-sm">í</button><button onclick="escInsert('ó')" class="w-9 h-9 rounded-xl bg-sand-100 text-deepblue-900 font-bold text-sm">ó</button><button onclick="escInsert('ú')" class="w-9 h-9 rounded-xl bg-sand-100 text-deepblue-900 font-bold text-sm">ú</button><button onclick="escInsert('ü')" class="w-9 h-9 rounded-xl bg-sand-100 text-deepblue-900 font-bold text-sm">ü</button><button onclick="escInsert('ñ')" class="w-9 h-9 rounded-xl bg-sand-100 text-deepblue-900 font-bold text-sm">ñ</button><button onclick="escInsert('¿')" class="w-9 h-9 rounded-xl bg-sand-100 text-deepblue-900 font-bold text-sm">¿</button><button onclick="escInsert('¡')" class="w-9 h-9 rounded-xl bg-sand-100 text-deepblue-900 font-bold text-sm">¡</button>
+          </div>
+          <input id="esc-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Escreva aqui o que você ouviu..." class="w-full px-4 py-3.5 rounded-2xl border-2 border-sand-200 bg-white text-base font-bold text-deepblue-900 focus:outline-none focus:border-terracotta-500">
+          <button id="esc-check" onclick="escCheck()" class="w-full py-3.5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-sm">✍️ Verificar</button>
+        </div>
+
+        <div id="esc-result" class="hidden"></div>
+      </div>
+    </section>
+
     <!-- ===================================================================== -->
     <!-- 07. FALSOS AMIGOS (65+ PARES + "NÃO CAIA NESSA!")                     -->
     <!-- ===================================================================== -->
     <section id="tab-falsos-amigos" class="tab-section hidden space-y-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-sand-200 pb-5">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600 bg-terracotta-50 px-3 py-1 rounded-full">07 • Dicionário Anti-Armadilhas</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600 bg-terracotta-50 px-3 py-1 rounded-full">08 • Dicionário Anti-Armadilhas</span>
           <h2 class="font-serif text-3xl font-bold text-deepblue-900 mt-2">Falsos Amigos (<span id="ff-count-badge">65+</span> Pares)</h2>
           <p class="text-sm text-stone-600 mt-1">Evite gafes reais dominando as palavras que parecem português, mas têm outro sentido.</p>
         </div>
@@ -1051,7 +1202,7 @@ service cloud.firestore {
     <section id="tab-progresso" class="tab-section hidden space-y-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-sand-200 pb-5">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-deepblue-700 bg-deepblue-50 px-3 py-1 rounded-full">08 • Evolução & Revisão</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-deepblue-700 bg-deepblue-50 px-3 py-1 rounded-full">09 • Evolução & Revisão</span>
           <h2 class="font-serif text-3xl font-bold text-deepblue-900 mt-2">Meu Progresso</h2>
           <p class="text-sm text-stone-600 mt-1">Acompanhe suas métricas diárias, histórico de atividades e o Caderno de Erros Automático.</p>
         </div>
@@ -1768,6 +1919,7 @@ service cloud.firestore {
         }
       });
       if (tabName === 'progresso') renderProgressPage();
+      if (tabName === 'escrita' && !escCur) escNext(false);
     }
 
     /* =========================================================================
@@ -3536,6 +3688,106 @@ Mi casa es más grande que tu.|Minha casa é maior que a sua.|Mi casa es más gr
       G7_ERRORS.forEach(shuf);
     })();
 
+    /* ===== ESCRITA: DITADO (ouça e escreva) ===== */
+    const ESC_EXTRA = `Me gustaría reservar una mesa para cuatro personas esta noche.|Gostaria de reservar uma mesa para quatro pessoas esta noite.
+Mañana por la mañana tengo una reunión muy importante en la oficina.|Amanhã de manhã tenho uma reunião muito importante no escritório.
+¿Podría decirme cómo llegar a la estación de tren más cercana?|Poderia me dizer como chegar à estação de trem mais próxima?
+Cuando era pequeño, vivía en una casa grande cerca del mar.|Quando eu era pequeno, morava numa casa grande perto do mar.
+Todos los domingos comemos en casa de mis abuelos.|Todos os domingos almoçamos na casa dos meus avós.
+No puedo ir a la fiesta porque tengo que estudiar para el examen.|Não posso ir à festa porque tenho que estudar para a prova.
+El fin de semana pasado fuimos a la playa con unos amigos.|No fim de semana passado fomos à praia com uns amigos.
+Necesito comprar un regalo para el cumpleaños de mi hermana.|Preciso comprar um presente para o aniversário da minha irmã.
+Ayer llovió tanto que decidimos quedarnos en casa viendo películas.|Ontem choveu tanto que decidimos ficar em casa vendo filmes.
+Si tienes tiempo, podemos tomar un café después del trabajo.|Se você tiver tempo, podemos tomar um café depois do trabalho.
+Mi madre cocina la mejor paella que he probado en mi vida.|Minha mãe faz a melhor paella que já provei na vida.
+Perdone, ¿sabe si hay una farmacia abierta por aquí cerca?|Com licença, sabe se há uma farmácia aberta por aqui perto?
+Me encanta viajar y conocer lugares nuevos con mi familia.|Adoro viajar e conhecer lugares novos com minha família.
+Voy a llamar al médico porque me duele mucho la garganta.|Vou ligar para o médico porque minha garganta dói muito.
+¿Qué te parece si salimos a caminar por el parque esta tarde?|Que tal sairmos para caminhar no parque esta tarde?
+Hemos reservado un hotel pequeño en el centro de la ciudad.|Reservamos um hotel pequeno no centro da cidade.`.split('\n').map(l => { const [es, pt] = l.split('|'); return { es, pt }; });
+    const ESC_LV = { facil: ['🌱 Fácil', n => n <= 4], medio: ['🌼 Médio', n => n >= 5 && n <= 6], dificil: ['🌶️ Difícil', n => n >= 7] };
+    let escLevel = 'facil', escCur = null, escBag = {}, escDone = false, escPaid = false, escOk = 0;
+    const escTok = t => t.split(/\s+/).filter(Boolean);
+    const escLow = w => w.replace(/[¿?¡!.,;:"()]/g, '').toLowerCase();
+    const escBase = w => escLow(w).replace(/ñ/g, '#').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/#/g, 'ñ');
+    function escPool(l) {
+      const seen = new Set();
+      return [...PRONUNCIATION_PHRASES, ...G5_SENTENCES, ...ESC_EXTRA].filter(p => !seen.has(p.es) && seen.add(p.es) && ESC_LV[l][1](escTok(p.es).length));
+    }
+    function escLevels() {
+      document.getElementById('esc-levels').innerHTML = Object.entries(ESC_LV).map(([k, v]) =>
+        `<button class="sdk-lvl ${k === escLevel ? 'on' : ''}" onclick="escSetLevel('${k}')">${v[0]}</button>`).join('');
+      document.getElementById('esc-score').textContent = `✅ ${escOk} certa${escOk === 1 ? '' : 's'}`;
+    }
+    function escSetLevel(l) { escLevel = l; escNext(false); }
+    function escNext(play) {
+      const pool = escPool(escLevel);
+      if (!escBag[escLevel] || !escBag[escLevel].length) escBag[escLevel] = pool.filter(p => p !== escCur).sort(() => Math.random() - 0.5);
+      escCur = escBag[escLevel].pop(); escDone = false; escPaid = false;
+      const inp = document.getElementById('esc-input');
+      inp.value = ''; inp.disabled = false;
+      document.getElementById('esc-result').classList.add('hidden');
+      document.getElementById('esc-hint').classList.add('hidden');
+      document.getElementById('esc-check').disabled = false;
+      escLevels();
+      if (play) { speakText(escCur.es); inp.focus(); }
+    }
+    function escSpeak(rate, btn) { if (!escCur) escNext(false); speakText(escCur.es, rate, btn); document.getElementById('esc-input').focus(); }
+    function escHint(kind) {
+      if (!escCur) escNext(false);
+      const h = document.getElementById('esc-hint');
+      h.textContent = kind === 'pt' ? `🇧🇷 ${escCur.pt}` : '🔤 ' + escTok(escCur.es).map(w => { const c = w.replace(/^[¿¡]+/, ''); return c[0] + '_'.repeat(Math.max(escLow(w).length - 1, 0)); }).join('  ');
+      h.classList.remove('hidden');
+    }
+    function escInsert(c) {
+      const el = document.getElementById('esc-input'); if (el.disabled) return;
+      const s = el.selectionStart == null ? el.value.length : el.selectionStart, e = el.selectionEnd == null ? s : el.selectionEnd;
+      el.value = el.value.slice(0, s) + c + el.value.slice(e); el.focus(); el.selectionStart = el.selectionEnd = s + c.length;
+    }
+    function escCheck() {
+      if (!escCur) { escNext(false); return; }
+      const inp = document.getElementById('esc-input'), typed = inp.value.trim();
+      if (!typed) { showToast('Escreva o que você ouviu antes de verificar.', 'info'); return; }
+      const T = escTok(escCur.es), U = escTok(typed), n = T.length, m = U.length;
+      const d = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0));
+      for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) d[i][j] = escBase(T[i - 1]) === escBase(U[j - 1]) ? d[i - 1][j - 1] + 1 : Math.max(d[i - 1][j], d[i][j - 1]);
+      const st = Array(n).fill('miss'), extras = [];
+      let i = n, j = m;
+      while (i > 0 && j > 0) {
+        if (escBase(T[i - 1]) === escBase(U[j - 1])) { st[i - 1] = escLow(T[i - 1]) === escLow(U[j - 1]) ? 'ok' : 'acc'; i--; j--; }
+        else if (d[i - 1][j] >= d[i][j - 1]) i--; else { extras.push(U[j - 1]); j--; }
+      }
+      while (j > 0) { extras.push(U[j - 1]); j--; }
+      const pts = Math.max(0, st.reduce((a, s) => a + (s === 'ok' ? 1 : s === 'acc' ? 0.5 : 0), 0) - extras.length * 0.5), acc = Math.round(pts / n * 100);
+      const cls = { ok: 'bg-olive-100 text-olive-700', acc: 'bg-amber-100 text-amber-800 underline decoration-wavy', miss: 'bg-terracotta-100 text-terracotta-700' };
+      const words = T.map((w, k) => `<span class="px-1.5 py-0.5 rounded-lg font-bold ${cls[st[k]]}">${escapeHtml(w)}</span>`).join(' ');
+      const pass = acc >= 70, perfect = acc >= 98 && !extras.length;
+      escDone = true; inp.disabled = true; document.getElementById('esc-check').disabled = true;
+      let xp = '';
+      if (pass && !escPaid) { escPaid = true; escOk++; addXP(perfect ? 25 : 15, 'Ditado'); xp = ` (+${perfect ? 25 : 15} XP)`; }
+      else if (!pass) logErrorItem('esc_' + escCur.es, 'Ditado: ' + escCur.pt, escCur.es, 'Ditado');
+      const box = document.getElementById('esc-result');
+      box.className = 'p-5 rounded-2xl border space-y-3 text-center ' + (pass ? 'bg-olive-50 border-olive-600' : 'bg-amber-50 border-amber-200');
+      box.innerHTML = `<p class="font-bold text-base">${perfect ? '🏆 Perfeito!' : pass ? '👏 Muito bem!' : '✍️ Quase lá, tente de novo!'} Acerto: ${acc}%${xp}</p>
+        <p class="text-xs text-stone-500">Você escreveu: <strong>${escapeHtml(typed)}</strong></p>
+        <div class="leading-loose">${words}</div>
+        <p class="text-xs text-stone-500"><span class="text-olive-700 font-bold">verde</span> = certo · <span class="text-amber-800 font-bold">amarelo</span> = faltou acento · <span class="text-terracotta-700 font-bold">vermelho</span> = errado ou faltou${extras.length ? ` · sobrou: <strong>${escapeHtml(extras.reverse().join(', '))}</strong>` : ''}</p>
+        <p class="text-xs italic text-stone-600">🇧🇷 ${escapeHtml(escCur.pt)}</p>
+        <div class="flex flex-wrap justify-center gap-2 pt-1">
+          <button onclick="speakText(escCur.es, 1.0, this)" class="px-4 py-2 rounded-xl bg-white border border-sand-200 text-deepblue-800 text-xs font-bold">🔊 Ouvir de novo</button>
+          <button onclick="escRetry()" class="px-4 py-2 rounded-xl bg-white border border-sand-200 text-deepblue-800 text-xs font-bold">🔁 Tentar de novo</button>
+          <button onclick="escNext(true)" class="px-4 py-2 rounded-xl bg-deepblue-800 text-white text-xs font-bold">Próxima frase ➜</button>
+        </div>`;
+    }
+    function escRetry() {
+      const inp = document.getElementById('esc-input'); escDone = false; inp.disabled = false; document.getElementById('esc-check').disabled = false;
+      document.getElementById('esc-result').classList.add('hidden'); inp.focus();
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      const inp = document.getElementById('esc-input'); if (!inp) return;
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); escDone ? escNext(true) : escCheck(); } });
+    });
+
     /* 65+ FALSOS AMIGOS */
     const FALSE_FRIENDS_DICT = [
       { es: 'Embarazada', pt: 'Grávida', looks: 'Embaraçada', exEs: 'Mi hermana está embarazada de siete meses.', exPt: 'Minha irmã está grávida de sete meses.' },
@@ -4642,6 +4894,133 @@ Mi casa es más grande que tu.|Minha casa é maior que a sua.|Mi casa es más gr
     }
 
 
+    /* ===== Teste de nível (opcional) na tela inicial ===== */
+    const PL_Q = [
+      ['A1', 'Complete: “____ de Brasil.”', 'Soy', 'Estoy', 'Tengo'],
+      ['A1', 'Como se diz “obrigado” em espanhol?', 'Gracias', 'Perdón', 'Adiós'],
+      ['A1', 'Complete: “Tengo ____ años.”', 'veinte', 'vente', 'viente'],
+      ['A1', 'Complete: “Ella ____ una casa grande.”', 'tiene', 'tienes', 'tengo'],
+      ['A2', 'Complete: “Ayer yo ____ al cine.”', 'fui', 'voy', 'iré'],
+      ['A2', 'Complete: “A mí ____ gustan los gatos.”', 'me', 'yo', 'mí'],
+      ['A2', 'Complete: “¿____ cuesta este libro?”', 'Cuánto', 'Cuántos', 'Cuántas'],
+      ['A2', 'Complete: “Mi hermana ____ en una oficina.”', 'trabaja', 'trabajo', 'trabajas'],
+      ['B1', 'Complete: “Mientras yo ____ la cena, mi hermano veía la tele.”', 'preparaba', 'preparé', 'preparo'],
+      ['B1', 'Complete: “Si tuviera más tiempo, ____ más.”', 'viajaría', 'viajaré', 'viajo'],
+      ['B1', 'Complete: “Quiero que tú ____ conmigo.”', 'vengas', 'vienes', 'vendrás'],
+      ['B1', 'Complete: “Mi casa es ____ grande que la tuya.”', 'más', 'mucho', 'tan'],
+      ['B2', 'Complete: “No creo que ____ razón.”', 'tenga', 'tiene', 'tendrá'],
+      ['B2', 'Complete: “Ojalá ____ más tiempo libre ahora.”', 'tuviera', 'tendré', 'tengo'],
+      ['B2', 'Complete: “Me acabo de enterar ____ la noticia.”', 'de', 'en', 'por'],
+      ['B2', 'Complete: “Habría ido a la fiesta si me ____ invitado.”', 'hubieran', 'habían', 'han']
+    ];
+    const PL_RES = [
+      ['A1 (começando)', 'Você está começando agora, e tudo bem!', 'Comece pela <strong>Trilha 1: Primeiros Passos</strong> e pelos jogos no nível fácil (Combine as Palavras, Jogo da Memória e Sudoku fácil).'],
+      ['A1', 'Você já domina o básico do básico.', 'Siga a <strong>Trilha 1</strong> até o fim e treine com o Monte a Frase e o Jogo da Memória.'],
+      ['A2', 'Você se vira em situações simples.', 'Vá para a <strong>Trilha 2: Vida Cotidiana & Viagens</strong> e pratique com a Conversação e o Ditado (nível fácil e médio).'],
+      ['B1', 'Você já conversa sobre o dia a dia.', 'Vá para a <strong>Trilha 3: Espanhol sem Portunhol</strong> e treine com o Encontre o Erro, a Pronúncia e o Ditado médio.'],
+      ['B2', 'Seu espanhol é bem sólido!', 'Aproveite a <strong>Trilha 4: Fluência & Cultura</strong>, a Conversação no Modo voz e o Ditado difícil.']
+    ];
+    let plI = 0, plAns = [], plOpts = [];
+    function plShow(id) {
+      document.getElementById('hero').style.display = id === 'hero' ? '' : 'none';
+      document.getElementById('placement').style.display = id === 'placement' ? 'flex' : 'none';
+      document.getElementById('landing-more').style.display = id === 'hero' ? '' : 'none';
+      document.getElementById('landing').scrollTop = 0;
+    }
+    function startPlacement() { plI = 0; plAns = []; plShow('placement'); renderPl(); }
+    function renderPl() {
+      const [lv, q, ok, w1, w2] = PL_Q[plI];
+      plOpts = [ok, w1, w2].map((t, i) => ({ t, ok: i === 0 })).sort(() => Math.random() - 0.5);
+      document.getElementById('pl-box').innerHTML = `
+        <div class="flex items-center justify-between text-xs font-bold mb-3"><button onclick="plShow('hero')" class="underline">← Voltar</button><span>Pergunta ${plI + 1} de ${PL_Q.length}</span></div>
+        <div class="pl-bar"><div style="width:${plI / PL_Q.length * 100}%"></div></div>
+        <p class="pl-q">${q}</p>
+        <div class="space-y-2.5">${plOpts.map((o, i) => `<button class="g1-card" onclick="plPick(${i})">${o.t}</button>`).join('')}</div>
+        <button onclick="plPick(-1)" class="mt-4 text-xs font-bold underline opacity-70">Não sei</button>`;
+    }
+    function plPick(i) {
+      plAns.push(i >= 0 && plOpts[i].ok); plI++;
+      if (plI < PL_Q.length) renderPl(); else finishPl();
+    }
+    function finishPl() {
+      const lv = ['A1', 'A2', 'B1', 'B2'], sc = lv.map((l, k) => plAns.slice(k * 4, k * 4 + 4).filter(Boolean).length);
+      let count = 0; while (count < 4 && sc[count] >= 3) count++;
+      const [label, line, tip] = PL_RES[count];
+      state.placement = { level: label, at: Date.now() }; saveState();
+      plLabel();
+      document.getElementById('pl-box').innerHTML = `
+        <div class="text-center space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider opacity-70">Seu nível estimado</p>
+          <p class="pl-level">${label}</p>
+          <p class="font-bold">${line}</p>
+          <p class="text-sm leading-relaxed">${tip}</p>
+          <p class="text-xs opacity-70">${lv.map((l, k) => `${l}: ${sc[k]}/4`).join(' · ')}</p>
+          <div class="flex flex-wrap justify-center gap-2 pt-2">
+            <button onclick="enterApp('aprender')" class="px-5 py-3 rounded-2xl bg-terracotta-500 text-white text-sm font-bold">Começar a estudar ➜</button>
+            <button onclick="startPlacement()" class="px-4 py-3 rounded-2xl bg-sand-100 text-deepblue-900 text-sm font-bold">Refazer o teste</button>
+            <button onclick="plShow('hero')" class="px-4 py-3 rounded-2xl bg-sand-100 text-deepblue-900 text-sm font-bold">← Início</button>
+          </div>
+          <p class="text-xs opacity-60">É só uma estimativa para te orientar. Você pode estudar o que quiser.</p>
+        </div>`;
+    }
+    function plLabel() {
+      const b = document.getElementById('pl-open'); if (!b) return;
+      b.textContent = state.placement ? `🧭 Seu nível: ${state.placement.level} · refazer o teste` : '🧭 Descobrir meu nível (opcional)';
+    }
+    window.addEventListener('DOMContentLoaded', plLabel);
+    /* ===== Tela inicial: seções extras ===== */
+    let lmDay = { es: '', pt: '' }, lmQ = null;
+    function lmNum(el, to) {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = to; return; }
+      const t0 = performance.now();
+      (function f(t) { const k = Math.min((t - t0) / 900, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0);
+    }
+    function lmQuiz() {
+      lmQ = G3_QUESTIONS[Math.floor(Math.random() * G3_QUESTIONS.length)];
+      const opts = lmQ.opts.map((t, i) => ({ t, ok: i === lmQ.ans })).sort(() => Math.random() - 0.5);
+      document.getElementById('lm-q').textContent = lmQ.q; document.getElementById('lm-fb').textContent = '';
+      document.getElementById('lm-opts').innerHTML = opts.map((o, i) => `<button class="g1-card" data-ok="${o.ok ? 1 : 0}" onclick="lmPick(this)">${o.t}</button>`).join('');
+    }
+    function lmPick(btn) {
+      const box = document.getElementById('lm-opts'); if (box.dataset.done === lmQ.q) return; box.dataset.done = lmQ.q;
+      const ok = btn.dataset.ok === '1';
+      btn.classList.add(ok ? 'ok' : 'no'); box.querySelectorAll('button').forEach(b => { if (b.dataset.ok === '1') b.classList.add('ok'); });
+      document.getElementById('lm-fb').textContent = ok ? '🎉 Acertou! Tem mais de 50 perguntas assim no Quiz Relâmpago.' : '😅 Quase! A resposta certa está em verde.';
+      sfx(ok ? 'ok' : 'no');
+    }
+    function renderLanding() {
+      if (!document.getElementById('landing-more')) return;
+      const gram = GRAMMAR_TOPICS.reduce((a, t) => a + t.quizzes.length, 0);
+      const esc = new Set([...PRONUNCIATION_PHRASES, ...G5_SENTENCES, ...ESC_EXTRA].map(p => p.es)).size;
+      const areas = [
+        ['aprender', '📚', 'Aprender', `${LEARNING_TRACKS.length} trilhas guiadas`, 'var(--pink)'],
+        ['vocabulario', '🗂️', 'Vocabulário', `${ALL_VOCAB.length} palavras com flashcards`, 'var(--amber)'],
+        ['gramatica', '🧩', 'Gramática', `${gram} exercícios em ${GRAMMAR_TOPICS.length} tópicos`, 'var(--green)'],
+        ['jogos', '🎮', 'Jogos', '10 jogos: sudoku, memória, forca e mais', 'var(--yellow)'],
+        ['conversacao', '💬', 'Conversação', `${CONVERSATION_SCENARIOS.length} conversas, com modo voz`, 'var(--pink)'],
+        ['pronuncia', '🎙️', 'Pronúncia', `${PRONUNCIATION_PHRASES.length} frases com microfone`, 'var(--amber)'],
+        ['escrita', '✍️', 'Escrita', `${esc} frases de ditado`, 'var(--green)'],
+        ['falsos-amigos', '🚨', 'Falsos amigos', `${FALSE_FRIENDS_DICT.length} pares para não cair`, 'var(--yellow)']
+      ];
+      document.getElementById('lm-areas').innerHTML = areas.map(a => `<button class="lm-area" style="background:${a[4]}" onclick="enterApp('${a[0]}')"><span>${a[1]}</span><b>${a[2]}</b><small>${a[3]}</small></button>`).join('');
+      const stats = [[ALL_VOCAB.length, 'palavras'], [gram, 'exercícios de gramática'], [10, 'jogos'], [CONVERSATION_SCENARIOS.length, 'conversas'], [esc, 'frases de ditado']];
+      const sb = document.getElementById('lm-stats');
+      sb.innerHTML = stats.map(s => `<div><b data-to="${s[0]}">0</b><small>${s[1]}</small></div>`).join('');
+      const io = new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { sb.querySelectorAll('b').forEach(b => lmNum(b, +b.dataset.to)); o.disconnect(); } }, { threshold: .4, root: document.getElementById('landing') });
+      io.observe(sb);
+      const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+      lmDay = PRONUNCIATION_PHRASES[day % PRONUNCIATION_PHRASES.length];
+      document.getElementById('lm-day-es').textContent = lmDay.es; document.getElementById('lm-day-pt').textContent = lmDay.pt;
+      const u = document.getElementById('lm-user'), back = (state.xp || 0) > 0 || (state.streak || 0) > 0;
+      u.innerHTML = back
+        ? `<p class="lm-tag">Bem-vindo de volta</p><p class="lm-phrase">Continue de onde parou</p>
+           <div class="lm-stat-line"><span>🔥 ${state.streak || 0} dia${(state.streak || 0) === 1 ? '' : 's'}</span><span>⭐ ${state.xp || 0} XP</span><span>🎯 ${state.todayCount || 0}/${state.dailyTarget || 10} hoje</span></div>
+           <button class="lm-btn dark" onclick="enterApp('aprender')">Continuar estudando ➜</button>`
+        : `<p class="lm-tag">Primeira vez por aqui?</p><p class="lm-phrase">Comece do jeito que preferir</p>
+           <div class="lm-row"><button class="lm-btn dark" onclick="enterApp('aprender')">Começar pela Trilha 1 ➜</button><button class="lm-btn light" onclick="startPlacement()">🧭 Descobrir meu nível</button></div>`;
+      lmQuiz();
+    }
+    window.addEventListener('DOMContentLoaded', () => setTimeout(renderLanding, 0));
     /* ===== Visual colorido & interativo ===== */
     const FUN_COLORS = ['#F5400A','#FB97CF','#FF9F0A','#2FB557','#F8E32B','#FFFAE6'];
     function burstConfetti(x, y) {
@@ -4710,6 +5089,7 @@ Mi casa es más grande que tu.|Minha casa é maior que a sua.|Mi casa es más gr
       jogos: [['¡a jugar!','#F5400A',-4,'84%','2%']],
       conversacion: [['¿qué tal?','#F5400A',5,'84%','2%']],
       pronuncia: [['rr','#2FB557',-6,'90%','2%']],
+      escrita: [['¡escribe!','#F5400A',-5,'82%','2%']],
       'falsos-amigos': [['¡cuidado!','#F5400A',6,'82%','2%']],
       progresso: [['¡bravo!','#F5400A',-5,'86%','2%']]
     };
@@ -4732,6 +5112,23 @@ Mi casa es más grande que tu.|Minha casa é maior que a sua.|Mi casa es más gr
       });
     }
     window.addEventListener('DOMContentLoaded', addStickers);
+    document.documentElement.classList.add('landing-on');
+    function enterApp(tab) {
+      const l = document.getElementById('landing'); if (!l) return;
+      burstConfetti(innerWidth / 2, innerHeight / 2);
+      if (tab) switchTab(tab);
+      document.documentElement.classList.remove('landing-on');
+      l.classList.add('leave'); window.scrollTo(0, 0);
+      setTimeout(() => { if (l.classList.contains('leave')) l.style.display = 'none'; }, 450);
+    }
+    function goHome() {
+      const l = document.getElementById('landing'); if (!l) return;
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      l.style.display = ''; l.classList.add('leave');
+      document.documentElement.classList.add('landing-on');
+      plShow('hero'); renderLanding(); l.scrollTop = 0;
+      requestAnimationFrame(() => requestAnimationFrame(() => l.classList.remove('leave')));
+    }
 
     /* =========================================================================
        13. INICIALIZAÇÃO
