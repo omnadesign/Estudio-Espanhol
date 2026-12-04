@@ -531,7 +531,7 @@ service cloud.firestore {
         <div class="bg-white px-4 py-3 rounded-2xl border border-sand-200 shadow-2xs min-w-[240px]">
           <div class="flex items-center justify-between text-xs font-bold mb-1.5">
             <span class="text-stone-500">Meta Diária</span>
-            <span class="text-terracotta-600"><span id="daily-goal-count">0</span> / <span id="daily-goal-target">10</span></span>
+            <span class="text-terracotta-600"><span id="daily-goal-count">0</span> / <span id="daily-goal-target">10</span> min</span>
           </div>
           <div class="w-full h-2.5 bg-sand-100 rounded-full overflow-hidden">
             <div id="daily-goal-bar" class="h-full bg-terracotta-500 rounded-full transition-all duration-500" style="width: 0%"></div>
@@ -1227,10 +1227,11 @@ service cloud.firestore {
           <div class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-sand-200">
             <label for="daily-goal-select" class="text-xs font-bold text-stone-600">Meta diária:</label>
             <select id="daily-goal-select" onchange="updateDailyGoalTarget(this.value)" class="text-xs font-bold text-terracotta-600 bg-transparent focus:outline-none">
-              <option value="5">5 atividades</option>
-              <option value="10" selected>10 atividades</option>
-              <option value="20">20 atividades</option>
-              <option value="30">30 atividades</option>
+              <option value="5">5 min por dia</option>
+              <option value="10" selected>10 min por dia</option>
+              <option value="15">15 min por dia</option>
+              <option value="20">20 min por dia</option>
+              <option value="30">30 min por dia</option>
             </select>
           </div>
         </div>
@@ -1359,6 +1360,7 @@ service cloud.firestore {
       if (state.lastDate === today) return;
       state.lastDate = today;
       state.todayCount = 0;
+      state.todaySeconds = 0;
       saveState(false);
       renderProgressPage();
     }
@@ -1368,6 +1370,7 @@ service cloud.firestore {
       streak: 0,
       lastDate: todayStr(),
       todayCount: 0,
+      todaySeconds: 0,
       dailyTarget: 10,
       accent: 'es-ES',
       activityMap: {},
@@ -1414,6 +1417,7 @@ service cloud.firestore {
           if (state.lastDate !== today) {
             state.lastDate = today;
             state.todayCount = 0;
+            state.todaySeconds = 0;
           }
           saveState(false);
         } else {
@@ -1599,6 +1603,7 @@ service cloud.firestore {
             streak: 0,
             lastDate: state.lastDate,
             todayCount: Math.max(state.todayCount || 0, (remote.lastDate === state.lastDate ? (remote.todayCount || 0) : 0)),
+            todaySeconds: Math.max(state.todaySeconds || 0, (remote.lastDate === state.lastDate ? (remote.todaySeconds || 0) : 0)),
             completedLessons: mergedLessons,
             savedVocabIds: mergedSaved,
             fcStatus: mergedFc,
@@ -1849,15 +1854,19 @@ service cloud.firestore {
       }, 3200);
     }
 
+    function updateGoalUI() {
+      const secs = state.todaySeconds || 0, goal = Math.max(1, state.dailyTarget || 10) * 60;
+      document.getElementById('daily-goal-count').textContent = Math.floor(secs / 60);
+      document.getElementById('daily-goal-target').textContent = state.dailyTarget;
+      document.getElementById('daily-goal-bar').style.width = Math.min(100, Math.round(secs / goal * 100)) + '%';
+    }
+
     function refreshAllCounters() {
       const today = todayStr();
       state.streak = computeStreak();
       document.getElementById('top-streak').textContent = state.streak;
       document.getElementById('top-xp').textContent = state.xp;
-      document.getElementById('daily-goal-count').textContent = state.todayCount;
-      document.getElementById('daily-goal-target').textContent = state.dailyTarget;
-      const pct = Math.min(100, Math.round((state.todayCount / Math.max(1, state.dailyTarget)) * 100));
-      document.getElementById('daily-goal-bar').style.width = pct + '%';
+      updateGoalUI();
 
       const fcBadge = document.getElementById('fc-saved-badge');
       if (fcBadge) fcBadge.textContent = state.savedVocabIds.length;
@@ -1907,7 +1916,7 @@ service cloud.firestore {
     function resetAllAppData() {
       state = {
         xp: 0, streak: 0, lastDate: todayStr(),
-        todayCount: 0, dailyTarget: 10, accent: 'es-ES', activityMap: {},
+        todayCount: 0, todaySeconds: 0, dailyTarget: 10, accent: 'es-ES', activityMap: {},
         completedLessons: [], savedVocabIds: ['v1', 'v2', 'v3'], fcStatus: {},
         errorNotebook: [], historyLog: [], updatedAt: Date.now()
       };
@@ -4831,7 +4840,8 @@ Hemos reservado un hotel pequeño en el centro de la ciudad.|Reservamos um hotel
     function updateDailyGoalTarget(val) {
       state.dailyTarget = Number(val);
       saveState();
-      showToast(`Meta diária ajustada para ${val} atividades!`, 'success');
+      updateGoalUI();
+      showToast(`Meta diária ajustada para ${val} minutos de estudo!`, 'success');
     }
 
     function renderProgressPage() {
@@ -5024,13 +5034,29 @@ Hemos reservado un hotel pequeño en el centro de la ciudad.|Reservamos um hotel
       const u = document.getElementById('lm-user'), back = (state.xp || 0) > 0 || (state.streak || 0) > 0;
       u.innerHTML = back
         ? `<p class="lm-tag">Bem-vindo de volta</p><p class="lm-title">Continue de onde parou</p>
-           <div class="lm-stat-line"><span>🔥 ${state.streak || 0} dia${(state.streak || 0) === 1 ? '' : 's'}</span><span>⭐ ${state.xp || 0} XP</span><span>🎯 ${state.todayCount || 0}/${state.dailyTarget || 10} hoje</span></div>
+           <div class="lm-stat-line"><span>🔥 ${state.streak || 0} dia${(state.streak || 0) === 1 ? '' : 's'}</span><span>⭐ ${state.xp || 0} XP</span><span>🎯 ${Math.floor((state.todaySeconds || 0) / 60)}/${state.dailyTarget || 10} min hoje</span></div>
            <button class="lm-btn dark" onclick="enterApp('aprender')">Continuar estudando ➜</button>`
         : `<p class="lm-tag">Primeira vez por aqui?</p><p class="lm-title">Comece do jeito que preferir</p>
            <div class="lm-row"><button class="lm-btn dark" onclick="enterApp('aprender')">Começar pela Trilha 1 ➜</button><button class="lm-btn light" onclick="startPlacement()">🧭 Descobrir meu nível</button></div>`;
       lmQuiz();
     }
     window.addEventListener('DOMContentLoaded', () => setTimeout(renderLanding, 0));
+    /* ===== Meta diária em minutos de estudo ativo ===== */
+    let lastInteract = Date.now();
+    ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'wheel', 'scroll'].forEach(ev =>
+      window.addEventListener(ev, () => { lastInteract = Date.now(); }, { passive: true, capture: true }));
+    setInterval(() => {
+      if (document.hidden || document.documentElement.classList.contains('landing-on')) return;
+      if (Date.now() - lastInteract > 30000) return;
+      checkDayRollover();
+      state.todaySeconds = (state.todaySeconds || 0) + 1;
+      updateGoalUI();
+      if (state.todaySeconds % 15 === 0) saveState(false);
+      if (state.goalDay !== state.lastDate && state.todaySeconds >= (state.dailyTarget || 10) * 60) {
+        state.goalDay = state.lastDate; saveState();
+        showToast('🎯 Meta diária batida! Parabéns!', 'success'); burstConfetti(innerWidth / 2, innerHeight / 3); sfx('ok');
+      }
+    }, 1000);
     /* ===== Visual colorido & interativo ===== */
     const FUN_COLORS = ['#F5400A','#FB97CF','#FF9F0A','#2FB557','#F8E32B','#FFFAE6'];
     function burstConfetti(x, y) {
