@@ -3914,9 +3914,9 @@ Hemos reservado un hotel pequeño en el centro de la ciudad.|Reservamos um hotel
         return { e, sc };
       }).filter(x => x.sc).sort((a, b) => b.sc - a.sc || a.e[key].length - b.e[key].length).slice(0, 8).map(x => x.e);
       const forms = dictDir === 'es-pt' ? dictVerbForm(q) : [];
-      out.innerHTML = (forms.length ? `<div class="dict-card dict-form">${forms.map(f => `<p>🔎 ${f}</p>`).join('')}</div>` : '')
-        + (found.length ? `<p class="text-xs font-bold uppercase tracking-wider opacity-70 mt-2">No site (${found.length})</p>` + found.map(dictCard).join('') : '')
-        + `<div id="dict-online"></div>`;
+      out.innerHTML = `<div id="dict-online"></div>`
+        + (forms.length ? `<div class="dict-card dict-form">${forms.map(f => `<p>🔎 ${f}</p>`).join('')}</div>` : '')
+        + (found.length ? `<p class="text-xs font-bold uppercase tracking-wider opacity-70 mt-2">Exemplos e detalhes no site (${found.length})</p>` + found.map(dictCard).join('') : '');
       dictOnline(raw.slice(0, 120), tok, document.getElementById('dict-online'));
     }
     window.addEventListener('DOMContentLoaded', () => {
