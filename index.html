@@ -63,6 +63,15 @@
     .g1-card{width:100%;min-height:3.6rem;padding:.8rem 1rem;border-radius:1rem;border:2px solid #F3D77A;background:#FFF6D6;color:var(--ink);font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center;text-align:center;transition:background-color .15s,border-color .15s}
     .g1-card:hover{border-color:var(--red)} .g1-card.sel{background:var(--pink);border-color:var(--ink)}
     .g1-card.ok{background:#BFEFCF;border-color:#1FA853;color:#157D3E;opacity:.85}
+    #tab-dicionario{background:var(--amber)}
+    .dict-card{background:#FFFAE6;border-radius:1.4rem;padding:1rem 1.2rem;color:var(--ink)}
+    .dict-es{font-weight:800;font-size:1.3rem;line-height:1.2} .dict-pt{font-weight:600;font-size:1.05rem;opacity:.85}
+    .dict-tag{display:inline-block;margin-top:.4rem;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#F3D77A;padding:.15rem .6rem;border-radius:999px}
+    .dict-online{background:#E2F8EA} .dict-form{background:#E2F0FF;font-size:.9rem;display:grid;gap:.3rem}
+    .dict-warn{margin-top:.6rem;font-size:.85rem;background:#FFE8DE;color:#A82804;padding:.5rem .8rem;border-radius:.9rem}
+    .dict-say{flex-shrink:0;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--yellow);font-size:1.1rem}
+    .dict-chip{display:inline-block;background:#fff;border-radius:999px;padding:.15rem .7rem;font-weight:700;margin:.1rem}
+    .dict-link{margin-top:.7rem;font-weight:700;font-size:.8rem;background:var(--ink);color:var(--cream);padding:.45rem 1rem;border-radius:999px}
     /* Ahorcado */
     .hg-top{display:flex;align-items:center;justify-content:center;gap:1.2rem;flex-wrap:wrap;background:var(--cream);border-radius:1.4rem;padding:1rem}
     .hg-svg{width:8.5rem;height:10.6rem}
@@ -437,7 +446,8 @@ service cloud.firestore {
         <button data-tab="pronuncia" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-deepblue-800 hover:bg-sand-100 shrink-0 transition">06. Pronúncia</button>
         <button data-tab="escrita" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-deepblue-800 hover:bg-sand-100 shrink-0 transition">07. Escrita</button>
         <button data-tab="falsos-amigos" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-deepblue-800 hover:bg-sand-100 shrink-0 transition">08. Falsos Amigos</button>
-        <button data-tab="progresso" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-deepblue-800 hover:bg-sand-100 shrink-0 transition">09. Meu Progresso</button>
+        <button data-tab="dicionario" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-deepblue-800 hover:bg-sand-100 shrink-0 transition">09. Dicionário</button>
+        <button data-tab="progresso" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-deepblue-800 hover:bg-sand-100 shrink-0 transition">10. Meu Progresso</button>
       </nav>
     </div>
   </header>
@@ -1209,11 +1219,32 @@ service cloud.firestore {
 
     <!-- ===================================================================== -->
     <!-- 08. MEU PROGRESSO (ESTATÍSTICAS, MAPA DE CALOR & CADERNO DE ERROS)    -->
+    <section id="tab-dicionario" class="tab-section hidden space-y-6">
+      <div class="border-b border-sand-200 pb-5">
+        <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600 bg-terracotta-50 px-3 py-1 rounded-full">09 • Dicionário</span>
+        <h2 class="font-serif text-3xl font-bold text-deepblue-900 mt-2">Dicionário Espanhol ⇄ Português</h2>
+        <p class="text-sm text-stone-600 mt-1">Digite uma palavra ou frase curta e veja a tradução, exemplos e dicas.</p>
+      </div>
+      <div class="max-w-3xl mx-auto bg-white rounded-3xl border border-sand-200 shadow-sm p-6 sm:p-8 space-y-4">
+        <div class="flex flex-wrap gap-2">
+          <button class="sdk-lvl on" data-ddir="es-pt" onclick="dictSetDir('es-pt')">Espanhol → Português</button>
+          <button class="sdk-lvl" data-ddir="pt-es" onclick="dictSetDir('pt-es')">Português → Espanhol</button>
+        </div>
+        <div class="flex flex-wrap gap-1.5"><button onclick="dictInsert('á')" class="w-9 h-9 rounded-xl bg-sand-100 text-deepblue-900 font-bold text-sm">á</button><button onclick="dictInsert('é')" class="w-9 h-9 rounded-xl bg-sand-100 text-deepblue-900 font-bold text-sm">é</button><button onclick="dictInsert('í')" class="w-9 h-9 rounded-xl bg-sand-100 text-deepblue-900 font-bold text-sm">í</button><button onclick="dictInsert('ó')" class="w-9 h-9 rounded-xl bg-sand-100 text-deepblue-900 font-bold text-sm">ó</button><button onclick="dictInsert('ú')" class="w-9 h-9 rounded-xl bg-sand-100 text-deepblue-900 font-bold text-sm">ú</button><button onclick="dictInsert('ü')" class="w-9 h-9 rounded-xl bg-sand-100 text-deepblue-900 font-bold text-sm">ü</button><button onclick="dictInsert('ñ')" class="w-9 h-9 rounded-xl bg-sand-100 text-deepblue-900 font-bold text-sm">ñ</button><button onclick="dictInsert('¿')" class="w-9 h-9 rounded-xl bg-sand-100 text-deepblue-900 font-bold text-sm">¿</button><button onclick="dictInsert('¡')" class="w-9 h-9 rounded-xl bg-sand-100 text-deepblue-900 font-bold text-sm">¡</button></div>
+        <div class="flex gap-2">
+          <input id="dict-input" type="text" maxlength="120" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Escreva uma palavra em espanhol..." class="flex-1 min-w-0 px-4 py-3.5 rounded-2xl border-2 border-sand-200 bg-white text-base font-bold text-deepblue-900 focus:outline-none focus:border-terracotta-500">
+          <button onclick="dictSearch()" class="px-5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-sm">🔍 Buscar</button>
+        </div>
+        <div id="dict-recent" class="flex flex-wrap items-center gap-2"></div>
+        <div id="dict-results" class="space-y-3"></div>
+      </div>
+    </section>
+
     <!-- ===================================================================== -->
     <section id="tab-progresso" class="tab-section hidden space-y-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-sand-200 pb-5">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-deepblue-700 bg-deepblue-50 px-3 py-1 rounded-full">09 • Evolução & Revisão</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-deepblue-700 bg-deepblue-50 px-3 py-1 rounded-full">10 • Evolução & Revisão</span>
           <h2 class="font-serif text-3xl font-bold text-deepblue-900 mt-2">Meu Progresso</h2>
           <p class="text-sm text-stone-600 mt-1">Acompanhe suas métricas diárias, histórico de atividades e o Caderno de Erros Automático.</p>
         </div>
@@ -3808,6 +3839,92 @@ Hemos reservado un hotel pequeño en el centro de la ciudad.|Reservamos um hotel
       inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); escDone ? escNext(true) : escCheck(); } });
     });
 
+    /* ===== DICIONÁRIO (Espanhol ⇄ Português) ===== */
+    let dictDir = 'es-pt', dictIdx = null, dictTok = 0;
+    const dNorm = t => String(t).toLowerCase().replace(/ñ/g, '#').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/#/g, 'ñ').replace(/[¿?¡!.,;:"()]/g, ' ').replace(/\s+/g, ' ').trim();
+    const dAttr = t => escapeHtml(t).replace(/"/g, '&quot;');
+    function dictBuild() {
+      if (dictIdx) return dictIdx;
+      const map = new Map();
+      const put = e => { e.nes = dNorm(e.es); e.npt = dNorm(e.pt); const k = e.nes + '|' + e.npt, o = map.get(k); if (o) Object.assign(o, Object.fromEntries(Object.entries(e).filter(([, v]) => v))); else map.set(k, e); };
+      ALL_VOCAB.forEach(v => put({ es: v.word, pt: v.pt, exEs: v.exEs, exPt: v.exPt, tag: v.cat }));
+      FALSE_FRIENDS_DICT.forEach(f => put({ es: f.es, pt: f.pt, exEs: f.exEs, exPt: f.exPt, tag: 'Falso amigo', ff: f.looks }));
+      Object.entries(VERB_DATABASE).forEach(([k, v]) => put({ es: k, pt: v.m, exEs: v.ex, exPt: '', tag: 'Verbo', verb: k }));
+      return (dictIdx = [...map.values()]);
+    }
+    function dictSetDir(d) {
+      dictDir = d;
+      document.querySelectorAll('[data-ddir]').forEach(b => b.classList.toggle('on', b.dataset.ddir === d));
+      document.getElementById('dict-input').placeholder = d === 'es-pt' ? 'Escreva uma palavra em espanhol...' : 'Escreva uma palavra em português...';
+      if (document.getElementById('dict-input').value.trim()) dictSearch();
+    }
+    function dictInsert(c) { const el = document.getElementById('dict-input'), s = el.selectionStart == null ? el.value.length : el.selectionStart, e = el.selectionEnd == null ? s : el.selectionEnd; el.value = el.value.slice(0, s) + c + el.value.slice(e); el.focus(); el.selectionStart = el.selectionEnd = s + c.length; }
+    function dictRecent(q) {
+      let r = []; try { r = JSON.parse(localStorage.getItem('dict_recent') || '[]'); } catch (e) {}
+      if (q) { r = [{ q, d: dictDir }, ...r.filter(x => !(x.q === q && x.d === dictDir))].slice(0, 8); try { localStorage.setItem('dict_recent', JSON.stringify(r)); } catch (e) {} }
+      const box = document.getElementById('dict-recent'); if (!box) return;
+      box.innerHTML = r.length ? '<span class="text-xs font-bold opacity-70">Recentes:</span> ' + r.map(x => `<button class="sdk-lvl" data-q="${dAttr(x.q)}" data-d="${x.d}" onclick="dictSetDir(this.dataset.d);document.getElementById('dict-input').value=this.dataset.q;dictSearch()">${escapeHtml(x.q)}</button>`).join('') : '';
+    }
+    function dictVerbForm(q) {
+      const P = ['yo', 'tú', 'él/ella', 'nosotros', 'vosotros', 'ellos'], T = { pres: 'presente', indef: 'pretérito indefinido', imp: 'imperfecto', fut: 'futuro' }, out = [];
+      Object.entries(VERB_DATABASE).forEach(([k, v]) => Object.entries(T).forEach(([f, n]) => (v[f] || []).forEach((x, i) => { if (dNorm(x) === q && dNorm(k) !== q) out.push(`<strong>${escapeHtml(x)}</strong> = ${n}, ${P[i]}, do verbo <strong>${k.toUpperCase()}</strong> (${escapeHtml(v.m)})`); })));
+      return out.slice(0, 3);
+    }
+    function dictCard(e) {
+      const sayEs = dAttr(e.es);
+      return `<div class="dict-card">
+        <div class="flex items-start justify-between gap-3">
+          <div><p class="dict-es">${escapeHtml(dictDir === 'es-pt' ? e.es : e.pt)}</p><p class="dict-pt">${escapeHtml(dictDir === 'es-pt' ? e.pt : e.es)}</p></div>
+          <button class="dict-say" data-say="${sayEs}" onclick="speakText(this.dataset.say, 1.0, this)" title="Ouvir em espanhol">🔊</button>
+        </div>
+        <span class="dict-tag">${escapeHtml(e.tag || '')}</span>
+        ${e.ff ? `<p class="dict-warn">⚠️ Falso amigo: parece “${escapeHtml(e.ff)}”, mas significa <strong>${escapeHtml(e.pt)}</strong>.</p>` : ''}
+        ${e.exEs ? `<p class="text-sm mt-2"><strong>${escapeHtml(e.exEs)}</strong>${e.exPt ? `<br><span class="opacity-70">${escapeHtml(e.exPt)}</span>` : ''}</p>` : ''}
+        ${e.verb ? `<button class="dict-link" onclick="dictConj('${e.verb}')">📖 Ver conjugação de ${e.verb.toUpperCase()}</button>` : ''}
+      </div>`;
+    }
+    function dictConj(v) { switchTab('gramatica'); const i = document.getElementById('conj-search-input'); if (i) { i.value = v; runConjugator(); i.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
+    async function dictOnline(q, tok, box) {
+      box.innerHTML = '<div class="dict-card"><p class="text-sm font-bold">⏳ Buscando tradução online...</p></div>';
+      const [from, to] = dictDir.split('-');
+      try {
+        const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${from}|${to}`);
+        const d = await r.json(); if (tok !== dictTok) return;
+        let main = d.responseData && d.responseData.translatedText;
+        if (!main || /MYMEMORY WARNING|INVALID/i.test(main)) { box.innerHTML = '<div class="dict-card"><p class="text-sm">🌐 O serviço de tradução online está indisponível agora (limite diário ou instabilidade). Tente de novo mais tarde.</p></div>'; return; }
+        const alts = [...new Set((d.matches || []).filter(m => m.match >= 0.6).map(m => (m.translation || '').trim()).filter(t => t && dNorm(t) !== dNorm(main) && dNorm(t) !== dNorm(q)))].slice(0, 4);
+        const es = from === 'es' ? q : main;
+        box.innerHTML = `<div class="dict-card dict-online">
+          <div class="flex items-start justify-between gap-3"><div><p class="dict-tag">🌐 Tradução online</p><p class="dict-es mt-2">${escapeHtml(main)}</p></div>
+          <button class="dict-say" data-say="${dAttr(es)}" onclick="speakText(this.dataset.say, 1.0, this)" title="Ouvir em espanhol">🔊</button></div>
+          ${alts.length ? `<p class="text-xs mt-2 opacity-80">Outras opções: ${alts.map(a => `<span class="dict-chip">${escapeHtml(a)}</span>`).join(' ')}</p>` : ''}
+          <p class="text-xs mt-3 opacity-60">Tradução automática de um serviço gratuito. Para frases importantes, confira com outra fonte.</p></div>`;
+      } catch (e) { if (tok === dictTok) box.innerHTML = '<div class="dict-card"><p class="text-sm">🌐 Não consegui buscar a tradução online. Confira sua internet e tente de novo.</p></div>'; }
+    }
+    function dictSearch() {
+      const raw = document.getElementById('dict-input').value.trim(), out = document.getElementById('dict-results');
+      if (!raw) { out.innerHTML = ''; return; }
+      const q = dNorm(raw), tok = ++dictTok;
+      if (q.length < 2) { out.innerHTML = '<div class="dict-card"><p class="text-sm">Digite pelo menos 2 letras.</p></div>'; return; }
+      dictRecent(raw);
+      const key = dictDir === 'es-pt' ? 'nes' : 'npt';
+      const found = dictBuild().map(e => {
+        const f = e[key], words = f.split(/[\s/]+/);
+        const sc = f === q ? 4 : words.includes(q) ? 3 : f.startsWith(q) ? 2 : f.includes(q) ? 1 : 0;
+        return { e, sc };
+      }).filter(x => x.sc).sort((a, b) => b.sc - a.sc || a.e[key].length - b.e[key].length).slice(0, 8).map(x => x.e);
+      const forms = dictDir === 'es-pt' ? dictVerbForm(q) : [];
+      out.innerHTML = (forms.length ? `<div class="dict-card dict-form">${forms.map(f => `<p>🔎 ${f}</p>`).join('')}</div>` : '')
+        + (found.length ? `<p class="text-xs font-bold uppercase tracking-wider opacity-70 mt-2">No site (${found.length})</p>` + found.map(dictCard).join('') : '')
+        + `<div id="dict-online"></div>`;
+      dictOnline(raw.slice(0, 120), tok, document.getElementById('dict-online'));
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      const i = document.getElementById('dict-input'); if (!i) return;
+      i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); dictSearch(); } });
+      dictRecent();
+    });
+
     /* 65+ FALSOS AMIGOS */
     const FALSE_FRIENDS_DICT = [
       { es: 'Embarazada', pt: 'Grávida', looks: 'Embaraçada', exEs: 'Mi hermana está embarazada de siete meses.', exPt: 'Minha irmã está grávida de sete meses.' },
@@ -5021,6 +5138,7 @@ Hemos reservado un hotel pequeño en el centro de la ciudad.|Reservamos um hotel
         ['conversacao', '💬', 'Conversação', `${CONVERSATION_SCENARIOS.length} conversas, com modo voz`, 'var(--pink)'],
         ['pronuncia', '🎙️', 'Pronúncia', `${PRONUNCIATION_PHRASES.length} frases com microfone`, 'var(--amber)'],
         ['escrita', '✍️', 'Escrita', `${esc} frases de ditado`, 'var(--green)'],
+        ['dicionario', '📖', 'Dicionário', 'Pesquise palavras em espanhol e português', 'var(--pink)'],
         ['falsos-amigos', '🚨', 'Falsos amigos', `${FALSE_FRIENDS_DICT.length} pares para não cair`, 'var(--yellow)']
       ];
       document.getElementById('lm-areas').innerHTML = areas.map(a => `<button class="lm-area" style="background:${a[4]}" onclick="enterApp('${a[0]}')"><span>${a[1]}</span><b>${a[2]}</b><small>${a[3]}</small></button>`).join('');
@@ -5126,6 +5244,7 @@ Hemos reservado un hotel pequeño en el centro de la ciudad.|Reservamos um hotel
       jogos: [['¡a jugar!','#F5400A',-4,'84%','2%']],
       conversacion: [['¿qué tal?','#F5400A',5,'84%','2%']],
       pronuncia: [['rr','#2FB557',-6,'90%','2%']],
+      dicionario: [['¿cómo se dice?','#F5400A',-5,'74%','2%']],
       escrita: [['¡escribe!','#F5400A',-5,'82%','2%']],
       'falsos-amigos': [['¡cuidado!','#F5400A',6,'82%','2%']],
       progresso: [['¡bravo!','#F5400A',-5,'86%','2%']]
