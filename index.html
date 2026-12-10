@@ -3579,7 +3579,8 @@ const emoHTML = e => e[0] === '#' ? `<span class="swatch" style="background:${e}
   cuerpo: ['🖐️ Corpo', [['👁️', 'ojo'], ['👂', 'oreja'], ['👃', 'nariz'], ['👄', 'boca'], ['🖐️', 'mano'], ['🦶', 'pie'], ['🦷', 'diente'], ['🧠', 'cerebro']]],
   animales: ['🐶 Animais', [['🐶', 'perro'], ['🐱', 'gato'], ['🐴', 'caballo'], ['🐮', 'vaca'], ['🐔', 'gallina'], ['🐟', 'pez'], ['🐦', 'pájaro'], ['🐷', 'cerdo']]],
   oficios: ['👩‍⚕️ Profissões', [['👨‍⚕️', 'médico'], ['👩‍🏫', 'profesora'], ['👨‍🍳', 'cocinero'], ['👮', 'policía'], ['👩‍🚒', 'bombera'], ['👨‍🔧', 'mecánico'], ['🧑‍🎨', 'artista'], ['👩‍✈️', 'piloto']]],
-  frutas: ['🍎 Frutas', [['🍎', 'manzana'], ['🍌', 'plátano'], ['🍇', 'uva'], ['🍓', 'fresa'], ['🍊', 'naranja'], ['🍉', 'sandía'], ['🍍', 'piña'], ['🍒', 'cereza']]],
+  frutas: ['🍎 Frutas', [['🍎', 'manzana'], ['🍌', 'plátano'], ['🍇', 'uva'], ['🍓', 'fresa'], ['🍊', 'naranja'], ['🍉', 'sandía'], ['🍍', 'piña'], ['🍒', 'cereza'], ['🍋', 'limón'], ['🍐', 'pera'], ['🍑', 'melocotón'], ['🥭', 'mango'], ['🥝', 'kiwi'], ['🍈', 'melón'], ['🥥', 'coco'], ['🥑', 'aguacate']]],
+  verduras: ['🥕 Legumes e verduras', [['🥕', 'zanahoria'], ['🍅', 'tomate'], ['🥔', 'patata'], ['🧅', 'cebolla'], ['🧄', 'ajo'], ['🥬', 'lechuga'], ['🥦', 'brócoli'], ['🌽', 'maíz'], ['🥒', 'pepino'], ['🌶️', 'chile'], ['🍆', 'berenjena'], ['🎃', 'calabaza'], ['🍄', 'champiñón'], ['🍠', 'batata']]],
   comida: ['🍞 Comida', [['🍞', 'pan'], ['🧀', 'queso'], ['🥛', 'leche'], ['🍚', 'arroz'], ['🥚', 'huevo'], ['🍕', 'pizza'], ['☕', 'café'], ['💧', 'agua']]],
   ropa: ['👕 Roupas', [['👕', 'camiseta'], ['👖', 'pantalones'], ['👗', 'vestido'], ['👟', 'zapatillas'], ['🧢', 'gorra'], ['🧦', 'calcetines'], ['🧥', 'abrigo'], ['👓', 'gafas']]],
   transporte: ['🚗 Transportes', [['🚗', 'coche'], ['🚌', 'autobús'], ['🚲', 'bicicleta'], ['✈️', 'avión'], ['🚆', 'tren'], ['🚢', 'barco'], ['🛵', 'moto'], ['🚕', 'taxi']]],
@@ -3590,7 +3591,7 @@ let mem = { cat: 'cores', cards: [], open: [], lock: false, moves: 0, pairs: 0, 
 const MEM_PREVIEW_MS = 3000;
 function newMemory(cat) {
   mem.cat = cat || mem.cat;
-  const pool = mem.cat === 'mix' ? Object.values(MEM).flatMap(c => c[1]).sort(() => Math.random() - .5).slice(0, 8) : MEM[mem.cat][1];
+  const pool = (mem.cat === 'mix' ? Object.values(MEM).flatMap(c => c[1]) : MEM[mem.cat][1]).slice().sort(() => Math.random() - .5).slice(0, 8);
   mem.cards = pool.flatMap(([e, w], k) => [{ k, t: e, e: 1 }, { k, t: w, e: 0 }]).sort(() => Math.random() - .5);
   mem.open = []; mem.moves = 0; mem.pairs = 0; mem.total = pool.length;
   // Prévia: todas as cartas viradas por 3s antes de começar
@@ -3636,12 +3637,14 @@ function flipMem(i) {
 
 /* ===== JOGO 10: AHORCADO (usa as categorias do Jogo da Memória) ===== */
 const HG_ABC = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('');
+const hgBags = {};
 let hg = { cat: 'cores', word: '', norm: '', emo: '', guess: [], wrong: 0, done: false };
 const hgNorm = w => w.replace(/ñ/g, '#').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/#/g, 'ñ').toUpperCase();
 function newHangman(cat) {
   hg.cat = cat || hg.cat;
   const pool = hg.cat === 'mix' ? Object.values(MEM).flatMap(c => c[1]) : MEM[hg.cat][1];
-  const [emo, word] = pool.filter(p => p[1] !== hg.word)[Math.floor(Math.random() * (pool.length - 1))];
+  if (!hgBags[hg.cat] || !hgBags[hg.cat].length) hgBags[hg.cat] = pool.filter(p => p[1] !== hg.word).sort(() => Math.random() - 0.5);
+  const [emo, word] = hgBags[hg.cat].pop();
   hg = { ...hg, emo, word, norm: hgNorm(word), guess: [], wrong: 0, done: false };
   document.getElementById('hg-cats').innerHTML = [...Object.entries(MEM).map(([k, v]) => [k, v[0]]), ['mix', '🎲 Mistura']].map(([k, n]) =>
     `<button class="sdk-lvl ${k === hg.cat ? 'on' : ''}" onclick="newHangman('${k}')">${n}</button>`).join('');
