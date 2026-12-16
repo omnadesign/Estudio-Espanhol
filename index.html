@@ -1960,7 +1960,7 @@ service cloud.firestore {
     function switchTab(tabName) {
       document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
       const target = document.getElementById(`tab-${tabName}`);
-      if (target) target.classList.remove('hidden');
+      if (target) { target.classList.remove('hidden'); nudgeStickers(target); }
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
         if (btn.getAttribute('data-tab') === tabName) {
@@ -3995,7 +3995,55 @@ Hemos reservado un hotel pequeño en el centro de la ciudad.|Reservamos um hotel
       { es: 'Mostrador', pt: 'Balcão (de loja/atendimento)', looks: 'Mostruário', exEs: 'Pague en el mostrador de la entrada.', exPt: 'Pague no balcão da entrada.' },
       { es: 'Éxito', pt: 'Sucesso', looks: 'Êxito (saída)', exEs: 'La obra de teatro fue un éxito rotundo.', exPt: 'A peça de teatro foi um sucesso absoluto.' },
       { es: 'Salida', pt: 'Saída', looks: 'Salada', exEs: 'La salida de emergencia está señalizada.', exPt: 'A saída de emergência está sinalizada.' },
-      { es: 'Ensalada', pt: 'Salada', looks: 'Ensaiada', exEs: 'Pedí una ensalada mixta con aguacate.', exPt: 'Pedi uma salada mista com abacate.' }
+      { es: 'Ensalada', pt: 'Salada', looks: 'Ensaiada', exEs: 'Pedí una ensalada mixta con aguacate.', exPt: 'Pedi uma salada mista com abacate.' },
+      { es: 'Asignatura', pt: 'Disciplina / matéria', looks: 'Assinatura', exEs: 'Matemáticas es mi asignatura favorita.', exPt: 'Matemática é a minha matéria favorita.' },
+      { es: 'Cadera', pt: 'Quadril', looks: 'Cadeira', exEs: 'Me duele la cadera cuando camino mucho.', exPt: 'Meu quadril dói quando caminho muito.' },
+      { es: 'Cierto', pt: 'Verdadeiro', looks: 'Certo', exEs: 'Es cierto que llegó tarde a la reunión.', exPt: 'É verdade que ele chegou tarde à reunião.' },
+      { es: 'Suceso', pt: 'Acontecimento', looks: 'Sucesso', exEs: 'El suceso ocurrió anoche en el centro.', exPt: 'O acontecimento ocorreu ontem à noite no centro.' },
+      { es: 'Taza', pt: 'Xícara', looks: 'Taça', exEs: 'Quiero una taza de café con leche.', exPt: 'Quero uma xícara de café com leite.' },
+      { es: 'Sótano', pt: 'Porão', looks: 'Sótão', exEs: 'Guardamos las herramientas en el sótano.', exPt: 'Guardamos as ferramentas no porão.' },
+      { es: 'Zurdo', pt: 'Canhoto', looks: 'Surdo', exEs: 'Mi hermano es zurdo y escribe con la izquierda.', exPt: 'Meu irmão é canhoto e escreve com a esquerda.' },
+      { es: 'Seta', pt: 'Cogumelo', looks: 'Seta', exEs: 'Cociné unas setas con ajo y perejil.', exPt: 'Cozinhei uns cogumelos com alho e salsa.' },
+      { es: 'Estufa', pt: 'Aquecedor (Espanha) / fogão (América Latina)', looks: 'Estufa (de plantas)', exEs: 'En invierno enciendo la estufa del salón.', exPt: 'No inverno ligo o aquecedor da sala.' },
+      { es: 'Sitio', pt: 'Lugar', looks: 'Sítio', exEs: '¿Hay sitio para sentarse aquí?', exPt: 'Há lugar para sentar aqui?' },
+      { es: 'Trozo', pt: 'Pedaço', looks: 'Troço (coisa)', exEs: 'Dame un trozo de pan, por favor.', exPt: 'Me dá um pedaço de pão, por favor.' },
+      { es: 'Tirar', pt: 'Jogar fora / atirar / puxar', looks: 'Tirar (retirar)', exEs: 'Tira la basura antes de salir.', exPt: 'Jogue o lixo fora antes de sair.' },
+      { es: 'Quitar', pt: 'Tirar / remover', looks: 'Quitar (pagar dívida)', exEs: 'Quita los platos de la mesa, por favor.', exPt: 'Tire os pratos da mesa, por favor.' },
+      { es: 'Pegar', pt: 'Bater / colar', looks: 'Pegar (agarrar)', exEs: 'No le pegues a tu hermano.', exPt: 'Não bata no seu irmão.' },
+      { es: 'Prenda', pt: 'Peça de roupa', looks: 'Prenda (presente)', exEs: 'Esta prenda es de algodón.', exPt: 'Esta peça de roupa é de algodão.' },
+      { es: 'Fecha', pt: 'Data', looks: 'Fecha (fechar)', exEs: '¿Cuál es la fecha de tu cumpleaños?', exPt: 'Qual é a data do seu aniversário?' },
+      { es: 'Contestar', pt: 'Responder', looks: 'Contestar (questionar)', exEs: 'No contestó mi mensaje.', exPt: 'Ele não respondeu minha mensagem.' },
+      { es: 'Exprimir', pt: 'Espremer', looks: 'Exprimir (expressar)', exEs: 'Exprime un limón sobre el pescado.', exPt: 'Esprema um limão sobre o peixe.' },
+      { es: 'Firma', pt: 'Assinatura', looks: 'Firma (empresa)', exEs: 'Necesito tu firma en este documento.', exPt: 'Preciso da sua assinatura neste documento.' },
+      { es: 'Cola', pt: 'Fila (Espanha) / rabo', looks: 'Cola (adesivo)', exEs: 'Hay mucha cola en el banco.', exPt: 'Tem muita fila no banco.' },
+      { es: 'Nudo', pt: 'Nó', looks: 'Nu', exEs: 'Hizo un nudo en la cuerda.', exPt: 'Ele fez um nó na corda.' },
+      { es: 'Apuntar', pt: 'Anotar (também apontar)', looks: 'Apontar', exEs: 'Apunta mi número de teléfono.', exPt: 'Anote o meu número de telefone.' },
+      { es: 'Mercería', pt: 'Armarinho', looks: 'Mercearia', exEs: 'Compré botones en la mercería.', exPt: 'Comprei botões no armarinho.' },
+      { es: 'Bodega', pt: 'Adega (América Latina: mercearia)', looks: 'Bodega (bagunça)', exEs: 'Guardamos el vino en la bodega.', exPt: 'Guardamos o vinho na adega.' },
+      { es: 'Gozar', pt: 'Curtir / aproveitar', looks: 'Gozar (zombar)', exEs: 'Gozamos mucho en la fiesta.', exPt: 'Curtimos muito a festa.' },
+      { es: 'Fresa', pt: 'Morango', looks: 'Fresa (broca)', exEs: 'Me encantan los helados de fresa.', exPt: 'Adoro sorvete de morango.' },
+      { es: 'Rojo', pt: 'Vermelho', looks: 'Roxo', exEs: 'Llevaba una camisa roja.', exPt: 'Ela usava uma camisa vermelha.' },
+      { es: 'Morado', pt: 'Roxo', looks: 'Moreno', exEs: 'Compré una falda morada.', exPt: 'Comprei uma saia roxa.' },
+      { es: 'Piso', pt: 'Apartamento (Espanha)', looks: 'Piso (chão)', exEs: 'Vivo en un piso pequeño.', exPt: 'Moro em um apartamento pequeno.' },
+      { es: 'Boleto', pt: 'Passagem / ingresso (América Latina)', looks: 'Boleto (bancário)', exEs: 'Compré el boleto del autobús.', exPt: 'Comprei a passagem de ônibus.' },
+      { es: 'Cuadra', pt: 'Quarteirão', looks: 'Quadra (esportiva)', exEs: 'El banco está a dos cuadras de aquí.', exPt: 'O banco fica a dois quarteirões daqui.' },
+      { es: 'Constipado', pt: 'Resfriado (Espanha)', looks: 'Constipado (prisão de ventre)', exEs: 'Estoy constipado y me duele la garganta.', exPt: 'Estou resfriado e minha garganta dói.' },
+      { es: 'Mayor', pt: 'Mais velho', looks: 'Maior', exEs: 'Mi hermano mayor tiene treinta años.', exPt: 'Meu irmão mais velho tem trinta anos.' },
+      { es: 'Todavía', pt: 'Ainda', looks: 'Todavia (porém)', exEs: 'Todavía no he cenado.', exPt: 'Ainda não jantei.' },
+      { es: 'Luego', pt: 'Depois', looks: 'Logo (em breve)', exEs: 'Luego te llamo, ahora estoy ocupado.', exPt: 'Depois te ligo, agora estou ocupado.' },
+      { es: 'Pronto', pt: 'Cedo / em breve', looks: 'Pronto (preparado)', exEs: 'Llegaré pronto a casa.', exPt: 'Chegarei em breve em casa.' },
+      { es: 'Tienda', pt: 'Loja', looks: 'Tenda (barraca)', exEs: 'Compré el regalo en una tienda del centro.', exPt: 'Comprei o presente em uma loja do centro.' },
+      { es: 'Aula', pt: 'Sala de aula', looks: 'Aula (lição)', exEs: 'Los alumnos entran al aula a las ocho.', exPt: 'Os alunos entram na sala de aula às oito.' },
+      { es: 'Clase', pt: 'Aula', looks: 'Classe', exEs: 'Mañana tengo clase de inglés.', exPt: 'Amanhã tenho aula de inglês.' },
+      { es: 'Vago', pt: 'Preguiçoso', looks: 'Vago (vazio)', exEs: 'No seas vago y ayúdame con los platos.', exPt: 'Não seja preguiçoso e me ajude com a louça.' },
+      { es: 'Lastimar', pt: 'Machucar', looks: 'Lastimar (lamentar)', exEs: 'Me lastimé la rodilla jugando al fútbol.', exPt: 'Machuquei o joelho jogando futebol.' },
+      { es: 'Carrera', pt: 'Graduação (também corrida)', looks: 'Carreira', exEs: 'Estudié la carrera de Arquitectura.', exPt: 'Cursei a graduação em Arquitetura.' },
+      { es: 'Buzón', pt: 'Caixa de correio', looks: 'Buzão (ônibus)', exEs: 'Echa la carta en el buzón.', exPt: 'Coloque a carta na caixa de correio.' },
+      { es: 'Cartel', pt: 'Cartaz', looks: 'Cartel (organização)', exEs: 'Vi el cartel de la película en la calle.', exPt: 'Vi o cartaz do filme na rua.' },
+      { es: 'Grifo', pt: 'Torneira (Espanha)', looks: 'Grifo (ênfase)', exEs: 'Cierra el grifo, por favor.', exPt: 'Feche a torneira, por favor.' },
+      { es: 'Bizcocho', pt: 'Bolo simples (Espanha)', looks: 'Biscoito', exEs: 'Mi abuela hace un bizcocho de limón.', exPt: 'Minha avó faz um bolo de limão.' },
+      { es: 'Pastel', pt: 'Bolo / torta', looks: 'Pastel (salgado frito)', exEs: 'Compramos un pastel para su cumpleaños.', exPt: 'Compramos um bolo para o aniversário dele.' },
+      { es: 'Cajón', pt: 'Gaveta', looks: 'Caixão', exEs: 'Guardo los calcetines en el cajón.', exPt: 'Guardo as meias na gaveta.' }
     ];
 
     let activeGrammarIdx = 0;
@@ -5249,24 +5297,47 @@ Hemos reservado un hotel pequeño en el centro de la ciudad.|Reservamos um hotel
       pronuncia: [['rr','#2FB557',-6,'90%','2%']],
       dicionario: [['¿cómo se dice?','#F5400A',-5,'74%','2%']],
       escrita: [['¡escribe!','#F5400A',-5,'82%','2%']],
-      'falsos-amigos': [['¡cuidado!','#F5400A',6,'82%','2%']],
+      'falsos-amigos': [['¡cuidado!','#F5400A',6,'82%','2%','title']],
       progresso: [['¡bravo!','#F5400A',-5,'86%','2%']]
     };
+    /* Desce o adesivo da aba até ele não cobrir botões nem seletores */
+    function nudgeStickers(host) {
+      if (!host) return;
+      host.querySelectorAll('.sticker').forEach(st => {
+        if (st.dataset.dragged) return;
+        st.style.top = st.dataset.top;
+        if (st.dataset.anchor === 'title') {
+          const h2 = host.querySelector('h2'), hr = host.getBoundingClientRect();
+          if (h2) {
+            const rg = document.createRange(); rg.selectNodeContents(h2);
+            const rs = rg.getClientRects(), last = rs[rs.length - 1];
+            if (last) {
+              const left = last.right - hr.left + 44;
+              if (left + st.offsetWidth < hr.width - 20) { st.style.left = left + 'px'; st.style.top = (last.top - hr.top + (last.height - st.offsetHeight) / 2) + 'px'; return; }
+              st.style.left = (hr.width - st.offsetWidth - 24) + 'px'; st.style.top = (rs[0].top - hr.top - st.offsetHeight - 12) + 'px'; return;
+            }
+          }
+        }
+        const hit = () => { const a = st.getBoundingClientRect(); return [...host.querySelectorAll('button,a,select,input')].some(b => { if (st.contains(b) || b === st) return false; const r = b.getBoundingClientRect(); return r.width && r.height && !(a.right < r.left || a.left > r.right || a.bottom < r.top || a.top > r.bottom); }); };
+        for (let i = 0; i < 40 && hit(); i++) st.style.top = (st.offsetTop + 8) + 'px';
+      });
+    }
+    window.addEventListener('resize', () => nudgeStickers(document.querySelector('.tab-section:not(.hidden)')));
     function makeDraggable(el) {
       let sx, sy, ox, oy, drag = false;
       el.addEventListener('pointerdown', e => { drag = true; sx = e.clientX; sy = e.clientY; ox = el.offsetLeft; oy = el.offsetTop; el.setPointerCapture(e.pointerId); });
-      el.addEventListener('pointermove', e => { if (!drag) return; el.style.left = ox + e.clientX - sx + 'px'; el.style.top = oy + e.clientY - sy + 'px'; });
+      el.addEventListener('pointermove', e => { if (!drag) return; el.dataset.dragged = '1'; el.style.left = ox + e.clientX - sx + 'px'; el.style.top = oy + e.clientY - sy + 'px'; });
       el.addEventListener('pointerup', e => { drag = false; if (Math.abs(e.clientX - sx) < 4) burstConfetti(e.clientX, e.clientY); });
     }
     function addStickers() {
       Object.entries(STICKERS).forEach(([k, list]) => {
         const host = document.getElementById(k === 'hero' ? 'hero' : 'tab-' + k) || (k === 'conversacion' ? document.getElementById('tab-conversacao') : null);
         if (!host) return;
-        list.forEach(([t, bg, r, l, tp], n) => {
+        list.forEach(([t, bg, r, l, tp, anc], n) => {
           const el = document.createElement('span');
           el.className = 'sticker'; el.textContent = t;
           el.style.cssText = `background:${bg};left:${l};top:${tp};--r:${r}deg;--d:${n * .5}s;font-size:${k === 'hero' ? '1.2rem' : '.95rem'}`;
-          host.appendChild(el); makeDraggable(el);
+          el.dataset.top = tp; if (anc) el.dataset.anchor = anc; host.appendChild(el); makeDraggable(el);
         });
       });
     }
